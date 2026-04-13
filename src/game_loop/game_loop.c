@@ -8,11 +8,11 @@
 #include <SFML/Graphics/RenderWindow.h>
 #include "game.h"
 
-void game_loop(sfRenderWindow *window, player_t *player)
+void game_loop(sfRenderWindow *window, game_t *game)
 {
     while (sfRenderWindow_isOpen(window)) {
-        // update();
+        // update(game);
         display(window);
-        event(window);
+        event(window, game);
     }
 }

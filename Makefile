@@ -11,20 +11,26 @@ CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
 NAME = wolf3d
 
 COMMON_SRC = src/free/free_game.c \
+	src/free/free_map.c \
 	src/free/free_player.c
 
-COMMON_SRC += src/init/init_player.c
+COMMON_SRC += src/game_loop/check/is_wall.c
 
-COMMON_SRC += src/display.c \
-	src/events.c \
-	src/game_loop.c \
-	src/wolf3d.c
+COMMON_SRC += src/game_loop/display.c \
+	src/game_loop/events.c \
+	src/game_loop/game_loop.c \
+	src/game_loop/update.c
+
+COMMON_SRC += src/init/init_game.c \
+	src/init/init_map.c \
+	src/init/init_player.c
+
+COMMON_SRC += src/wolf3d.c
 
 SRC = $(COMMON_SRC)
 SRC += src/main.c
 
 TEST_SRC = $(COMMON_SRC)
-# TEST_SRC += 
 
 OBJ = $(SRC:.c=.o)
 

@@ -1,0 +1,19 @@
+/*
+** EPITECH PROJECT, 2026
+** BS_Wolf3d
+** File description:
+** init_game
+*/
+
+#include "game.h"
+#include <stdlib.h>
+
+game_t *init_game(void)
+{
+    game_t *game = malloc(sizeof(game_t));
+
+    game->clock = sfClock_create();
+    game->map = init_map();
+    game->player = init_player();
+    return game;
+}

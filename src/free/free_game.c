@@ -8,8 +8,12 @@
 #include "game.h"
 #include <SFML/Graphics/RenderWindow.h>
 
-void free_game(player_t *player, sfRenderWindow *window)
+void free_game(sfRenderWindow *window, game_t *game)
 {
-    free_player(player);
-    sfRenderWindow_destroy(window);
+    if (game && game->player)
+        free_player(game->player);
+    if (game && game->map)
+        free_map(game->map);
+    if (window)
+        sfRenderWindow_destroy(window);
 }
