@@ -1,0 +1,66 @@
+##
+## EPITECH PROJECT, 2026
+## BS_Wolf3d
+## File description:
+## Makefile
+##
+
+CC = clang
+CFLAGS = -Wall -Wextra -Iinclude
+CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
+NAME = wolf3d
+
+COMMON_SRC = src/free/free_game.c \
+	src/free/free_player.c
+
+COMMON_SRC += src/init/init_player.c
+
+COMMON_SRC += src/display.c \
+	src/events.c \
+	src/game_loop.c \
+	src/wolf3d.c
+
+SRC = $(COMMON_SRC)
+SRC += src/main.c
+
+TEST_SRC = $(COMMON_SRC)
+# TEST_SRC += 
+
+OBJ = $(SRC:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(CC) $(OBJ) -o $(NAME) $(LIB) $(CSFML_FLAGS)
+
+# lib:
+# 	make -C src/lib
+
+coding-style:
+	epiclang -o $(NAME) $(SRC) -Iinclude
+
+unit_tests: fclean
+	gcc -o unit_tests $(TEST_SRC) $(CFLAGS) --coverage -lcriterion
+
+tests_run: unit_tests
+	./unit_tests
+
+coverage: tests_run
+	gcovr --exclude tests/
+
+clean:
+	rm -f $(OBJ)
+	rm -f *.gcda *.gcno
+	rm -f unit_tests
+
+bear: fclean
+	bear -- make
+	make fclean
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.SILENT: $(NAME) lib unit_tests tests_run coverage clean fclean
+.PHONY: coding-style unit_tests tests_run coverage clean fclean
