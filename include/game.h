@@ -11,12 +11,12 @@
 
 #ifndef GAME_H_
     #define GAME_H_
-    #define PLAYER_START_X 1
-    #define PLAYER_START_Y 1
-    #define MAP_ROWS (size_t)10
-    #define MAP_COLS (size_t)10
-
-void display(sfRenderWindow *window);
+    #define PLAYER_START_X (float)2.5
+    #define PLAYER_START_Y (float)2.5
+    #define MAP_WIDTH 10
+    #define MAP_HEIGHT 10
+    #define SCREEN_WIDTH 800
+    #define SCREEN_HEIGHT 600
 
 typedef struct player_s {
     float x;
@@ -30,6 +30,7 @@ typedef struct game_s {
     sfClock *clock;
 } game_t;
 
+void display(sfRenderWindow *window, game_t *game);
 void event(sfRenderWindow *window, game_t *game);
 void game_loop(sfRenderWindow *window, game_t *game);
 player_t *init_player(void);

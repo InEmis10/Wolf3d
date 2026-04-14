@@ -10,7 +10,7 @@
 
 void free_map(int **map)
 {
-    for (size_t i = 0; i < MAP_ROWS; i++)
+    for (size_t i = 0; i < MAP_HEIGHT; i++)
         free(map[i]);
     free(map);
 }

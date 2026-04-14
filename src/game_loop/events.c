@@ -12,7 +12,7 @@
 
 static void check_wall(game_t *game)
 {
-    if (game->player->x < MAP_COLS - 1 &&
+    if (game->player->x < MAP_WIDTH - 1 &&
         !is_wall(game->player->x + 1, game->player->y, game->map)) {
         game->player->x += 1.0;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);

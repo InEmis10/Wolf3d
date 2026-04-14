@@ -7,6 +7,9 @@
 
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics.h>
+#include <math.h>
+
+#include "game.h"
 
 void draw_floor(sfRenderWindow *window)
 {
@@ -40,11 +43,112 @@ void draw_floor_and_ceiling(sfRenderWindow *window)
     draw_ceiling(window);
 }
 
-void display(sfRenderWindow *window)
+void draw_walls(sfRenderWindow *window, game_t *game)
+{
+    const float posX = game->player->x;
+    const float posY = game->player->y;
+
+    const float dirX = 1;
+    const float dirY = 0;
+
+    const float planeX = 0;
+    const float planeY = 0.90;
+
+    sfRectangleShape *line = sfRectangleShape_create();
+
+    for (int x = 0; x < SCREEN_WIDTH; x++) {
+        float cameraX = 2 * x / (float)SCREEN_WIDTH - 1;
+
+        float rayDirX = dirX + planeX * cameraX;
+        float rayDirY = dirY + planeY * cameraX;
+
+        double deltaDistX = fabs(1 / rayDirX);
+        double deltaDistY = fabs(1 / rayDirY);
+
+        double sideDistX;
+        double sideDistY;
+        int stepX;
+        int stepY;
+        int hit = 0;
+        int side;
+
+        int mapX = (int)posX;
+        int mapY = (int)posY;
+
+        double perpWallDist;
+
+        if (rayDirX < 0) {
+            stepX = -1;
+            sideDistX = (posX - mapX) * deltaDistX;
+        } else {
+            stepX = 1;
+            sideDistX = (mapX + 1.0 - posX) * deltaDistX;
+        }
+
+        if (rayDirY < 0) {
+            stepY = -1;
+            sideDistY = (posY - mapY) * deltaDistY;
+        } else {
+            stepY = 1;
+            sideDistY = (mapY + 1.0 - posY) * deltaDistY;
+        }
+
+        while (hit == 0) {
+            if (sideDistX < sideDistY) {
+                sideDistX += deltaDistX;
+                mapX += stepX;
+                side = 0;
+            } else {
+                sideDistY += deltaDistY;
+                mapY += stepY;
+                side = 1;
+            }
+
+            if (mapX < 0 || mapX >= MAP_WIDTH ||
+                mapY < 0 || mapY >= MAP_HEIGHT) {
+                hit = 1;
+                perpWallDist = 999;
+                break;
+            }
+
+            if (game->map[mapX][mapY] > 0)
+                hit = 1;
+        }
+
+        if (side == 0)
+            perpWallDist = sideDistX - deltaDistX;
+        else
+            perpWallDist = sideDistY - deltaDistY;
+        
+        int lineHeight = (int)(SCREEN_HEIGHT / perpWallDist);
+
+        int drawStart = -lineHeight / 2 + SCREEN_HEIGHT / 2;
+        int drawEnd = lineHeight / 2 + SCREEN_HEIGHT / 2;
+
+        if (drawStart < 0)
+            drawStart = 0;
+        if (drawEnd >= SCREEN_HEIGHT)
+            drawEnd = SCREEN_HEIGHT - 1;
+        
+        sfColor color = sfRed;
+
+        if (side == 1)
+            color = sfColor_fromRGB(150, 0, 0);
+        
+        sfRectangleShape_setPosition(line, (sfVector2f){x, drawStart});
+        sfRectangleShape_setSize(line, (sfVector2f){1, drawEnd - drawStart});
+        sfRectangleShape_setFillColor(line, color);
+        sfRenderWindow_drawRectangleShape(window, line, NULL);
+    }
+    sfRectangleShape_destroy(line);
+}
+
+void display(sfRenderWindow *window, game_t *game)
 {
     sfColor black = sfColor_fromRGB(0, 0, 0);
 
     sfRenderWindow_clear(window, black);
-    draw_floor_and_ceiling(window);
+    // draw_floor_and_ceiling(window);
+    draw_walls(window, game);
     sfRenderWindow_display(window);
 }
