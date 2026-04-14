@@ -20,7 +20,7 @@ void draw_floor(sfRenderWindow *window)
         (sfVector2f){window_size.x, window_size.y / 2});
     sfRectangleShape_setPosition(rectangle,
         (sfVector2f){0, window_size.y / 2});
-    sfRectangleShape_setFillColor(rectangle, sfColor_fromRGB(0, 100, 0));
+    sfRectangleShape_setFillColor(rectangle, sfColor_fromRGB(60, 179, 113));
     sfRenderWindow_drawRectangleShape(window, rectangle, NULL);
     sfRectangleShape_destroy(rectangle);
 }
@@ -32,7 +32,7 @@ void draw_ceiling(sfRenderWindow *window)
 
     sfRectangleShape_setSize(rectangle,
         (sfVector2f){window_size.x, window_size.y / 2});
-    sfRectangleShape_setFillColor(rectangle, sfColor_fromRGB(128, 128, 128));
+    sfRectangleShape_setFillColor(rectangle, sfColor_fromRGB(0, 191, 255));
     sfRenderWindow_drawRectangleShape(window, rectangle, NULL);
     sfRectangleShape_destroy(rectangle);
 }
@@ -148,7 +148,7 @@ void display(sfRenderWindow *window, game_t *game)
     sfColor black = sfColor_fromRGB(0, 0, 0);
 
     sfRenderWindow_clear(window, black);
-    // draw_floor_and_ceiling(window);
+    draw_floor_and_ceiling(window);
     draw_walls(window, game);
     sfRenderWindow_display(window);
 }
