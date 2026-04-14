@@ -48,11 +48,11 @@ void draw_walls(sfRenderWindow *window, game_t *game)
     const float posX = game->player->x;
     const float posY = game->player->y;
 
-    const float dirX = 1;
-    const float dirY = 0;
+    const float dirX = game->player->dirX;
+    const float dirY = game->player->dirY;
 
-    const float planeX = 0;
-    const float planeY = 0.90;
+    const float planeX = game->player->planeX;
+    const float planeY = game->player->planeY;
 
     sfRectangleShape *line = sfRectangleShape_create();
 

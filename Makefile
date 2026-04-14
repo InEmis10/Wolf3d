@@ -8,6 +8,7 @@
 CC = clang
 CFLAGS = -Wall -Wextra -Iinclude
 CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
+LDFLAGS = -lm
 NAME = wolf3d
 
 COMMON_SRC = src/free/free_game.c \
@@ -37,7 +38,7 @@ OBJ = $(SRC:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $(NAME) $(LIB) $(CSFML_FLAGS)
+	$(CC) $(OBJ) -o $(NAME) $(LIB) $(CSFML_FLAGS) $(LDFLAGS)
 
 # lib:
 # 	make -C src/lib

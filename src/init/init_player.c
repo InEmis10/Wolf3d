@@ -14,6 +14,9 @@ player_t *init_player(void)
 
     player->x = PLAYER_START_X;
     player->y = PLAYER_START_Y;
-    player->angle = 90;
+    player->dirX = 1;
+    player->dirY = 0;
+    player->planeX = 0;
+    player->planeY = FOV;
     return player;
 }

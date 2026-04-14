@@ -19,11 +19,16 @@
     #define SCREEN_HEIGHT 600
     #define PLAYER_STEP 0.1
     #define BORDER_SIZE 1.4
+    #define FOV 0.90
+    #define CAMERA_ROT_SPEED 0.05
 
 typedef struct player_s {
     float x;
     float y;
-    float angle;
+    float dirX;
+    float dirY;
+    float planeX;
+    float planeY;
 } player_t;
 
 typedef struct game_s {

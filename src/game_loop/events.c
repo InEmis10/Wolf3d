@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics/RenderWindow.h>
+#include <math.h>
 #include "game.h"
 
 #include <stdio.h>
@@ -70,6 +71,28 @@ void event(sfRenderWindow *window, game_t *game)
         }
         if (sfKeyboard_isKeyPressed(sfKeyD)) {
             check_wall_right(game);
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyLeft)) {
+            float rotSpeed = -CAMERA_ROT_SPEED;
+
+            float oldDirX = game->player->dirX;
+            game->player->dirX = game->player->dirX * cos(rotSpeed) - game->player->dirY * sin(rotSpeed);
+            game->player->dirY = oldDirX * sin(rotSpeed) + game->player->dirY * cos(rotSpeed);
+
+            float oldPlaneX = game->player->planeX;
+            game->player->planeX = game->player->planeX * cos(rotSpeed) - game->player->planeY * sin(rotSpeed);
+            game->player->planeY = oldPlaneX * sin(rotSpeed) + game->player->planeY * cos(rotSpeed);
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyRight)) {
+            float rotSpeed = CAMERA_ROT_SPEED;
+
+            float oldDirX = game->player->dirX;
+            game->player->dirX = game->player->dirX * cos(rotSpeed) - game->player->dirY * sin(rotSpeed);
+            game->player->dirY = oldDirX * sin(rotSpeed) + game->player->dirY * cos(rotSpeed);
+
+            float oldPlaneX = game->player->planeX;
+            game->player->planeX = game->player->planeX * cos(rotSpeed) - game->player->planeY * sin(rotSpeed);
+            game->player->planeY = oldPlaneX * sin(rotSpeed) + game->player->planeY * cos(rotSpeed);
         }
     }
 }
