@@ -16,9 +16,8 @@ bool is_wall(float x, float y, int **map)
     int iy = (int)y;
 
     if (ix < BORDER_SIZE || ix >= MAP_WIDTH - BORDER_SIZE ||
-        iy < BORDER_SIZE || iy >= MAP_HEIGHT + BORDER_SIZE)
-        return true;
-    if (map[ix][iy] == 1) {
+        iy < BORDER_SIZE || iy >= MAP_HEIGHT + BORDER_SIZE ||
+        map[ix][iy] == 1) {
         printf("mur\n");
         return true;
     }
