@@ -10,11 +10,38 @@
 
 #include <stdio.h>
 
-static void check_wall(game_t *game)
+static void check_wall_front(game_t *game)
 {
-    if (game->player->x < MAP_WIDTH - 1 &&
-        !is_wall(game->player->x + 1, game->player->y, game->map)) {
-        game->player->x += 1.0;
+    if (game->player->x < MAP_WIDTH - BORDER_SIZE &&
+        !is_wall(game->player->x + PLAYER_STEP, game->player->y, game->map)) {
+        game->player->x += PLAYER_STEP;
+        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
+    }
+}
+
+static void check_wall_back(game_t *game)
+{
+    if (game->player->x > BORDER_SIZE &&
+        !is_wall(game->player->x - PLAYER_STEP, game->player->y, game->map)) {
+        game->player->x -= PLAYER_STEP;
+        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
+    }
+}
+
+static void check_wall_left(game_t *game)
+{
+    if (game->player->y > BORDER_SIZE &&
+        !is_wall(game->player->y - PLAYER_STEP, game->player->y, game->map)) {
+        game->player->y -= PLAYER_STEP;
+        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
+    }
+}
+
+static void check_wall_right(game_t *game)
+{
+    if (game->player->y < MAP_HEIGHT - BORDER_SIZE &&
+        !is_wall(game->player->y + PLAYER_STEP, game->player->y, game->map)) {
+        game->player->y += PLAYER_STEP;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
     }
 }
@@ -33,7 +60,16 @@ void event(sfRenderWindow *window, game_t *game)
             return;
         }
         if (sfKeyboard_isKeyPressed(sfKeyZ)) {
-            check_wall(game);
+            check_wall_front(game);
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyS)) {
+            check_wall_back(game);
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyQ)) {
+            check_wall_left(game);
+        }
+        if (sfKeyboard_isKeyPressed(sfKeyD)) {
+            check_wall_right(game);
         }
     }
 }

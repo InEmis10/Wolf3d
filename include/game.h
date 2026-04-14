@@ -11,12 +11,14 @@
 
 #ifndef GAME_H_
     #define GAME_H_
-    #define PLAYER_START_X (float)2.5
-    #define PLAYER_START_Y (float)2.5
-    #define MAP_WIDTH 10
-    #define MAP_HEIGHT 10
+    #define PLAYER_START_X 2.5
+    #define PLAYER_START_Y 2.5
+    #define MAP_WIDTH 5
+    #define MAP_HEIGHT 5
     #define SCREEN_WIDTH 800
     #define SCREEN_HEIGHT 600
+    #define PLAYER_STEP 0.1
+    #define BORDER_SIZE 1
 
 typedef struct player_s {
     float x;
