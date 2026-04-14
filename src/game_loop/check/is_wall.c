@@ -6,12 +6,18 @@
 */
 
 #include <stdbool.h>
+#include "game.h"
 
 #include <stdio.h>
 
-bool is_wall(int x, int y, int **map)
+bool is_wall(float x, float y, int **map)
 {
-    if (map[x][y] == 1) {
+    int ix = (int)x;
+    int iy = (int)y;
+
+    if (ix < 0 || ix >= MAP_WIDTH || iy < 0 || iy >= MAP_HEIGHT)
+        return true;
+    if (map[ix][iy] == 1) {
         printf("mur\n");
         return true;
     }

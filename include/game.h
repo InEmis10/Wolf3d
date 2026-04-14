@@ -47,6 +47,6 @@ void free_game(sfRenderWindow *window, game_t *game);
 void free_player(player_t *player);
 void free_map(int **map);
 
-bool is_wall(int x, int y, int **map);
+bool is_wall(float x, float y, int **map);
 
 #endif /* !GAME_H_ */
