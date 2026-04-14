@@ -13,36 +13,60 @@
 
 static void check_wall_front(game_t *game)
 {
-    if (game->player->x < MAP_WIDTH - BORDER_SIZE &&
-        !is_wall(game->player->x + PLAYER_STEP, game->player->y, game->map)) {
-        game->player->x += PLAYER_STEP;
+    float newX = game->player->x + game->player->dirX * PLAYER_STEP;
+    float newY = game->player->y + game->player->dirY * PLAYER_STEP;
+
+    if (!is_wall(newX, game->player->y, game->map)) {
+        game->player->x = newX;
+        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
+    }
+    if (!is_wall(game->player->x, newY, game->map)) {
+        game->player->y = newY;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
     }
 }
 
 static void check_wall_back(game_t *game)
 {
-    if (game->player->x > BORDER_SIZE &&
-        !is_wall(game->player->x - PLAYER_STEP, game->player->y, game->map)) {
-        game->player->x -= PLAYER_STEP;
+    float newX = game->player->x - game->player->dirX * PLAYER_STEP;
+    float newY = game->player->y - game->player->dirY * PLAYER_STEP;
+
+    if (!is_wall(newX, game->player->y, game->map)) {
+        game->player->x = newX;
+        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
+    }
+    if (!is_wall(game->player->x, newY, game->map)) {
+        game->player->y = newY;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
     }
 }
 
 static void check_wall_left(game_t *game)
 {
-    if (game->player->y > BORDER_SIZE &&
-        !is_wall(game->player->x, game->player->y - PLAYER_STEP, game->map)) {
-        game->player->y -= PLAYER_STEP;
+    float newX = game->player->x - game->player->planeX * PLAYER_STEP;
+    float newY = game->player->y - game->player->planeY * PLAYER_STEP;
+
+    if (!is_wall(newX, game->player->y, game->map)) {
+        game->player->x = newX;
+        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
+    }
+    if (!is_wall(game->player->x, newY, game->map)) {
+        game->player->y = newY;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
     }
 }
 
 static void check_wall_right(game_t *game)
 {
-    if (game->player->y < MAP_HEIGHT - BORDER_SIZE &&
-        !is_wall(game->player->x, game->player->y  + PLAYER_STEP, game->map)) {
-        game->player->y += PLAYER_STEP;
+    float newX = game->player->x + game->player->planeX * PLAYER_STEP;
+    float newY = game->player->y + game->player->planeY * PLAYER_STEP;
+
+    if (!is_wall(newX, game->player->y, game->map)) {
+        game->player->x = newX;
+        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
+    }
+    if (!is_wall(game->player->x, newY, game->map)) {
+        game->player->y = newY;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
     }
 }
