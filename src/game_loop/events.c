@@ -31,7 +31,7 @@ static void check_wall_back(game_t *game)
 static void check_wall_left(game_t *game)
 {
     if (game->player->y > BORDER_SIZE &&
-        !is_wall(game->player->y - PLAYER_STEP, game->player->y, game->map)) {
+        !is_wall(game->player->x, game->player->y - PLAYER_STEP, game->map)) {
         game->player->y -= PLAYER_STEP;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
     }
@@ -40,7 +40,7 @@ static void check_wall_left(game_t *game)
 static void check_wall_right(game_t *game)
 {
     if (game->player->y < MAP_HEIGHT - BORDER_SIZE &&
-        !is_wall(game->player->y + PLAYER_STEP, game->player->y, game->map)) {
+        !is_wall(game->player->x, game->player->y  + PLAYER_STEP, game->map)) {
         game->player->y += PLAYER_STEP;
         printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
     }

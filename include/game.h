@@ -18,7 +18,7 @@
     #define SCREEN_WIDTH 800
     #define SCREEN_HEIGHT 600
     #define PLAYER_STEP 0.1
-    #define BORDER_SIZE 1
+    #define BORDER_SIZE 1.4
 
 typedef struct player_s {
     float x;
