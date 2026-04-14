@@ -100,6 +100,10 @@ void update(game_t *game)
     float moveSpeed = PLAYER_STEP * dt;
     float rotSpeed = CAMERA_ROT_SPEED * dt;
 
+    if (sfKeyboard_isKeyPressed(sfKeyLShift))
+        moveSpeed = (PLAYER_STEP * 2) * dt;
+    if (sfKeyboard_isKeyPressed(sfKeyLControl))
+        moveSpeed = (PLAYER_STEP / 1.5) * dt;
     if (sfKeyboard_isKeyPressed(sfKeyZ))
         move_forward(game, moveSpeed);
 

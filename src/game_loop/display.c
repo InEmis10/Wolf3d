@@ -11,39 +11,39 @@
 
 #include "game.h"
 
-void draw_floor(sfRenderWindow *window)
+void draw_floor(sfRenderWindow *window, float jump, float sneak)
 {
     sfVector2u window_size = sfRenderWindow_getSize(window);
     sfRectangleShape *rectangle = sfRectangleShape_create();
 
     sfRectangleShape_setSize(rectangle,
-        (sfVector2f){window_size.x, window_size.y / 2});
+        (sfVector2f){window_size.x, window_size.y / 2 + sneak - jump});
     sfRectangleShape_setPosition(rectangle,
-        (sfVector2f){0, window_size.y / 2});
+        (sfVector2f){0, window_size.y / 2 - sneak + jump});
     sfRectangleShape_setFillColor(rectangle, sfColor_fromRGB(60, 179, 113));
     sfRenderWindow_drawRectangleShape(window, rectangle, NULL);
     sfRectangleShape_destroy(rectangle);
 }
 
-void draw_ceiling(sfRenderWindow *window)
+void draw_ceiling(sfRenderWindow *window, float jump, float sneak)
 {
     sfVector2u window_size = sfRenderWindow_getSize(window);
     sfRectangleShape *rectangle = sfRectangleShape_create();
 
     sfRectangleShape_setSize(rectangle,
-        (sfVector2f){window_size.x, window_size.y / 2});
+        (sfVector2f){window_size.x, window_size.y / 2 - sneak + jump});
     sfRectangleShape_setFillColor(rectangle, sfColor_fromRGB(0, 191, 255));
     sfRenderWindow_drawRectangleShape(window, rectangle, NULL);
     sfRectangleShape_destroy(rectangle);
 }
 
-void draw_floor_and_ceiling(sfRenderWindow *window)
+void draw_floor_and_ceiling(sfRenderWindow *window, float jump, float sneak)
 {
-    draw_floor(window);
-    draw_ceiling(window);
+    draw_floor(window, jump, sneak);
+    draw_ceiling(window, jump, sneak);
 }
 
-void draw_walls(sfRenderWindow *window, game_t *game)
+void draw_walls(sfRenderWindow *window, game_t *game, float jump, float sneak)
 {
     const float posX = game->player->x;
     const float posY = game->player->y;
@@ -129,9 +129,8 @@ void draw_walls(sfRenderWindow *window, game_t *game)
             perpWallDist = sideDistY - deltaDistY;
         
         int lineHeight = (int)(SCREEN_HEIGHT / perpWallDist);
-
-        int drawStart = -lineHeight / 2 + SCREEN_HEIGHT / 2;
-        int drawEnd = lineHeight / 2 + SCREEN_HEIGHT / 2;
+        int drawStart = -lineHeight / 2 + SCREEN_HEIGHT / 2 - sneak + jump;
+        int drawEnd = lineHeight / 2 + SCREEN_HEIGHT / 2 - sneak + jump;
 
         if (drawStart < 0)
             drawStart = 0;
@@ -160,9 +159,15 @@ void draw_walls(sfRenderWindow *window, game_t *game)
 void display(sfRenderWindow *window, game_t *game)
 {
     sfColor black = sfColor_fromRGB(0, 0, 0);
+    float sneak = 0.0;
+    if (sfKeyboard_isKeyPressed(sfKeyLControl))
+        sneak = 30;
+    float jump = 0.0;
+    if (sfKeyboard_isKeyPressed(sfKeySpace))
+        jump = 30;
 
     sfRenderWindow_clear(window, black);
-    draw_floor_and_ceiling(window);
-    draw_walls(window, game);
+    draw_floor_and_ceiling(window, jump, sneak);
+    draw_walls(window, game, jump, sneak);
     sfRenderWindow_display(window);
 }
