@@ -104,16 +104,24 @@ void draw_walls(sfRenderWindow *window, game_t *game)
                 side = 1;
             }
 
+            float dist = (side == 0) ? sideDistX : sideDistY;
+            if (dist > MAX_RENDER_DISTANCE) {
+                hit = -1;
+                break;
+            }
+
             if (mapX < 0 || mapX >= MAP_WIDTH ||
                 mapY < 0 || mapY >= MAP_HEIGHT) {
-                hit = 1;
-                perpWallDist = 999;
+                hit = -1;
                 break;
             }
 
             if (game->map[mapX][mapY] > 0)
                 hit = 1;
         }
+
+        if (hit == -1)
+            continue;
 
         if (side == 0)
             perpWallDist = sideDistX - deltaDistX;
@@ -134,6 +142,12 @@ void draw_walls(sfRenderWindow *window, game_t *game)
 
         if (side == 1)
             color = sfColor_fromRGB(150, 0, 0);
+
+        float shade = 1.0 - (perpWallDist / MAX_RENDER_DISTANCE);
+        if (shade < 0)
+            shade = 0;
+
+        color = sfColor_fromRGB(255 * shade, 0, 0);
         
         sfRectangleShape_setPosition(line, (sfVector2f){x, drawStart});
         sfRectangleShape_setSize(line, (sfVector2f){1, drawEnd - drawStart});

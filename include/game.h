@@ -13,14 +13,15 @@
     #define GAME_H_
     #define PLAYER_START_X 2.5
     #define PLAYER_START_Y 2.5
-    #define MAP_WIDTH 10
-    #define MAP_HEIGHT 10
+    #define MAP_WIDTH 20
+    #define MAP_HEIGHT 20
     #define SCREEN_WIDTH 800
     #define SCREEN_HEIGHT 600
     #define PLAYER_STEP 0.1
     #define BORDER_SIZE 1
     #define FOV 0.90
     #define CAMERA_ROT_SPEED 0.05
+    #define MAX_RENDER_DISTANCE 10.0
 
 typedef struct player_s {
     float x;
