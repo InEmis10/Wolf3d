@@ -16,7 +16,6 @@ void event(sfRenderWindow *window)
     sfEvent event;
 
     while (sfRenderWindow_pollEvent(window, &event)) {
-        
         if (event.type == sfEvtClosed) {
             sfRenderWindow_close(window);
             return;
