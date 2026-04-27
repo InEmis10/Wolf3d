@@ -1,28 +1,50 @@
 ##
 ## EPITECH PROJECT, 2026
-## G-CPE-200-BDX-2-1-amazed-1
+## BS_Wolf3d
 ## File description:
 ## Makefile
 ##
 
 CC = clang
 CFLAGS = -Wall -Wextra -Iinclude
+CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
+LDFLAGS = -lm
 NAME = wolf3d
 
-# COMMON_SRC = 
+COMMON_SRC = src/free/free_game.c \
+	src/free/free_map.c \
+	src/free/free_player.c
 
-# SRC = $(COMMON_SRC)
+COMMON_SRC += src/game_loop/check/is_wall.c
+
+COMMON_SRC += src/game_loop/render/apply_shading.c \
+	src/game_loop/render/proces_column.c \
+	src/game_loop/render/raycasting.c \
+	src/game_loop/render/render_utils.c \
+	src/game_loop/render/render.c
+
+COMMON_SRC += src/game_loop/display.c \
+	src/game_loop/events.c \
+	src/game_loop/game_loop.c \
+	src/game_loop/update.c
+
+COMMON_SRC += src/init/init_game.c \
+	src/init/init_map.c \
+	src/init/init_player.c
+
+COMMON_SRC += src/wolf3d.c
+
+SRC = $(COMMON_SRC)
 SRC += src/main.c
 
 TEST_SRC = $(COMMON_SRC)
-# TEST_SRC += 
 
 OBJ = $(SRC:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(OBJ) -o $(NAME) $(LIB)
+	$(CC) $(OBJ) -o $(NAME) $(LIB) $(CSFML_FLAGS) $(LDFLAGS)
 
 # lib:
 # 	make -C src/lib

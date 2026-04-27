@@ -2,3 +2,5 @@
 *.a
 wolf3d
 .vscode
+main.c
+a.out
