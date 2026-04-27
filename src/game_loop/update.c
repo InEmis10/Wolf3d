@@ -14,6 +14,7 @@ static float get_delta_time(game_t *game)
 {
     sfTime time = sfClock_getElapsedTime(game->clock);
     float dt = sfTime_asSeconds(time);
+
     sfClock_restart(game->clock);
     return dt;
 }
@@ -81,14 +82,16 @@ static void move_right(game_t *game, float moveSpeed)
 void rotate_player(game_t *game, float rotSpeed)
 {
     float oldDirX = game->player->dirX;
+    float oldPlaneX = game->player->planeX;
+
     game->player->dirX =
-        game->player->dirX * cos(rotSpeed) - game->player->dirY * sin(rotSpeed);
+        game->player->dirX * cos(rotSpeed)
+        - game->player->dirY * sin(rotSpeed);
     game->player->dirY =
         oldDirX * sin(rotSpeed) + game->player->dirY * cos(rotSpeed);
-
-    float oldPlaneX = game->player->planeX;
     game->player->planeX =
-        game->player->planeX * cos(rotSpeed) - game->player->planeY * sin(rotSpeed);
+        game->player->planeX * cos(rotSpeed)
+        - game->player->planeY * sin(rotSpeed);
     game->player->planeY =
         oldPlaneX * sin(rotSpeed) + game->player->planeY * cos(rotSpeed);
 }
@@ -96,7 +99,6 @@ void rotate_player(game_t *game, float rotSpeed)
 void update(game_t *game)
 {
     float dt = get_delta_time(game);
-
     float moveSpeed = PLAYER_STEP * dt;
     float rotSpeed = CAMERA_ROT_SPEED * dt;
 
@@ -106,19 +108,14 @@ void update(game_t *game)
         moveSpeed = (PLAYER_STEP / 1.5) * dt;
     if (sfKeyboard_isKeyPressed(sfKeyZ))
         move_forward(game, moveSpeed);
-
     if (sfKeyboard_isKeyPressed(sfKeyS))
         move_backward(game, moveSpeed);
-
     if (sfKeyboard_isKeyPressed(sfKeyQ))
         move_left(game, moveSpeed);
-
     if (sfKeyboard_isKeyPressed(sfKeyD))
         move_right(game, moveSpeed);
-
     if (sfKeyboard_isKeyPressed(sfKeyLeft))
         rotate_player(game, -rotSpeed);
-
     if (sfKeyboard_isKeyPressed(sfKeyRight))
         rotate_player(game, rotSpeed);
 }

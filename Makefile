@@ -17,6 +17,12 @@ COMMON_SRC = src/free/free_game.c \
 
 COMMON_SRC += src/game_loop/check/is_wall.c
 
+COMMON_SRC += src/game_loop/render/apply_shading.c \
+	src/game_loop/render/proces_column.c \
+	src/game_loop/render/raycasting.c \
+	src/game_loop/render/render_utils.c \
+	src/game_loop/render/render.c
+
 COMMON_SRC += src/game_loop/display.c \
 	src/game_loop/events.c \
 	src/game_loop/game_loop.c \

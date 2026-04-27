@@ -39,6 +39,40 @@ typedef struct game_s {
     sfClock *clock;
 } game_t;
 
+typedef struct {
+    float posX;
+    float posY;
+    float dirX;
+    float dirY;
+    float planeX;
+    float planeY;
+} player_pos_t;
+
+typedef struct {
+    float rayDirX;
+    float rayDirY;
+    double deltaDistX;
+    double deltaDistY;
+    double sideDistX;
+    double sideDistY;
+} ray_t;
+
+typedef struct {
+    int mapX;
+    int mapY;
+    int stepX;
+    int stepY;
+    int hit;
+    int side;
+} dda_t;
+
+typedef struct {
+    sfImage *buffer;
+    sfImage *wall_tex;
+    unsigned int tex_w;
+    unsigned int tex_h;
+} render_ctx_t;
+
 void update(game_t *game);
 void display(sfRenderWindow *window, game_t *game);
 void event(sfRenderWindow *window);
