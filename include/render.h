@@ -51,6 +51,15 @@ typedef struct {
     float sneak;
 } draw_limits_params_t;
 
+typedef struct billboard_s {
+    float x;
+    float y;
+    sfTexture *texture;
+    float height;
+    float width;
+} billboard_t;
+
+
 // raycasting.c
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
 void init_dda(dda_t *dda, ray_t *ray, player_pos_t *pos);
