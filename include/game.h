@@ -73,7 +73,7 @@ typedef struct {
     unsigned int tex_h;
 } render_ctx_t;
 
-void update(game_t *game);
+void update(game_t *game, sfRenderWindow *window);
 void display(sfRenderWindow *window, game_t *game);
 void event(sfRenderWindow *window);
 void game_loop(sfRenderWindow *window, game_t *game);

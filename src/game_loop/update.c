@@ -79,7 +79,7 @@ static void move_right(game_t *game, float moveSpeed)
     }
 }
 
-void rotate_player(game_t *game, float rotSpeed)
+void rotate_player(game_t *game, float rotSpeed, sfRenderWindow *window)
 {
     float oldDirX = game->player->dirX;
     float oldPlaneX = game->player->planeX;
@@ -94,13 +94,15 @@ void rotate_player(game_t *game, float rotSpeed)
         - game->player->planeY * sin(rotSpeed);
     game->player->planeY =
         oldPlaneX * sin(rotSpeed) + game->player->planeY * cos(rotSpeed);
+    sfMouse_setPosition((sfVector2i){sfRenderWindow_getSize(window).x / 2,
+        sfRenderWindow_getSize(window).y / 2}, window);
 }
 
-void update(game_t *game)
+void update(game_t *game, sfRenderWindow *window)
 {
     float dt = get_delta_time(game);
     float moveSpeed = PLAYER_STEP * dt;
-    float rotSpeed = CAMERA_ROT_SPEED * dt;
+    float rotSpeed = sfMouse_getPositionRenderWindow(window).x - sfRenderWindow_getSize(window).x;
 
     if (sfKeyboard_isKeyPressed(sfKeyLShift))
         moveSpeed = (PLAYER_STEP * 2) * dt;
@@ -114,8 +116,5 @@ void update(game_t *game)
         move_left(game, moveSpeed);
     if (sfKeyboard_isKeyPressed(sfKeyD))
         move_right(game, moveSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyLeft))
-        rotate_player(game, -rotSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyRight))
-        rotate_player(game, rotSpeed);
+    rotate_player(game, rotSpeed, window);
 }

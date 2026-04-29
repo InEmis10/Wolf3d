@@ -2,8 +2,6 @@
 #include <stdlib.h>
 #include "../../../include/render.h" //Tmp
 
-#include
-
 static void get_sprite_transfo(sfVector2f *buff_transfo, billboard_t *bill, player_t *plr)
 {
     float inv_det = 0;
