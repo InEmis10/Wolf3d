@@ -11,7 +11,15 @@
 
 #include <stdio.h>
 
-void event(sfRenderWindow *window)
+static void handle_light(game_t *game)
+{
+    if (game->player->light == 0)
+        game->player->light = 6.0;
+    else
+        game->player->light = 0;
+}
+
+void event(sfRenderWindow *window, game_t *game)
 {
     sfEvent event;
 
@@ -23,6 +31,9 @@ void event(sfRenderWindow *window)
         if (event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape) {
             sfRenderWindow_close(window);
             return;
+        }
+        if (event.type == sfEvtKeyPressed && event.key.code == sfKeyC) {
+            handle_light(game);
         }
     }
 }

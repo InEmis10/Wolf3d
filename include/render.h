@@ -16,7 +16,6 @@ typedef struct {
     game_t *game;
     int x;
     player_pos_t *pos;
-    float jump;
     float sneak;
 } column_params_t;
 
@@ -47,9 +46,32 @@ typedef struct {
 
 typedef struct {
     int lineHeight;
-    float jump;
     float sneak;
 } draw_limits_params_t;
+
+typedef struct {
+    float dirX;
+    float dirY;
+    float planeX;
+    float planeY;
+    float posX;
+    float posY;
+} player_dir_t;
+
+typedef struct {
+    float rayDirX0;
+    float rayDirY0;
+    float rayDirX1;
+    float rayDirY1;
+} ray_dirs_t;
+
+typedef struct {
+    float stepX;
+    float stepY;
+    float floorX;
+    float floorY;
+    float rowDist;
+} floor_step_t;
 
 typedef struct billboard_s {
     float x;
@@ -59,8 +81,26 @@ typedef struct billboard_s {
     float width;
 } billboard_t;
 
+typedef struct {
+    render_ctx_t *ctx;
+    game_t *game;
+    int y;
+    player_dir_t *dir;
+    ray_dirs_t *rays;
+    int tex_w;
+    int tex_h;
+} scanline_params_t;
 
-// raycasting.c
+typedef struct {
+    render_ctx_t *ctx;
+    floor_step_t *step;
+    int tex_w;
+    int tex_h;
+    int y;
+    int is_floor;
+    float shade;
+} row_render_t;
+
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
 void init_dda(dda_t *dda, ray_t *ray, player_pos_t *pos);
 void perform_dda(dda_t *dda, ray_t *ray, game_t *game);
@@ -71,15 +111,16 @@ void calc_draw_limits(draw_limits_params_t params, int *drawStart,
     int *drawEnd);
 double calc_wallx(wallx_params_t params);
 int calc_texx(texx_params_t params);
-sfColor apply_shading(sfColor color, int side, double perpWallDist);
+sfColor apply_shading(sfColor color, int side, double perpWallDist,
+    float light);
 void init_player_pos(player_pos_t *pos, game_t *game);
 
 // render_context.c
 void init_render_ctx(render_ctx_t *ctx);
 void cleanup_render_ctx(render_ctx_t *ctx);
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx);
-void process_column(column_params_t params);
-void draw_walls(sfRenderWindow *window, game_t *game, float jump,
-    float sneak);
+void process_column(column_params_t params, float light, float sneak);
+void draw_walls(sfRenderWindow *window, game_t *game);
+void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game);
 
 #endif /* !RENDER_H_ */

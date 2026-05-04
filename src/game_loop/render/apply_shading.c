@@ -17,9 +17,10 @@ static void apply_side_shading(sfColor *color, int side)
     }
 }
 
-static void apply_distance_shading(sfColor *color, double perpWallDist)
+static void apply_distance_shading(sfColor *color, double perpWallDist,
+    float light)
 {
-    float shade = 1.0 - (perpWallDist / MAX_RENDER_DISTANCE);
+    float shade = 1.0 - (perpWallDist / (SHADOW_DIST + light));
 
     if (shade < 0)
         shade = 0;
@@ -28,9 +29,10 @@ static void apply_distance_shading(sfColor *color, double perpWallDist)
     color->b *= shade;
 }
 
-sfColor apply_shading(sfColor color, int side, double perpWallDist)
+sfColor apply_shading(sfColor color, int side, double perpWallDist,
+    float light)
 {
     apply_side_shading(&color, side);
-    apply_distance_shading(&color, perpWallDist);
+    apply_distance_shading(&color, perpWallDist, light);
     return color;
 }
