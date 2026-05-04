@@ -94,6 +94,24 @@ typedef struct {
     float shade;
 } row_render_t;
 
+typedef struct draw_col_s {
+    column_params_t p;
+    ray_t *r;
+    dda_t *d;
+    int *draw;
+} draw_col_t;
+
+typedef struct sprite_proj_s {
+    int start_x;
+    int end_x;
+    int start_y;
+    int end_y;
+    int width;
+    int height;
+    int screen_x;
+    double transform_y;
+} sprite_proj_t;
+
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
 void init_dda(dda_t *dda, ray_t *ray, player_pos_t *pos);
 void perform_dda(dda_t *dda, ray_t *ray, game_t *game);
