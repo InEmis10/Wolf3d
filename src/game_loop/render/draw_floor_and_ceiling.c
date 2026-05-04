@@ -21,7 +21,7 @@ void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game)
     int offset = (int)(game->player->sneak);
 
     for (int y = 0; y < SCREEN_HEIGHT; y++) {
-        int horizon = SCREEN_HEIGHT / 2 + offset;
+        int horizon = SCREEN_HEIGHT / 2 - offset;
         bool is_floor = y > horizon;
         float rayDirX0 = dirX - planeX;
         float rayDirY0 = dirY - planeY;
