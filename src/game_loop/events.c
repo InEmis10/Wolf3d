@@ -19,17 +19,17 @@ static void handle_light(game_t *game)
         game->player->light = 0;
 }
 
-void event(sfRenderWindow *window, game_t *game)
+void event(game_t *game)
 {
     sfEvent event;
 
-    while (sfRenderWindow_pollEvent(window, &event)) {
+    while (sfRenderWindow_pollEvent(game->window, &event)) {
         if (event.type == sfEvtClosed) {
-            sfRenderWindow_close(window);
+            sfRenderWindow_close(game->window);
             return;
         }
         if (event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape) {
-            sfRenderWindow_close(window);
+            sfRenderWindow_close(game->window);
             return;
         }
         if (event.type == sfEvtKeyPressed && event.key.code == sfKeyC) {
