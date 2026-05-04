@@ -21,5 +21,7 @@ player_t *init_player(void)
     player->sneak = 0;
     player->light = 0;
     player->gui_id = 1;
+    player->lock_camera = 0;
+    player->lock_move = 0;
     return player;
 }
