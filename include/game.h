@@ -98,7 +98,7 @@ game_t *init_game(void);
 void free_game(game_t *game);
 void free_player(player_t *player);
 void free_map(int **map);
-void controller_move(game_t *game, sfRenderWindow *window);
+void controller_move(game_t *game);
 float get_delta_time(game_t *game);
 bool is_wall(float x, float y, int **map);
 void rotate_player(game_t *game, float rotSpeed);

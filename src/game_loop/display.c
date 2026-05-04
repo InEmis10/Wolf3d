@@ -18,6 +18,6 @@ void display(game_t *game)
     if (sfKeyboard_isKeyPressed(sfKeyLControl))
         game->player->sneak = 30;
     sfRenderWindow_clear(game->window, black);
-    draw_walls(game->window, game);
+    draw_walls(game);
     sfRenderWindow_display(game->window);
 }
