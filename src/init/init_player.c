@@ -20,5 +20,6 @@ player_t *init_player(void)
     player->planeY = FOV / 100.0f;
     player->sneak = 0;
     player->light = 0;
+    player->gui_id = 1;
     return player;
 }
