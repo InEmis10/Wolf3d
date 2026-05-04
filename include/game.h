@@ -36,10 +36,22 @@ typedef struct player_s {
     float light;
 } player_t;
 
+typedef struct sprite_s {
+    float x;
+    float y;
+    sfImage *texture;
+    int uDiv;
+    int vDiv;
+    int vMove;
+    int vMoveScreen;
+} sprite_t;
+
 typedef struct game_s {
     player_t *player;
     int **map;
     sfClock *clock;
+    sprite_t *sprites;
+    int num_sprites;
 } game_t;
 
 typedef struct {

@@ -22,7 +22,8 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/proces_column.c \
 	src/game_loop/render/raycasting.c \
 	src/game_loop/render/render_utils.c \
-	src/game_loop/render/render.c
+	src/game_loop/render/render.c \
+	src/game_loop/render/sprites.c
 
 COMMON_SRC += src/game_loop/display.c \
 	src/game_loop/events.c \

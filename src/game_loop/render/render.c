@@ -75,6 +75,7 @@ void draw_walls(sfRenderWindow *window, game_t *game)
             game->player->sneak}, game->player->light, game->player->sneak);
         x++;
     }
+    draw_sprites(&ctx, game, &pos);
     render_to_window(window, &ctx);
     cleanup_render_ctx(&ctx);
 }
