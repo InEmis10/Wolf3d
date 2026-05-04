@@ -40,6 +40,7 @@ typedef struct game_s {
     player_t *player;
     int **map;
     sfClock *clock;
+    sfRenderWindow *window;
 } game_t;
 
 typedef struct {
@@ -79,13 +80,13 @@ typedef struct {
 } render_ctx_t;
 
 void update(game_t *game);
-void display(sfRenderWindow *window, game_t *game);
-void event(sfRenderWindow *window, game_t *game);
-void game_loop(sfRenderWindow *window, game_t *game);
+void display(game_t *game);
+void event(game_t *game);
+void game_loop(game_t *game);
 player_t *init_player(void);
 int **init_map(void);
 game_t *init_game(void);
-void free_game(sfRenderWindow *window, game_t *game);
+void free_game(game_t *game);
 void free_player(player_t *player);
 void free_map(int **map);
 
