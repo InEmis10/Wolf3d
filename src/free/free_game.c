@@ -10,6 +10,14 @@
 #include <SFML/Graphics/RenderWindow.h>
 #include <stdlib.h>
 
+void destroy_images(game_t *game)
+{
+    for (int i = 0; i < game->num_sprites; i++) {
+        if (game->sprites[i].texture)
+            sfImage_destroy(game->sprites[i].texture);
+    }
+}
+
 void free_game(sfRenderWindow *window, game_t *game)
 {
     if (game && game->player)
@@ -19,10 +27,7 @@ void free_game(sfRenderWindow *window, game_t *game)
     if (game && game->clock)
         sfClock_destroy(game->clock);
     if (game && game->sprites) {
-        for (int i = 0; i < game->num_sprites; i++) {
-            if (game->sprites[i].texture)
-                sfImage_destroy(game->sprites[i].texture);
-        }
+        destroy_images(game);
         free(game->sprites);
     }
     if (window)
