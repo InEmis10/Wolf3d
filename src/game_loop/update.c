@@ -103,20 +103,24 @@ void update(game_t *game, float dt)
     float moveSpeed = PLAYER_STEP * dt;
     float rotSpeed = CAMERA_ROT_SPEED * dt;
 
-    if (sfKeyboard_isKeyPressed(sfKeyLShift))
-        moveSpeed = (PLAYER_STEP * 2) * dt;
-    if (sfKeyboard_isKeyPressed(sfKeyLControl))
-        moveSpeed = (PLAYER_STEP / 1.5) * dt;
-    if (sfKeyboard_isKeyPressed(sfKeyZ))
-        move_forward(game, moveSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyS))
-        move_backward(game, moveSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyQ))
-        move_left(game, moveSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyD))
-        move_right(game, moveSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyLeft))
-        rotate_player(game, -rotSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyRight))
-        rotate_player(game, rotSpeed);
+    if (game->player->lock_move == 0) {
+        if (sfKeyboard_isKeyPressed(sfKeyLShift))
+            moveSpeed = (PLAYER_STEP * 2) * dt;
+        if (sfKeyboard_isKeyPressed(sfKeyLControl))
+            moveSpeed = (PLAYER_STEP / 1.5) * dt;
+        if (sfKeyboard_isKeyPressed(sfKeyZ))
+            move_forward(game, moveSpeed);
+        if (sfKeyboard_isKeyPressed(sfKeyS))
+            move_backward(game, moveSpeed);
+        if (sfKeyboard_isKeyPressed(sfKeyQ))
+            move_left(game, moveSpeed);
+        if (sfKeyboard_isKeyPressed(sfKeyD))
+            move_right(game, moveSpeed);
+    }
+    if (game->player->lock_camera == 0) {
+        if (sfKeyboard_isKeyPressed(sfKeyLeft))
+            rotate_player(game, -rotSpeed);
+        if (sfKeyboard_isKeyPressed(sfKeyRight))
+            rotate_player(game, rotSpeed);
+    }
 }
