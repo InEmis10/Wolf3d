@@ -83,17 +83,18 @@ void rotate_player(game_t *game, float rotSpeed)
 {
     float oldDirX = game->player->dirX;
     float oldPlaneX = game->player->planeX;
+    rotSpeed = rotSpeed * MOUSE_SENSITIVITY;
 
-    game->player->dirX =
-        game->player->dirX * cos(rotSpeed)
-        - game->player->dirY * sin(rotSpeed);
+    game->player->dirX = (float)
+        (game->player->dirX * cosf(rotSpeed)
+        - game->player->dirY * sinf(rotSpeed));
     game->player->dirY =
-        oldDirX * sin(rotSpeed) + game->player->dirY * cos(rotSpeed);
+        oldDirX * sinf(rotSpeed) + game->player->dirY * cosf(rotSpeed);
     game->player->planeX =
-        game->player->planeX * cos(rotSpeed)
-        - game->player->planeY * sin(rotSpeed);
+        game->player->planeX * cosf(rotSpeed)
+        - game->player->planeY * sinf(rotSpeed);
     game->player->planeY =
-        oldPlaneX * sin(rotSpeed) + game->player->planeY * cos(rotSpeed);
+        oldPlaneX * sinf(rotSpeed) + game->player->planeY * cosf(rotSpeed);
 }
 
 void update(game_t *game, float dt)
