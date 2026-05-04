@@ -24,6 +24,15 @@
     #define MAX_RENDER_DISTANCE 10.0
     #define SHADOW_DIST 5.0
     #define FPS 60.0
+    #define DEAD_ZONE 10.0f
+    #define A_BUTTON 0
+    #define B_BUTTON 1
+    #define X_BUTTON 2
+    #define Y_BUTTON 3
+    #define LB_BUTTON 4
+    #define RB_BUTTON 5
+    #define START_BUTTON 7
+    #define BACK_BUTTON 6
 
 typedef struct player_s {
     float x;
@@ -89,7 +98,9 @@ game_t *init_game(void);
 void free_game(game_t *game);
 void free_player(player_t *player);
 void free_map(int **map);
-
+void controller_move(game_t *game, sfRenderWindow *window);
+float get_delta_time(game_t *game);
 bool is_wall(float x, float y, int **map);
+void rotate_player(game_t *game, float rotSpeed);
 
 #endif /* !GAME_H_ */

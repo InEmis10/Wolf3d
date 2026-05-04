@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <math.h>
 
-static float get_delta_time(game_t *game)
+float get_delta_time(game_t *game)
 {
     sfTime time = sfClock_getElapsedTime(game->clock);
     float dt = sfTime_asSeconds(time);
@@ -118,4 +118,5 @@ void update(game_t *game)
         rotate_player(game, -rotSpeed);
     if (sfKeyboard_isKeyPressed(sfKeyRight))
         rotate_player(game, rotSpeed);
+    controller_move(game);
 }
