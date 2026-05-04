@@ -49,7 +49,51 @@ typedef struct {
     float sneak;
 } draw_limits_params_t;
 
-// raycasting.c
+typedef struct {
+    float dirX;
+    float dirY;
+    float planeX;
+    float planeY;
+    float posX;
+    float posY;
+} player_dir_t;
+
+typedef struct {
+    float rayDirX0;
+    float rayDirY0;
+    float rayDirX1;
+    float rayDirY1;
+} ray_dirs_t;
+
+typedef struct {
+    float stepX;
+    float stepY;
+    float floorX;
+    float floorY;
+    float rowDist;
+} floor_step_t;
+
+
+typedef struct {
+    render_ctx_t *ctx;
+    game_t *game;
+    int y;
+    player_dir_t *dir;
+    ray_dirs_t *rays;
+    int tex_w;
+    int tex_h;
+} scanline_params_t;
+
+typedef struct {
+    render_ctx_t *ctx;
+    floor_step_t *step;
+    int tex_w;
+    int tex_h;
+    int y;
+    int is_floor;
+    float shade;
+} row_render_t;
+
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
 void init_dda(dda_t *dda, ray_t *ray, player_pos_t *pos);
 void perform_dda(dda_t *dda, ray_t *ray, game_t *game);
