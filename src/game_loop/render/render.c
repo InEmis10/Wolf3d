@@ -11,12 +11,10 @@
 
 static void clear_buffer(sfImage *buffer)
 {
-    sfColor clear;
-    int i;
-    int j;
+    sfColor clear = (sfColor){0, 0, 0, 0};
+    int i = 0;
+    int j = 0;
 
-    clear = (sfColor){0, 0, 0, 0};
-    i = 0;
     while (i < SCREEN_WIDTH) {
         j = 0;
         while (j < SCREEN_HEIGHT) {
@@ -36,6 +34,8 @@ void init_render_ctx(render_ctx_t *ctx)
     ctx->tex_w = sfImage_getSize(ctx->wall_tex).x;
     ctx->tex_h = sfImage_getSize(ctx->wall_tex).y;
     clear_buffer(ctx->buffer);
+    for (int x = 0; x < SCREEN_WIDTH; x++)
+        ctx->z_buffer[x] = 0.0;
 }
 
 void cleanup_render_ctx(render_ctx_t *ctx)
@@ -60,21 +60,35 @@ void render_to_window(sfRenderWindow *window, render_ctx_t *ctx)
     sfSprite_destroy(sprite);
 }
 
+static void render_columns(render_ctx_t *ctx, game_t *game,
+    player_pos_t *pos)
+{
+    column_params_t params;
+    int x = 0;
+
+    while (x < SCREEN_WIDTH) {
+        params.ctx = ctx;
+        params.game = game;
+        params.x = x;
+        params.pos = pos;
+        params.sneak = game->player->sneak;
+        process_column(&params,
+            game->player->light,
+            game->player->sneak);
+        x++;
+    }
+}
+
 void draw_walls(game_t *game)
 {
     render_ctx_t ctx;
     player_pos_t pos;
-    int x;
 
     init_player_pos(&pos, game);
     init_render_ctx(&ctx);
     draw_floor_and_ceiling(&ctx, game);
-    x = 0;
-    while (x < SCREEN_WIDTH) {
-        process_column((column_params_t){&ctx, game, x, &pos,
-            game->player->sneak}, game->player->light, game->player->sneak);
-        x++;
-    }
+    render_columns(&ctx, game, &pos);
+    draw_sprites(&ctx, game, &pos);
     render_to_window(game->window, &ctx);
     cleanup_render_ctx(&ctx);
 }
