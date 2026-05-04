@@ -51,17 +51,23 @@ static void draw_wall_column(wall_col_params_t p, float light, float sneak)
     }
 }
 
-static void draw_column(column_params_t p, ray_t *r, dda_t *d, int draw[2],
-    float light, float sneak)
+static void draw_column(draw_col_t c, float light, float sneak)
 {
-    double dist = calc_perp_dist(d, r);
-    double wall_x = calc_wallx((wallx_params_t){d, p.pos, r, dist});
-    int tex_x = calc_texx((texx_params_t){d, r, wall_x, p.ctx->tex_w});
-    int h = (int)(SCREEN_HEIGHT / dist);
+    double dist;
+    double wall_x;
+    int tex_x;
+    int h;
 
-    p.ctx->z_buffer[p.x] = dist;
+    dist = calc_perp_dist(c.d, c.r);
+    wall_x = calc_wallx((wallx_params_t){c.d, c.p.pos, c.r, dist});
+    tex_x = calc_texx((texx_params_t){c.d, c.r, wall_x,
+        c.p.ctx->tex_w});
+    h = (int)(SCREEN_HEIGHT / dist);
+    c.p.ctx->z_buffer[c.p.x] = dist;
     draw_wall_column((wall_col_params_t){
-    p.ctx, p.x, draw[0], draw[1], tex_x, h, d, dist}, light, sneak);
+        c.p.ctx, c.p.x, c.draw[0], c.draw[1],
+        tex_x, h, c.d, dist
+    }, light, sneak);
 }
 
 void process_column(column_params_t p, float light, float sneak)
@@ -70,11 +76,16 @@ void process_column(column_params_t p, float light, float sneak)
     dda_t d;
     int draw[2];
     int line_h;
+    draw_col_t c;
 
     init_column(&r, &d, p);
     if (d.hit == -1)
         return;
     line_h = get_line_height(&d, &r);
     get_draw_limits(line_h, p.sneak, draw);
-    draw_column(p, &r, &d, draw, light, sneak);
+    c.p = p;
+    c.r = &r;
+    c.d = &d;
+    c.draw = draw;
+    draw_column(c, light, sneak);
 }

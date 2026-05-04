@@ -11,108 +11,163 @@
 #include "game.h"
 #include "render.h"
 
-static void swap_sprites(int *sprite_order, double *sprite_distance, int i, int j)
+static void swap(int *order, double *dist, int i, int j)
 {
-    int temp_order = sprite_order[i];
-    double temp_dist = sprite_distance[i];
+    int tmp_o;
+    double tmp_d;
 
-    sprite_order[i] = sprite_order[j];
-    sprite_distance[i] = sprite_distance[j];
-    sprite_order[j] = temp_order;
-    sprite_distance[j] = temp_dist;
+    tmp_o = order[i];
+    tmp_d = dist[i];
+    order[i] = order[j];
+    dist[i] = dist[j];
+    order[j] = tmp_o;
+    dist[j] = tmp_d;
 }
 
-void sort_sprites(int *sprite_order, double *sprite_distance, int num_sprites)
+static void sort_inner(int *order, double *dist, int i, int n)
 {
-    int i = 0;
-    int j = 0;
+    int j;
 
-    while (i < num_sprites - 1) {
-        j = i + 1;
-        while (j < num_sprites) {
-            if (sprite_distance[i] < sprite_distance[j]) {
-                swap_sprites(sprite_order, sprite_distance, i, j);
-            }
-            j++;
-        }
+    j = i + 1;
+    while (j < n) {
+        if (dist[i] < dist[j])
+            swap(order, dist, i, j);
+        j++;
+    }
+}
+
+void sort_sprites(int *order, double *dist, int n)
+{
+    int i;
+
+    i = 0;
+    while (i < n - 1) {
+        sort_inner(order, dist, i, n);
         i++;
     }
 }
 
-static void draw_sprite_column(render_ctx_t *ctx, sprite_t sprite,
-    int stripe, int sprite_height, int draw_start_y, int draw_end_y,
-    int tex_x)
+static void draw_column(render_ctx_t *ctx, sprite_t sp,
+    sprite_proj_t *p, int stripe)
 {
-    int y = draw_start_y;
-    int d = 0;
-    sfColor color;
+    int y;
+    int d;
+    int tex_y;
+    sfColor c;
 
-    while (y < draw_end_y) {
-        d = y * 256 - SCREEN_HEIGHT * 128 + sprite_height * 128;
-        int tex_y = ((d * sfImage_getSize(sprite.texture).y) / sprite_height) / 256;
-        color = sfImage_getPixel(sprite.texture, tex_x, tex_y);
-        if (color.a > 0) {
-            sfImage_setPixel(ctx->buffer, stripe, y, color);
-        }
+    y = p->start_y;
+    while (y < p->end_y) {
+        d = y * 256 - SCREEN_HEIGHT * 128 + p->height * 128;
+        tex_y = ((d * sfImage_getSize(sp.texture).y)
+            / p->height) / 256;
+        c = sfImage_getPixel(sp.texture, stripe, tex_y);
+        if (c.a > 0)
+            sfImage_setPixel(ctx->buffer, stripe, y, c);
         y++;
     }
 }
 
-void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos)
+static void compute_proj(sprite_proj_t *p, player_pos_t *pos,
+    sprite_t sp)
 {
-    int *sprite_order = malloc(sizeof(int) * game->num_sprites);
-    double *sprite_distance = malloc(sizeof(double) * game->num_sprites);
-    int i = 0;
+    double inv;
+    double sx;
+    double sy;
+    double tx;
 
-    while (i < game->num_sprites) {
-        sprite_order[i] = i;
-        sprite_distance[i] = ((pos->posX - game->sprites[i].x) *
-            (pos->posX - game->sprites[i].x) +
-            (pos->posY - game->sprites[i].y) *
-            (pos->posY - game->sprites[i].y));
-        i++;
+    inv = 1.0 / (pos->planeX * pos->dirY
+        - pos->dirX * pos->planeY);
+    sx = sp.x - pos->posX;
+    sy = sp.y - pos->posY;
+    tx = inv * (pos->dirY * sx - pos->dirX * sy);
+    p->transform_y = inv * (-pos->planeY * sx + pos->planeX * sy);
+    p->screen_x = (int)((SCREEN_WIDTH / 2)
+        * (1 + tx / p->transform_y));
+}
+
+static void compute_size(sprite_proj_t *p, sprite_t sp)
+{
+    p->height = abs((int)(SCREEN_HEIGHT / p->transform_y));
+    p->width = p->height;
+    p->start_y = -p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen;
+    p->end_y = p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen;
+    if (p->start_y < 0)
+        p->start_y = 0;
+    if (p->end_y >= SCREEN_HEIGHT)
+        p->end_y = SCREEN_HEIGHT - 1;
+    p->start_x = -p->width / 2 + p->screen_x;
+    p->end_x = p->width / 2 + p->screen_x;
+    if (p->start_x < 0)
+        p->start_x = 0;
+    if (p->end_x >= SCREEN_WIDTH)
+        p->end_x = SCREEN_WIDTH - 1;
+}
+
+static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
+    sprite_proj_t *p)
+{
+    int x;
+
+    x = p->start_x;
+    while (x < p->end_x) {
+        if (p->transform_y <= 0 || x <= 0 || x >= SCREEN_WIDTH) {
+            x++;
+            continue;
+        }
+        if (ctx->z_buffer[x] != 0.0
+            && p->transform_y >= ctx->z_buffer[x]) {
+            x++;
+            continue;
+        }
+        draw_column(ctx, sp, p, x);
+        x++;
     }
-    sort_sprites(sprite_order, sprite_distance, game->num_sprites);
+}
+
+static void init_sprites(int *order, double *dist,
+    game_t *game, player_pos_t *pos)
+{
+    int i;
 
     i = 0;
     while (i < game->num_sprites) {
-        int sprite_index = sprite_order[i];
-        sprite_t sprite = game->sprites[sprite_index];
-        double sprite_x = sprite.x - pos->posX;
-        double sprite_y = sprite.y - pos->posY;
-
-        double inv_det = 1.0 / (pos->planeX * pos->dirY - pos->dirX * pos->planeY);
-        double transform_x = inv_det * (pos->dirY * sprite_x - pos->dirX * sprite_y);
-        double transform_y = inv_det * (-pos->planeY * sprite_x + pos->planeX * sprite_y);
-
-        int sprite_screen_x = (int)((SCREEN_WIDTH / 2) * (1 + transform_x / transform_y));
-
-        int sprite_height = abs((int)(SCREEN_HEIGHT / transform_y));
-        int draw_start_y = -sprite_height / 2 + SCREEN_HEIGHT / 2 + sprite.vMoveScreen;
-        int draw_end_y = sprite_height / 2 + SCREEN_HEIGHT / 2 + sprite.vMoveScreen;
-
-        if (draw_start_y < 0) draw_start_y = 0;
-        if (draw_end_y >= SCREEN_HEIGHT) draw_end_y = SCREEN_HEIGHT - 1;
-
-        int sprite_width = abs((int)(SCREEN_HEIGHT / transform_y));
-        int draw_start_x = -sprite_width / 2 + sprite_screen_x;
-        int draw_end_x = sprite_width / 2 + sprite_screen_x;
-
-        if (draw_start_x < 0) draw_start_x = 0;
-        if (draw_end_x >= SCREEN_WIDTH) draw_end_x = SCREEN_WIDTH - 1;
-
-        int stripe = draw_start_x;
-        while (stripe < draw_end_x) {
-            int tex_x = (int)(256 * (stripe - (-sprite_width / 2 + sprite_screen_x)) * sfImage_getSize(sprite.texture).x / sprite_width) / 256;
-            if (transform_y > 0 && stripe > 0 && stripe < SCREEN_WIDTH &&
-                (ctx->z_buffer[stripe] == 0.0 || transform_y < ctx->z_buffer[stripe])) {
-                draw_sprite_column(ctx, sprite, stripe, sprite_height,
-                    draw_start_y, draw_end_y, tex_x);
-            }
-            stripe++;
-        }
+        order[i] = i;
+        dist[i] = pow(pos->posX - game->sprites[i].x, 2)
+            + pow(pos->posY - game->sprites[i].y, 2);
         i++;
     }
-    free(sprite_order);
-    free(sprite_distance);
+}
+
+static void render_sprites(render_ctx_t *ctx, game_t *game,
+    player_pos_t *pos, int *order)
+{
+    int i;
+    sprite_proj_t p;
+    sprite_t sp;
+
+    i = 0;
+    while (i < game->num_sprites) {
+        sp = game->sprites[order[i]];
+        compute_proj(&p, pos, sp);
+        compute_size(&p, sp);
+        draw_sprite(ctx, sp, &p);
+        i++;
+    }
+}
+
+void draw_sprites(render_ctx_t *ctx, game_t *game,
+    player_pos_t *pos)
+{
+    int n;
+    int *order;
+    double *dist;
+
+    n = game->num_sprites;
+    order = malloc(sizeof(int) * n);
+    dist = malloc(sizeof(double) * n);
+    init_sprites(order, dist, game, pos);
+    sort_sprites(order, dist, n);
+    render_sprites(ctx, game, pos, order);
+    free(order);
+    free(dist);
 }
