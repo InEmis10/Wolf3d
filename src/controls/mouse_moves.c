@@ -18,8 +18,9 @@ int mouse_move(game_t *game, float dt, int old)
         printf("%i\n", sfMouse_getPositionRenderWindow(game->window).x);
     }
     sfRenderWindow_setMouseCursorVisible(game->window, false);
-    rotate_player(game, sfMouse_getPositionRenderWindow(game->window).x - old);
-    //sfMouse_setPositionRenderWindow((sfVector2i){0}, game->window);
+    rotate_player(game, (float)
+        (sfMouse_getPositionRenderWindow(game->window).x - old));
+    sfMouse_setPositionRenderWindow((sfVector2i){0}, game->window);
     return sfMouse_getPositionRenderWindow(game->window).x;
 }
 
