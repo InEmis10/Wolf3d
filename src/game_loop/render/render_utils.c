@@ -20,39 +20,41 @@ double calc_perp_dist(dda_t *dda, ray_t *ray)
     return perpWallDist;
 }
 
-void calc_draw_limits(draw_limits_params_t params, int *drawStart,
+void calc_draw_limits(draw_limits_params_t *params, int *drawStart,
     int *drawEnd)
 {
-    *drawStart = -params.lineHeight / 2 + SCREEN_HEIGHT / 2;
-    *drawStart = *drawStart - params.sneak;
-    *drawEnd = params.lineHeight / 2 + SCREEN_HEIGHT / 2;
-    *drawEnd = *drawEnd - params.sneak;
+    *drawStart = -params->lineHeight / 2 + SCREEN_HEIGHT / 2;
+    *drawStart = *drawStart - params->sneak;
+    *drawEnd = params->lineHeight / 2 + SCREEN_HEIGHT / 2;
+    *drawEnd = *drawEnd - params->sneak;
     if (*drawStart < 0)
         *drawStart = 0;
     if (*drawEnd >= SCREEN_HEIGHT)
         *drawEnd = SCREEN_HEIGHT - 1;
 }
 
-double calc_wallx(wallx_params_t params)
+double calc_wallx(wallx_params_t *params)
 {
     double wallX;
 
-    if (params.dda->side == 0)
-        wallX = params.pos->posY + params.perpWallDist * params.ray->rayDirY;
+    if (params->dda->side == 0)
+        wallX =
+        params->pos->posY + params->perpWallDist * params->ray->rayDirY;
     else
-        wallX = params.pos->posX + params.perpWallDist * params.ray->rayDirX;
+        wallX =
+        params->pos->posX + params->perpWallDist * params->ray->rayDirX;
     wallX -= floor(wallX);
     return wallX;
 }
 
-int calc_texx(texx_params_t params)
+int calc_texx(texx_params_t *params)
 {
-    int texX = (int)(params.wallX * params.tex_w);
+    int texX = (int)(params->wallX * params->tex_w);
 
-    if (params.dda->side == 0 && params.ray->rayDirX > 0)
-        texX = params.tex_w - texX - 1;
-    if (params.dda->side == 1 && params.ray->rayDirY < 0)
-        texX = params.tex_w - texX - 1;
+    if (params->dda->side == 0 && params->ray->rayDirX > 0)
+        texX = params->tex_w - texX - 1;
+    if (params->dda->side == 1 && params->ray->rayDirY < 0)
+        texX = params->tex_w - texX - 1;
     return texX;
 }
 

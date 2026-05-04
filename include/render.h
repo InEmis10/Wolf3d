@@ -73,7 +73,6 @@ typedef struct {
     float rowDist;
 } floor_step_t;
 
-
 typedef struct {
     render_ctx_t *ctx;
     game_t *game;
@@ -95,7 +94,7 @@ typedef struct {
 } row_render_t;
 
 typedef struct draw_col_s {
-    column_params_t p;
+    column_params_t *p;
     ray_t *r;
     dda_t *d;
     int *draw;
@@ -118,10 +117,10 @@ void perform_dda(dda_t *dda, ray_t *ray, game_t *game);
 
 // render_utils.c
 double calc_perp_dist(dda_t *dda, ray_t *ray);
-void calc_draw_limits(draw_limits_params_t params, int *drawStart,
+void calc_draw_limits(draw_limits_params_t *params, int *drawStart,
     int *drawEnd);
-double calc_wallx(wallx_params_t params);
-int calc_texx(texx_params_t params);
+double calc_wallx(wallx_params_t *params);
+int calc_texx(texx_params_t *params);
 sfColor apply_shading(sfColor color, int side, double perpWallDist,
     float light);
 void init_player_pos(player_pos_t *pos, game_t *game);
@@ -129,10 +128,11 @@ void init_player_pos(player_pos_t *pos, game_t *game);
 void init_render_ctx(render_ctx_t *ctx);
 void cleanup_render_ctx(render_ctx_t *ctx);
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx);
-void process_column(column_params_t params, float light, float sneak);
+void process_column(column_params_t *p, float light, float sneak);
 void draw_walls(sfRenderWindow *window, game_t *game);
 void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game);
 void sort_sprites(int *sprite_order, double *sprite_distance, int num_sprites);
 void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos);
+void sort_sprites(int *order, double *dist, int n);
 
 #endif /* !RENDER_H_ */
