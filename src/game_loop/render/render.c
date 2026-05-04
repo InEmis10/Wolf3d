@@ -31,6 +31,8 @@ void init_render_ctx(render_ctx_t *ctx)
 {
     ctx->buffer = sfImage_create(SCREEN_WIDTH, SCREEN_HEIGHT);
     ctx->wall_tex = sfImage_createFromFile("assets/greystone.png");
+    ctx->floor_tex = sfImage_createFromFile("assets/colorstone.png");
+    ctx->ceil_tex = sfImage_createFromFile("assets/wood.png");
     ctx->tex_w = sfImage_getSize(ctx->wall_tex).x;
     ctx->tex_h = sfImage_getSize(ctx->wall_tex).y;
     clear_buffer(ctx->buffer);
@@ -39,6 +41,8 @@ void init_render_ctx(render_ctx_t *ctx)
 void cleanup_render_ctx(render_ctx_t *ctx)
 {
     sfImage_destroy(ctx->wall_tex);
+    sfImage_destroy(ctx->floor_tex);
+    sfImage_destroy(ctx->ceil_tex);
     sfImage_destroy(ctx->buffer);
 }
 
@@ -64,6 +68,7 @@ void draw_walls(sfRenderWindow *window, game_t *game)
 
     init_player_pos(&pos, game);
     init_render_ctx(&ctx);
+    draw_floor_and_ceiling(&ctx, game);
     x = 0;
     while (x < SCREEN_WIDTH) {
         process_column((column_params_t){&ctx, game, x, &pos,

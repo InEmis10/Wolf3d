@@ -72,6 +72,8 @@ typedef struct {
 typedef struct {
     sfImage *buffer;
     sfImage *wall_tex;
+    sfImage *floor_tex;
+    sfImage *ceil_tex;
     unsigned int tex_w;
     unsigned int tex_h;
 } render_ctx_t;
