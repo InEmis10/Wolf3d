@@ -38,6 +38,16 @@ COMMON_SRC += src/init/init_game.c \
 
 COMMON_SRC += src/wolf3d.c
 
+##GUI / WIDGETS
+COMMON_SRC += src/gui/draw_gui.c \
+			  src/gui/pause/set_up.c \
+			  src/gui/wigets/create_frame.c \
+			  src/gui/wigets/button_handler.c
+
+##MAIN MENU
+COMMON_SRC += src/gui/mainmenu/set_up.c \
+			  src/gui/mainmenu/play_button.c
+
 SRC = $(COMMON_SRC)
 SRC += src/main.c
 

@@ -8,6 +8,7 @@
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/System/Clock.h>
 #include <stdbool.h>
+#include "gui.h"
 
 #ifndef GAME_H_
     #define GAME_H_
@@ -26,6 +27,7 @@
     #define FPS 60.0
 
 typedef struct player_s {
+    enum gui_id gui_id;
     float x;
     float y;
     float dirX;
@@ -41,6 +43,7 @@ typedef struct game_s {
     int **map;
     sfClock *clock;
     sfRenderWindow *window;
+    gui_t *guis;
 } game_t;
 
 typedef struct {
