@@ -12,9 +12,14 @@
 
 void destroy_images(game_t *game)
 {
-    for (int i = 0; i < game->num_sprites; i++) {
+    int i = 0;
+
+    if (!game || game->num_sprites <= 0 || !game->sprites)
+        return;
+    while (i < game->num_sprites) {
         if (game->sprites[i].texture)
             sfImage_destroy(game->sprites[i].texture);
+        i++;
     }
 }
 
