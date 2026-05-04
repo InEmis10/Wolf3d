@@ -24,9 +24,9 @@ void calc_draw_limits(draw_limits_params_t params, int *drawStart,
     int *drawEnd)
 {
     *drawStart = -params.lineHeight / 2 + SCREEN_HEIGHT / 2;
-    *drawStart = *drawStart - params.sneak + params.jump;
+    *drawStart = *drawStart - params.sneak;
     *drawEnd = params.lineHeight / 2 + SCREEN_HEIGHT / 2;
-    *drawEnd = *drawEnd - params.sneak + params.jump;
+    *drawEnd = *drawEnd - params.sneak;
     if (*drawStart < 0)
         *drawStart = 0;
     if (*drawEnd >= SCREEN_HEIGHT)

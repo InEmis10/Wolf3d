@@ -27,7 +27,7 @@ static void clear_buffer(sfImage *buffer)
     }
 }
 
-void init_render_ctx(render_ctx_t *ctx)
+void init_render_ctx(render_ctx_t *ctx, float sneak)
 {
     ctx->buffer = sfImage_create(SCREEN_WIDTH, SCREEN_HEIGHT);
     ctx->wall_tex = sfImage_createFromFile("assets/greystone.png");
@@ -56,18 +56,18 @@ void render_to_window(sfRenderWindow *window, render_ctx_t *ctx)
     sfSprite_destroy(sprite);
 }
 
-void draw_walls(sfRenderWindow *window, game_t *game, float jump,
-    float sneak)
+void draw_walls(sfRenderWindow *window, game_t *game)
 {
     render_ctx_t ctx;
     player_pos_t pos;
     int x;
 
     init_player_pos(&pos, game);
-    init_render_ctx(&ctx);
+    init_render_ctx(&ctx, game->player->sneak);
     x = 0;
     while (x < SCREEN_WIDTH) {
-        process_column((column_params_t){&ctx, game, x, &pos, jump, sneak});
+        process_column((column_params_t){&ctx, game, x, &pos,
+            game->player->sneak}, game->player->light);
         x++;
     }
     render_to_window(window, &ctx);

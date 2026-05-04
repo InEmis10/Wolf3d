@@ -16,7 +16,6 @@ typedef struct {
     game_t *game;
     int x;
     player_pos_t *pos;
-    float jump;
     float sneak;
 } column_params_t;
 
@@ -47,7 +46,6 @@ typedef struct {
 
 typedef struct {
     int lineHeight;
-    float jump;
     float sneak;
 } draw_limits_params_t;
 
@@ -62,15 +60,15 @@ void calc_draw_limits(draw_limits_params_t params, int *drawStart,
     int *drawEnd);
 double calc_wallx(wallx_params_t params);
 int calc_texx(texx_params_t params);
-sfColor apply_shading(sfColor color, int side, double perpWallDist);
+sfColor apply_shading(sfColor color, int side, double perpWallDist,
+    float light);
 void init_player_pos(player_pos_t *pos, game_t *game);
 
 // render_context.c
-void init_render_ctx(render_ctx_t *ctx);
+void init_render_ctx(render_ctx_t *ctx, float sneak);
 void cleanup_render_ctx(render_ctx_t *ctx);
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx);
-void process_column(column_params_t params);
-void draw_walls(sfRenderWindow *window, game_t *game, float jump,
-    float sneak);
+void process_column(column_params_t params, float light);
+void draw_walls(sfRenderWindow *window, game_t *game);
 
 #endif /* !RENDER_H_ */

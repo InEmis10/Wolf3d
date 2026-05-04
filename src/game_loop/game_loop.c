@@ -11,7 +11,7 @@
 void game_loop(sfRenderWindow *window, game_t *game)
 {
     while (sfRenderWindow_isOpen(window)) {
-        event(window);
+        event(window, game);
         update(game);
         display(window, game);
     }

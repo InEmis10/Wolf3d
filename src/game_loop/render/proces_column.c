@@ -23,13 +23,13 @@ static int get_line_height(dda_t *d, ray_t *r)
     return ((int)(SCREEN_HEIGHT / dist));
 }
 
-static void get_draw_limits(int h, int jump, int sneak, int draw[2])
+static void get_draw_limits(int h, int sneak, int draw[2])
 {
-    calc_draw_limits((draw_limits_params_t){h, jump, sneak},
+    calc_draw_limits((draw_limits_params_t){h, sneak},
     &draw[0], &draw[1]);
 }
 
-static void draw_wall_column(wall_col_params_t p)
+static void draw_wall_column(wall_col_params_t p, float light)
 {
     double step;
     double texPos;
@@ -44,13 +44,14 @@ static void draw_wall_column(wall_col_params_t p)
         texY = (int)texPos & (p.ctx->tex_h - 1);
         texPos += step;
         color = sfImage_getPixel(p.ctx->wall_tex, p.texX, texY);
-        color = apply_shading(color, p.dda->side, p.perpWallDist);
+        color = apply_shading(color, p.dda->side, p.perpWallDist, light);
         sfImage_setPixel(p.ctx->buffer, p.x, y, color);
         y++;
     }
 }
 
-static void draw_column(column_params_t p, ray_t *r, dda_t *d, int draw[2])
+static void draw_column(column_params_t p, ray_t *r, dda_t *d, int draw[2],
+    float light)
 {
     double dist = calc_perp_dist(d, r);
     double wall_x = calc_wallx((wallx_params_t){d, p.pos, r, dist});
@@ -58,10 +59,10 @@ static void draw_column(column_params_t p, ray_t *r, dda_t *d, int draw[2])
     int h = (int)(SCREEN_HEIGHT / dist);
 
     draw_wall_column((wall_col_params_t){
-    p.ctx, p.x, draw[0], draw[1], tex_x, h, d, dist});
+    p.ctx, p.x, draw[0], draw[1], tex_x, h, d, dist}, light);
 }
 
-void process_column(column_params_t p)
+void process_column(column_params_t p, float light)
 {
     ray_t r;
     dda_t d;
@@ -72,6 +73,6 @@ void process_column(column_params_t p)
     if (d.hit == -1)
         return;
     line_h = get_line_height(&d, &r);
-    get_draw_limits(line_h, p.jump, p.sneak, draw);
-    draw_column(p, &r, &d, draw);
+    get_draw_limits(line_h, p.sneak, draw);
+    draw_column(p, &r, &d, draw, light);
 }

@@ -22,6 +22,7 @@
     #define BORDER_SIZE 1
     #define FOV 90
     #define MAX_RENDER_DISTANCE 10.0
+    #define SHADOW_DIST 5.0
     #define FPS 60.0
 
 typedef struct player_s {
@@ -31,6 +32,8 @@ typedef struct player_s {
     float dirY;
     float planeX;
     float planeY;
+    float sneak;
+    float light;
 } player_t;
 
 typedef struct game_s {
@@ -75,7 +78,7 @@ typedef struct {
 
 void update(game_t *game);
 void display(sfRenderWindow *window, game_t *game);
-void event(sfRenderWindow *window);
+void event(sfRenderWindow *window, game_t *game);
 void game_loop(sfRenderWindow *window, game_t *game);
 player_t *init_player(void);
 int **init_map(void);
