@@ -12,6 +12,7 @@
 #include <SFML/Graphics/RenderWindow.h>
 #include <stdlib.h>
 #include "gui.h"
+#include "render.h"
 
 void destroy_images(game_t *game)
 {
@@ -55,7 +56,9 @@ void free_game(game_t *game)
         free(game->sprites);
         printf("Sprites liste free\n");
     }
-    if (game)
+    if (game) {
+        cleanup_render_ctx(game->render_ctx);
         free(game);
+    }
     printf("Free game ended \n");
 }
