@@ -22,6 +22,7 @@ game_t *init_game(void)
     game->player = init_player();
     game->num_sprites = 1;
     game->sprites = malloc(sizeof(sprite_t) * game->num_sprites);
+    game->dt = 0.0f;
     game->sprites[0] = (sprite_t){5.5, 5.5,
         sfImage_createFromFile("assets/Officer1.png"), 1, 1, 0, 0};
     if (init_gui(game) == EXIT_ERROR)
