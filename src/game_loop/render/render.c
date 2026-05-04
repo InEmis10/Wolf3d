@@ -36,6 +36,8 @@ void init_render_ctx(render_ctx_t *ctx)
     ctx->tex_w = sfImage_getSize(ctx->wall_tex).x;
     ctx->tex_h = sfImage_getSize(ctx->wall_tex).y;
     clear_buffer(ctx->buffer);
+    for (int x = 0; x < SCREEN_WIDTH; x++)
+        ctx->z_buffer[x] = 0.0;
 }
 
 void cleanup_render_ctx(render_ctx_t *ctx)

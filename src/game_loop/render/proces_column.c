@@ -59,6 +59,7 @@ static void draw_column(column_params_t p, ray_t *r, dda_t *d, int draw[2],
     int tex_x = calc_texx((texx_params_t){d, r, wall_x, p.ctx->tex_w});
     int h = (int)(SCREEN_HEIGHT / dist);
 
+    p.ctx->z_buffer[p.x] = dist;
     draw_wall_column((wall_col_params_t){
     p.ctx, p.x, draw[0], draw[1], tex_x, h, d, dist}, light, sneak);
 }

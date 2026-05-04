@@ -41,7 +41,7 @@ void sort_sprites(int *sprite_order, double *sprite_distance, int num_sprites)
 
 static void draw_sprite_column(render_ctx_t *ctx, sprite_t sprite,
     int stripe, int sprite_height, int draw_start_y, int draw_end_y,
-    double sprite_x, int tex_x, double *z_buffer)
+    int tex_x)
 {
     int y = draw_start_y;
     int d = 0;
@@ -104,9 +104,10 @@ void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos)
         int stripe = draw_start_x;
         while (stripe < draw_end_x) {
             int tex_x = (int)(256 * (stripe - (-sprite_width / 2 + sprite_screen_x)) * sfImage_getSize(sprite.texture).x / sprite_width) / 256;
-            if (transform_y > 0 && stripe > 0 && stripe < SCREEN_WIDTH) {
+            if (transform_y > 0 && stripe > 0 && stripe < SCREEN_WIDTH &&
+                (ctx->z_buffer[stripe] == 0.0 || transform_y < ctx->z_buffer[stripe])) {
                 draw_sprite_column(ctx, sprite, stripe, sprite_height,
-                    draw_start_y, draw_end_y, sprite_x, tex_x, NULL);
+                    draw_start_y, draw_end_y, tex_x);
             }
             stripe++;
         }

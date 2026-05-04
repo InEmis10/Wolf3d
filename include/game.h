@@ -88,6 +88,7 @@ typedef struct {
     sfImage *ceil_tex;
     unsigned int tex_w;
     unsigned int tex_h;
+    double z_buffer[SCREEN_WIDTH];
 } render_ctx_t;
 
 void update(game_t *game);
