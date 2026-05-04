@@ -120,7 +120,7 @@ void init_render_ctx(render_ctx_t *ctx);
 void cleanup_render_ctx(render_ctx_t *ctx);
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx);
 void process_column(column_params_t params, float light, float sneak);
-void draw_walls(sfRenderWindow *window, game_t *game);
+void draw_walls(game_t *game);
 void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game);
 
 #endif /* !RENDER_H_ */
