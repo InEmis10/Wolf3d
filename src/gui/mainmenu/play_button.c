@@ -1,0 +1,60 @@
+/*
+** EPITECH PROJECT, 2026
+** BS_Wolf3d
+** File description:
+** main menu play_button
+*/
+#include <stdio.h>
+
+#include "game.h"
+#include "gui/main_menu.h"
+#include "widgets/button.h"
+#include "widgets/frame.h"
+
+static void play_game(game_t *game, button_t *button)
+{
+    if (!game || !button || !game->player)
+        return;
+    game->player->gui_id = 0;
+}
+
+static void on_enter(button_t *button)
+{
+    const sfVector2f scale = {ENTER_SCALE, ENTER_SCALE};
+
+    if (!button || !button->rect)
+        return;
+    sfRectangleShape_setScale(button->rect, scale);
+    printf("On enter\n");
+}
+
+static void on_leave(button_t *button)
+{
+    const sfVector2f scale = {LEAVE_SCALE, LEAVE_SCALE};
+
+    if (!button || !button->rect)
+        return;
+    sfRectangleShape_setScale(button->rect, scale);
+    printf("On leave\n");
+}
+
+void play_button_init(frame_t *main_menu)
+{
+    button_t *play = &main_menu->buttons[0];
+    sfVector2f size = {200, 50};
+    sfVector2f position = {((float) SCREEN_WIDTH / 2),
+        (float) SCREEN_HEIGHT / 2};
+    sfVector2f origin = {ORIGIN_X, ORIGIN_Y};
+
+    if (!play)
+        return;
+    play->rect = sfRectangleShape_create();
+    sfRectangleShape_setOrigin(play->rect, origin);
+    sfRectangleShape_setPosition(play->rect, position);
+    sfRectangleShape_setSize(play->rect, size);
+    sfRectangleShape_setFillColor(play->rect, sfGreen);
+    play->on_click = play_game;
+    play->on_enter = on_enter;
+    play->on_leave = on_leave;
+    play->hovered = 0;
+}
