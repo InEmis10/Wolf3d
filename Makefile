@@ -17,7 +17,8 @@ COMMON_SRC = src/free/free_game.c \
 
 COMMON_SRC += src/game_loop/check/is_wall.c
 
-COMMON_SRC += src/controls/move_cam.c
+COMMON_SRC += src/controls/controller_moves.c
+COMMON_SRC += src/controls/mouse_moves.c
 
 COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/draw_floor_and_ceiling.c \

@@ -13,7 +13,7 @@ int wolf3d(void)
 {
     sfVideoMode mode = {800, 600, 32};
     sfRenderWindow *window = sfRenderWindow_create(mode, "Wolf3d",
-        sfDefaultStyle | sfResize | sfClose, NULL);
+        sfDefaultStyle | sfClose | sfFullscreen, NULL);
     game_t *game = NULL;
 
     game = init_game();

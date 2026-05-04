@@ -11,6 +11,7 @@
 void game_loop(game_t *game)
 {
     float dt = get_delta_time(game);
+    int old = 0;
 
     while (sfRenderWindow_isOpen(game->window)) {
         dt = get_delta_time(game);
@@ -18,5 +19,6 @@ void game_loop(game_t *game)
         update(game, dt);
         display(game);
         controller_move(game, dt);
+        old = mouse_move(game, dt, old);
     }
 }

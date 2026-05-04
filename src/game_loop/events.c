@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics/RenderWindow.h>
+#include <SFML/Window/Cursor.h>
 #include <math.h>
 #include "game.h"
 
