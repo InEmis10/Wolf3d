@@ -32,6 +32,5 @@ int **init_map(void)
     }
     map[MAP_HEIGHT / 2][MAP_WIDTH / 2] = 1;
     map[2][0] = 0;
-    map[18][18] = 3;
     return map;
 }
