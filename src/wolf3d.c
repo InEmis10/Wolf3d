@@ -18,10 +18,11 @@ int wolf3d(void)
 
     game = init_game();
     if (!game || !game->player || !game->map || !window) {
-        free_game(window, game);
+        free_game(game);
         return EXIT_ERROR;
     }
-    game_loop(window, game);
-    free_game(window, game);
+    game->window = window;
+    game_loop(game);
+    free_game(game);
     return EXIT_SUCCESS;
 }
