@@ -9,6 +9,7 @@
 #include <SFML/Graphics.h>
 #include <stdlib.h>
 #include "include.h"
+#include "render.h"
 
 game_t *init_game(void)
 {
@@ -24,6 +25,8 @@ game_t *init_game(void)
     game->sprites[0] = (sprite_t){5.5, 5.5,
         sfImage_createFromFile("assets/Officer1.png"), 1, 1, 0, 0};
     if (init_gui(game) == EXIT_ERROR)
-        free(game);
+        free_game(game);
+    game->render_ctx = malloc(sizeof(render_ctx_t));
+    init_render_ctx(game->render_ctx);
     return game;
 }
