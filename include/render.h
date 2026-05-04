@@ -73,14 +73,6 @@ typedef struct {
     float rowDist;
 } floor_step_t;
 
-typedef struct billboard_s {
-    float x;
-    float y;
-    sfTexture *texture;
-    float height;
-    float width;
-} billboard_t;
-
 typedef struct {
     render_ctx_t *ctx;
     game_t *game;
