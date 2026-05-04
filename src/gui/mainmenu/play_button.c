@@ -15,6 +15,9 @@ static void play_game(game_t *game, button_t *button)
 {
     if (!game || !button || !game->player)
         return;
+
+    game->player->lock_camera = 0;
+    game->player->lock_move = 0;
     game->player->gui_id = 0;
 }
 
