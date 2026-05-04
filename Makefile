@@ -6,7 +6,7 @@
 ##
 
 CC = clang
-CFLAGS = -Wall -Wextra -Iinclude
+CFLAGS = -Wall -Wextra -Iinclude -g3
 CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
 LDFLAGS = -lm
 NAME = wolf3d
@@ -23,6 +23,7 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/raycasting.c \
 	src/game_loop/render/render_utils.c \
 	src/game_loop/render/render.c \
+	src/game_loop/render/sort_sprites.c \
 	src/game_loop/render/sprites.c
 
 COMMON_SRC += src/game_loop/display.c \
