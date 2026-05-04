@@ -6,9 +6,23 @@
 */
 
 #include "game.h"
+#include <SFML/Graphics.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <stdlib.h>
 #include "gui.h"
+
+void destroy_images(game_t *game)
+{
+    int i = 0;
+
+    if (!game || game->num_sprites <= 0 || !game->sprites)
+        return;
+    while (i < game->num_sprites) {
+        if (game->sprites[i].texture)
+            sfImage_destroy(game->sprites[i].texture);
+        i++;
+    }
+}
 
 void free_frame_list(gui_t *gui)
 {
@@ -30,6 +44,12 @@ void free_game(game_t *game)
         sfRenderWindow_destroy(game->window);
     if (game && game->guis)
         free_frame_list(game->guis);
+    if (game && game->sprites) {
+        destroy_images(game);
+        free(game->sprites);
+    }
+    if (game && game->window)
+        sfRenderWindow_destroy(game->window);
     if (game)
         free(game);
 }

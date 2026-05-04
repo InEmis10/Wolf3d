@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics/RenderWindow.h>
+#include <SFML/Window/Cursor.h>
 #include <math.h>
 #include "game.h"
 
@@ -33,7 +34,9 @@ void event(game_t *game)
             sfRenderWindow_close(game->window);
             return;
         }
-        if (event.type == sfEvtKeyPressed && event.key.code == sfKeyC) {
+        if ((event.type == sfEvtKeyPressed && event.key.code == sfKeyC) ||
+            (event.type == sfEvtJoystickButtonPressed &&
+            event.joystickButton.button == X_BUTTON)) {
             handle_light(game);
         }
     }

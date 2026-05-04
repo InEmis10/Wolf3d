@@ -25,6 +25,15 @@
     #define MAX_RENDER_DISTANCE 10.0
     #define SHADOW_DIST 5.0
     #define FPS 60.0
+    #define DEAD_ZONE 10.0f
+    #define A_BUTTON 0
+    #define B_BUTTON 1
+    #define X_BUTTON 2
+    #define Y_BUTTON 3
+    #define LB_BUTTON 4
+    #define RB_BUTTON 5
+    #define START_BUTTON 7
+    #define BACK_BUTTON 6
 
 typedef struct player_s {
     enum gui_id gui_id;
@@ -38,10 +47,22 @@ typedef struct player_s {
     float light;
 } player_t;
 
+typedef struct sprite_s {
+    float x;
+    float y;
+    sfImage *texture;
+    int uDiv;
+    int vDiv;
+    int vMove;
+    int vMoveScreen;
+} sprite_t;
+
 typedef struct game_s {
     player_t *player;
     int **map;
     sfClock *clock;
+    sprite_t *sprites;
+    int num_sprites;
     sfRenderWindow *window;
     gui_t *guis;
 } game_t;
@@ -80,9 +101,10 @@ typedef struct {
     sfImage *ceil_tex;
     unsigned int tex_w;
     unsigned int tex_h;
+    double z_buffer[SCREEN_WIDTH];
 } render_ctx_t;
 
-void update(game_t *game);
+void update(game_t *game, float dt);
 void display(game_t *game);
 void event(game_t *game);
 void game_loop(game_t *game);
@@ -92,7 +114,10 @@ game_t *init_game(void);
 void free_game(game_t *game);
 void free_player(player_t *player);
 void free_map(int **map);
-
+void controller_move(game_t *game, float dt);
+float get_delta_time(game_t *game);
 bool is_wall(float x, float y, int **map);
+void rotate_player(game_t *game, float rotSpeed);
+int mouse_move(game_t *game, float dt, int old);
 
 #endif /* !GAME_H_ */

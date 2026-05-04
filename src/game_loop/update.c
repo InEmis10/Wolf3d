@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <math.h>
 
-static float get_delta_time(game_t *game)
+float get_delta_time(game_t *game)
 {
     sfTime time = sfClock_getElapsedTime(game->clock);
     float dt = sfTime_asSeconds(time);
@@ -96,9 +96,8 @@ void rotate_player(game_t *game, float rotSpeed)
         oldPlaneX * sin(rotSpeed) + game->player->planeY * cos(rotSpeed);
 }
 
-void update(game_t *game)
+void update(game_t *game, float dt)
 {
-    float dt = get_delta_time(game);
     float moveSpeed = PLAYER_STEP * dt;
     float rotSpeed = CAMERA_ROT_SPEED * dt;
 
