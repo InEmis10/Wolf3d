@@ -7,44 +7,39 @@
 
 #include <SFML/Graphics.h>
 #include <stdlib.h>
+#include <string.h>
 #include <math.h>
 #include "game.h"
 #include "render.h"
 
-static void swap(int *order, double *dist, int i, int j)
+static int is_valid_sprite(sprite_t sp, sprite_proj_t *p)
 {
-    int tmp_o;
-    double tmp_d;
+    sfVector2u size;
 
-    tmp_o = order[i];
-    tmp_d = dist[i];
-    order[i] = order[j];
-    dist[i] = dist[j];
-    order[j] = tmp_o;
-    dist[j] = tmp_d;
+    if (!sp.texture || p->height <= 0 || p->width <= 0)
+        return 0;
+    size = sfImage_getSize(sp.texture);
+    if (size.x == 0 || size.y == 0)
+        return 0;
+    return 1;
 }
 
-static void sort_inner(int *order, double *dist, int i, int n)
+static int compute_tex(int *tex, sprite_proj_t *p,
+    sfVector2u size, int stripe)
 {
-    int j;
+    int tex_x;
+    int tex_y;
 
-    j = i + 1;
-    while (j < n) {
-        if (dist[i] < dist[j])
-            swap(order, dist, i, j);
-        j++;
-    }
-}
-
-void sort_sprites(int *order, double *dist, int n)
-{
-    int i;
-
-    i = 0;
-    while (i < n - 1) {
-        sort_inner(order, dist, i, n);
-        i++;
-    }
+    tex_y = ((tex[0] * size.y) / p->height) / 256;
+    tex_x = (int)(256 * (stripe - p->start_x)
+        * size.x / p->width) / 256;
+    if (tex_x < 0 || tex_x >= (int)size.x)
+        return 0;
+    if (tex_y < 0 || tex_y >= (int)size.y)
+        return 0;
+    tex[1] = tex_x;
+    tex[2] = tex_y;
+    return 1;
 }
 
 static void draw_column(render_ctx_t *ctx, sprite_t sp,
@@ -52,15 +47,20 @@ static void draw_column(render_ctx_t *ctx, sprite_t sp,
 {
     int y;
     int d;
-    int tex_y;
+    int tex[3];
     sfColor c;
+    sfVector2u size;
 
+    if (!is_valid_sprite(sp, p))
+        return;
+    size = sfImage_getSize(sp.texture);
     y = p->start_y;
     while (y < p->end_y) {
         d = y * 256 - SCREEN_HEIGHT * 128 + p->height * 128;
-        tex_y = ((d * sfImage_getSize(sp.texture).y)
-            / p->height) / 256;
-        c = sfImage_getPixel(sp.texture, stripe, tex_y);
+        tex[0] = d;
+        if (!compute_tex(tex, p, size, stripe))
+            break;
+        c = sfImage_getPixel(sp.texture, tex[1], tex[2]);
         if (c.a > 0)
             sfImage_setPixel(ctx->buffer, stripe, y, c);
         y++;
@@ -128,12 +128,17 @@ static void init_sprites(int *order, double *dist,
     game_t *game, player_pos_t *pos)
 {
     int i;
+    double dx;
+    double dy;
 
+    if (!game || game->num_sprites <= 0 || !game->sprites)
+        return;
     i = 0;
     while (i < game->num_sprites) {
         order[i] = i;
-        dist[i] = pow(pos->posX - game->sprites[i].x, 2)
-            + pow(pos->posY - game->sprites[i].y, 2);
+        dx = pos->posX - game->sprites[i].x;
+        dy = pos->posY - game->sprites[i].y;
+        dist[i] = dx * dx + dy * dy;
         i++;
     }
 }
@@ -162,6 +167,8 @@ void draw_sprites(render_ctx_t *ctx, game_t *game,
     int *order;
     double *dist;
 
+    if (!ctx || !game || !pos || game->num_sprites <= 0 || !game->sprites)
+        return;
     n = game->num_sprites;
     order = malloc(sizeof(int) * n);
     dist = malloc(sizeof(double) * n);
