@@ -15,7 +15,6 @@ typedef struct game_s game_t;
 typedef struct button_s {
     sfRectangleShape *rect;
     sfText *text;
-    sfFloatRect bounds;
     void (*on_click) (game_t *game, struct button_s *button);
     void (*on_enter) (struct button_s *button);
     void (*on_leave) (struct button_s *button);

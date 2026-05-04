@@ -45,6 +45,8 @@ typedef struct player_s {
     float planeY;
     float sneak;
     float light;
+    int lock_camera;
+    int lock_move;
 } player_t;
 
 typedef struct sprite_s {
@@ -56,16 +58,6 @@ typedef struct sprite_s {
     int vMove;
     int vMoveScreen;
 } sprite_t;
-
-typedef struct game_s {
-    player_t *player;
-    int **map;
-    sfClock *clock;
-    sprite_t *sprites;
-    int num_sprites;
-    sfRenderWindow *window;
-    gui_t *guis;
-} game_t;
 
 typedef struct {
     float posX;
@@ -99,10 +91,24 @@ typedef struct {
     sfImage *wall_tex;
     sfImage *floor_tex;
     sfImage *ceil_tex;
+    sfTexture *tex;
+    sfSprite *sprite;
     unsigned int tex_w;
     unsigned int tex_h;
     double z_buffer[SCREEN_WIDTH];
 } render_ctx_t;
+
+typedef struct game_s {
+    player_t *player;
+    int **map;
+    sfClock *clock;
+    sprite_t *sprites;
+    int num_sprites;
+    sfRenderWindow *window;
+    gui_t *guis;
+    render_ctx_t *render_ctx;
+    float dt;
+} game_t;
 
 void update(game_t *game, float dt);
 void display(game_t *game);

@@ -13,6 +13,7 @@
     #define ORIGIN_Y (float) (SIZE_Y / 2)
     #define ENTER_SCALE 2
     #define LEAVE_SCALE 1
+    #define MENU_ROT_SPEED 0.3f
 
 void play_button_init(frame_t *main_menu);
 int render_main_menu(game_t *game);
