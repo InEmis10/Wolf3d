@@ -9,7 +9,7 @@
 #include "game.h"
 #include "render.h"
 
-void display(sfRenderWindow *window, game_t *game)
+void display(game_t *game)
 {
     sfColor black;
 
@@ -17,7 +17,7 @@ void display(sfRenderWindow *window, game_t *game)
     black = sfColor_fromRGB(0, 0, 0);
     if (sfKeyboard_isKeyPressed(sfKeyLControl))
         game->player->sneak = 30;
-    sfRenderWindow_clear(window, black);
-    draw_walls(window, game);
-    sfRenderWindow_display(window);
+    sfRenderWindow_clear(game->window, black);
+    draw_walls(game->window, game);
+    sfRenderWindow_display(game->window);
 }
