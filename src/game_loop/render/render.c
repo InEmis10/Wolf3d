@@ -60,7 +60,7 @@ void render_to_window(sfRenderWindow *window, render_ctx_t *ctx)
     sfSprite_destroy(sprite);
 }
 
-void draw_walls(sfRenderWindow *window, game_t *game)
+void draw_walls(game_t *game)
 {
     render_ctx_t ctx;
     player_pos_t pos;
@@ -75,6 +75,6 @@ void draw_walls(sfRenderWindow *window, game_t *game)
             game->player->sneak}, game->player->light, game->player->sneak);
         x++;
     }
-    render_to_window(window, &ctx);
+    render_to_window(game->window, &ctx);
     cleanup_render_ctx(&ctx);
 }
