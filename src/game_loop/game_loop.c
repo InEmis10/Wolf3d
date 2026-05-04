@@ -10,9 +10,13 @@
 
 void game_loop(game_t *game)
 {
+    float dt = get_delta_time(game);
+
     while (sfRenderWindow_isOpen(game->window)) {
+        dt = get_delta_time(game);
         event(game);
-        update(game);
+        update(game, dt);
         display(game);
+        controller_move(game, dt);
     }
 }

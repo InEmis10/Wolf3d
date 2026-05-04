@@ -88,7 +88,7 @@ typedef struct {
     unsigned int tex_h;
 } render_ctx_t;
 
-void update(game_t *game);
+void update(game_t *game, float dt);
 void display(game_t *game);
 void event(game_t *game);
 void game_loop(game_t *game);
@@ -98,7 +98,7 @@ game_t *init_game(void);
 void free_game(game_t *game);
 void free_player(player_t *player);
 void free_map(int **map);
-void controller_move(game_t *game);
+void controller_move(game_t *game, float dt);
 float get_delta_time(game_t *game);
 bool is_wall(float x, float y, int **map);
 void rotate_player(game_t *game, float rotSpeed);

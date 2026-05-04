@@ -96,9 +96,8 @@ void rotate_player(game_t *game, float rotSpeed)
         oldPlaneX * sin(rotSpeed) + game->player->planeY * cos(rotSpeed);
 }
 
-void update(game_t *game)
+void update(game_t *game, float dt)
 {
-    float dt = get_delta_time(game);
     float moveSpeed = PLAYER_STEP * dt;
     float rotSpeed = CAMERA_ROT_SPEED * dt;
 
@@ -118,5 +117,4 @@ void update(game_t *game)
         rotate_player(game, -rotSpeed);
     if (sfKeyboard_isKeyPressed(sfKeyRight))
         rotate_player(game, rotSpeed);
-    controller_move(game);
 }

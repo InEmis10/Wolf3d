@@ -53,21 +53,20 @@ void controller_keys(game_t *game)
         return sfRenderWindow_close(game->window);
 }
 
-void controller_move(game_t *game)
+void controller_move(game_t *game, float dt)
 {
-    float dt = get_delta_time(game);
     float moveSpeed = PLAYER_STEP * dt;
 
     if (sfJoystick_isButtonPressed(0, B_BUTTON))
         moveSpeed = (PLAYER_STEP * 2) * dt;
     if (sfJoystick_getAxisPosition(0, sfJoystickY) > DEAD_ZONE ||
         sfJoystick_getAxisPosition(0, sfJoystickY) < - DEAD_ZONE)
-        move_y(game, sfJoystick_getAxisPosition(0, sfJoystickY) * moveSpeed);
+        move_y(game, (sfJoystick_getAxisPosition(0, sfJoystickY) / 100) * moveSpeed);
     if (sfJoystick_getAxisPosition(0, sfJoystickX) > DEAD_ZONE ||
         sfJoystick_getAxisPosition(0, sfJoystickX) < - DEAD_ZONE)
-        move_x(game, sfJoystick_getAxisPosition(0, sfJoystickX) * moveSpeed);
+        move_x(game, (sfJoystick_getAxisPosition(0, sfJoystickX) / 100) * moveSpeed);
     if (sfJoystick_getAxisPosition(0, sfJoystickU) > DEAD_ZONE ||
         sfJoystick_getAxisPosition(0, sfJoystickU) < - DEAD_ZONE)
-        rotate_player(game, sfJoystick_getAxisPosition(0, sfJoystickU) / 1000);
+        rotate_player(game, sfJoystick_getAxisPosition(0, sfJoystickU) / 1500);
     controller_keys(game);
 }

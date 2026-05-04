@@ -9,7 +9,7 @@
 #include <SFML/Graphics/RenderWindow.h>
 #include <stdlib.h>
 
-void free_game(sfRenderWindow *window, game_t *game)
+void free_game(game_t *game)
 {
     if (game && game->player)
         free_player(game->player);
@@ -17,8 +17,8 @@ void free_game(sfRenderWindow *window, game_t *game)
         free_map(game->map);
     if (game && game->clock)
         sfClock_destroy(game->clock);
-    if (window)
-        sfRenderWindow_destroy(window);
+    if (game->window)
+        sfRenderWindow_destroy(game->window);
     if (game)
         free(game);
 }
