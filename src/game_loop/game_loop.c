@@ -12,7 +12,7 @@ void game_loop(sfRenderWindow *window, game_t *game)
 {
     while (sfRenderWindow_isOpen(window)) {
         event(window);
-        update(game, window);
+        update(game);
         display(window, game);
     }
 }
