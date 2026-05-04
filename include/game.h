@@ -34,6 +34,7 @@
     #define RB_BUTTON 5
     #define START_BUTTON 7
     #define BACK_BUTTON 6
+    #define MOUSE_SENSITIVITY 0.2
 
 typedef struct player_s {
     enum gui_id gui_id;
