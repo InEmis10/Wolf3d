@@ -51,9 +51,9 @@ frame_t *create_render_main_menu(game_t *game)
 int render_main_menu(game_t *game)
 {
     frame_t *main_menu = NULL;
+
     game->player->lock_camera = 1;
     game->player->lock_move = 1;
-
     if (!game || !game->guis || !game->guis->frames[GUI_MAIN_MENU])
         return EXIT_ERROR;
     render_background(game);
