@@ -23,4 +23,3 @@ int mouse_move(game_t *game, float dt, int old)
     //sfMouse_setPositionRenderWindow((sfVector2i){0}, game->window);
     return sfMouse_getPositionRenderWindow(game->window).x;
 }
-
