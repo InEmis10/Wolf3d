@@ -43,7 +43,7 @@ static int compute_tex(int *tex, sprite_proj_t *p,
 }
 
 static void draw_column(render_ctx_t *ctx, sprite_t sp,
-    sprite_proj_t *p, int stripe)
+    sprite_proj_t *p, int stripe, game_t *game)
 {
     int y;
     int d;
@@ -61,8 +61,11 @@ static void draw_column(render_ctx_t *ctx, sprite_t sp,
         if (!compute_tex(tex, p, size, stripe))
             break;
         c = sfImage_getPixel(sp.texture, tex[1], tex[2]);
-        if (c.a > 0)
+        if (c.a > 0) {
+            /* apply distance shading to sprite pixel */
+            c = apply_shading(c, 0, p->transform_y, game->player->light);
             sfImage_setPixel(ctx->buffer, stripe, y, c);
+        }
         y++;
     }
 }
@@ -104,7 +107,7 @@ static void compute_size(sprite_proj_t *p, sprite_t sp)
 }
 
 static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
-    sprite_proj_t *p)
+    sprite_proj_t *p, game_t *game)
 {
     int x;
 
@@ -119,7 +122,7 @@ static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
             x++;
             continue;
         }
-        draw_column(ctx, sp, p, x);
+        draw_column(ctx, sp, p, x, game);
         x++;
     }
 }
@@ -155,7 +158,7 @@ static void render_sprites(render_ctx_t *ctx, game_t *game,
         sp = game->sprites[order[i]];
         compute_proj(&p, pos, sp);
         compute_size(&p, sp);
-        draw_sprite(ctx, sp, &p);
+        draw_sprite(ctx, sp, &p, game);
         i++;
     }
 }
