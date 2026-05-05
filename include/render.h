@@ -5,11 +5,12 @@
 ** render
 */
 
+#include "game.h"
+
 #ifndef RENDER_H_
     #define RENDER_H_
 
     #include <SFML/Graphics.h>
-    #include "game.h"
 
 typedef struct {
     render_ctx_t *ctx;
@@ -110,6 +111,14 @@ typedef struct sprite_proj_s {
     int screen_x;
     double transform_y;
 } sprite_proj_t;
+
+typedef struct sprite_draw_params_s {
+    render_ctx_t *ctx;
+    sprite_t sp;
+    sprite_proj_t *p;
+    int stripe;
+    game_t *game;
+} sprite_draw_params_t;
 
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
 void init_dda(dda_t *dda, ray_t *ray, player_pos_t *pos);

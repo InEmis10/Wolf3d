@@ -42,30 +42,35 @@ static int compute_tex(int *tex, sprite_proj_t *p,
     return 1;
 }
 
-static void draw_column(render_ctx_t *ctx, sprite_t sp,
-    sprite_proj_t *p, int stripe, game_t *game)
+static void draw_sprite_pixel(sprite_draw_params_t *d,
+    int y, sfVector2u size)
+{
+    int tex[3];
+    int dval = y * 256 - SCREEN_HEIGHT * 128 + d->p->height * 128;
+    sfColor c;
+
+    tex[0] = dval;
+    if (!compute_tex(tex, d->p, size, d->stripe))
+        return;
+    c = sfImage_getPixel(d->sp.texture, tex[1], tex[2]);
+    if (c.a <= 0)
+        return;
+    c = apply_shading(c, 0, d->p->transform_y,
+        d->game->player->light);
+    sfImage_setPixel(d->ctx->buffer, d->stripe, y, c);
+}
+
+static void draw_column(sprite_draw_params_t *d)
 {
     int y;
-    int d;
-    int tex[3];
-    sfColor c;
     sfVector2u size;
 
-    if (!is_valid_sprite(sp, p))
+    if (!is_valid_sprite(d->sp, d->p))
         return;
-    size = sfImage_getSize(sp.texture);
-    y = p->start_y;
-    while (y < p->end_y) {
-        d = y * 256 - SCREEN_HEIGHT * 128 + p->height * 128;
-        tex[0] = d;
-        if (!compute_tex(tex, p, size, stripe))
-            break;
-        c = sfImage_getPixel(sp.texture, tex[1], tex[2]);
-        if (c.a > 0) {
-            /* apply distance shading to sprite pixel */
-            c = apply_shading(c, 0, p->transform_y, game->player->light);
-            sfImage_setPixel(ctx->buffer, stripe, y, c);
-        }
+    size = sfImage_getSize(d->sp.texture);
+    y = d->p->start_y;
+    while (y < d->p->end_y) {
+        draw_sprite_pixel(d, y, size);
         y++;
     }
 }
@@ -106,23 +111,35 @@ static void compute_size(sprite_proj_t *p, sprite_t sp)
         p->end_x = SCREEN_WIDTH - 1;
 }
 
+static int can_draw_sprite(render_ctx_t *ctx,
+    sprite_proj_t *p, int x)
+{
+    if (p->transform_y <= 0 || x <= 0 || x >= SCREEN_WIDTH)
+        return 0;
+    if (ctx->z_buffer[x] != 0.0
+        && p->transform_y >= ctx->z_buffer[x])
+        return 0;
+    return 1;
+}
+
 static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
     sprite_proj_t *p, game_t *game)
 {
     int x;
+    sprite_draw_params_t d;
 
+    d.ctx = ctx;
+    d.sp = sp;
+    d.p = p;
+    d.game = game;
     x = p->start_x;
     while (x < p->end_x) {
-        if (p->transform_y <= 0 || x <= 0 || x >= SCREEN_WIDTH) {
+        if (!can_draw_sprite(ctx, p, x)) {
             x++;
             continue;
         }
-        if (ctx->z_buffer[x] != 0.0
-            && p->transform_y >= ctx->z_buffer[x]) {
-            x++;
-            continue;
-        }
-        draw_column(ctx, sp, p, x, game);
+        d.stripe = x;
+        draw_column(&d);
         x++;
     }
 }
