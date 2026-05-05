@@ -104,7 +104,7 @@ void perform_dda(dda_t *dda, ray_t *ray, game_t *game)
             dda->hit = -1;
             break;
         }
-        if (game->map[dda->mapX][dda->mapY] > 0) {
+        if (game->map[dda->mapY][dda->mapX] > 0) {
             dda->hit = 1;
             break;
         }

@@ -20,7 +20,7 @@
     #define SCREEN_HEIGHT 600
     #define PLAYER_STEP 2
     #define CAMERA_ROT_SPEED 1
-    #define BORDER_SIZE 1
+    #define BORDER_SIZE 1.4
     #define FOV 90
     #define MAX_RENDER_DISTANCE 10.0
     #define SHADOW_DIST 2.0
