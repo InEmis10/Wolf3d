@@ -120,6 +120,8 @@ typedef struct sprite_draw_params_s {
     game_t *game;
 } sprite_draw_params_t;
 
+int is_valid_sprite(sprite_t sp, sprite_proj_t *p);
+
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
 void init_dda(dda_t *dda, ray_t *ray, player_pos_t *pos);
 void perform_dda(dda_t *dda, ray_t *ray, game_t *game);

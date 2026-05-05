@@ -12,27 +12,13 @@
 #include "game.h"
 #include "render.h"
 
-static int is_valid_sprite(sprite_t sp, sprite_proj_t *p)
-{
-    sfVector2u size;
-
-    if (!sp.texture || p->height <= 0 || p->width <= 0)
-        return 0;
-    size = sfImage_getSize(sp.texture);
-    if (size.x == 0 || size.y == 0)
-        return 0;
-    return 1;
-}
-
 static int compute_tex(int *tex, sprite_proj_t *p,
     sfVector2u size, int stripe)
 {
-    int tex_x;
-    int tex_y;
-
-    tex_y = ((tex[0] * size.y) / p->height) / 256;
-    tex_x = (int)(256 * (stripe - p->start_x)
+    int tex_x = (int)(256 * (stripe - p->start_x)
         * size.x / p->width) / 256;
+    int tex_y = ((tex[0] * size.y) / p->height) / 256;
+
     if (tex_x < 0 || tex_x >= (int)size.x)
         return 0;
     if (tex_y < 0 || tex_y >= (int)size.y)
@@ -62,13 +48,11 @@ static void draw_sprite_pixel(sprite_draw_params_t *d,
 
 static void draw_column(sprite_draw_params_t *d)
 {
-    int y;
-    sfVector2u size;
+    int y = d->p->start_y;
+    sfVector2u size = sfImage_getSize(d->sp.texture);
 
     if (!is_valid_sprite(d->sp, d->p))
         return;
-    size = sfImage_getSize(d->sp.texture);
-    y = d->p->start_y;
     while (y < d->p->end_y) {
         draw_sprite_pixel(d, y, size);
         y++;
@@ -78,16 +62,12 @@ static void draw_column(sprite_draw_params_t *d)
 static void compute_proj(sprite_proj_t *p, player_pos_t *pos,
     sprite_t sp)
 {
-    double inv;
-    double sx;
-    double sy;
-    double tx;
-
-    inv = 1.0 / (pos->planeX * pos->dirY
+    double inv = 1.0 / (pos->planeX * pos->dirY
         - pos->dirX * pos->planeY);
-    sx = sp.x - pos->posX;
-    sy = sp.y - pos->posY;
-    tx = inv * (pos->dirY * sx - pos->dirX * sy);
+    double sx = sp.x - pos->posX;
+    double sy = sp.y - pos->posY;
+    double tx = inv * (pos->dirY * sx - pos->dirX * sy);
+
     p->transform_y = inv * (-pos->planeY * sx + pos->planeX * sy);
     p->screen_x = (int)((SCREEN_WIDTH / 2)
         * (1 + tx / p->transform_y));
@@ -125,14 +105,10 @@ static int can_draw_sprite(render_ctx_t *ctx,
 static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
     sprite_proj_t *p, game_t *game)
 {
-    int x;
-    sprite_draw_params_t d;
+    int x = p->start_x;
+    sprite_draw_params_t d =
+        {.ctx = ctx, .sp = sp, .p = p, .game = game};
 
-    d.ctx = ctx;
-    d.sp = sp;
-    d.p = p;
-    d.game = game;
-    x = p->start_x;
     while (x < p->end_x) {
         if (!can_draw_sprite(ctx, p, x)) {
             x++;
@@ -147,13 +123,12 @@ static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
 static void init_sprites(int *order, double *dist,
     game_t *game, player_pos_t *pos)
 {
-    int i;
+    int i = 0;
     double dx;
     double dy;
 
     if (!game || game->num_sprites <= 0 || !game->sprites)
         return;
-    i = 0;
     while (i < game->num_sprites) {
         order[i] = i;
         dx = pos->posX - game->sprites[i].x;
@@ -166,11 +141,10 @@ static void init_sprites(int *order, double *dist,
 static void render_sprites(render_ctx_t *ctx, game_t *game,
     player_pos_t *pos, int *order)
 {
-    int i;
+    int i = 0;
     sprite_proj_t p;
     sprite_t sp;
 
-    i = 0;
     while (i < game->num_sprites) {
         sp = game->sprites[order[i]];
         compute_proj(&p, pos, sp);

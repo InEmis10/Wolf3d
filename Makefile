@@ -20,14 +20,16 @@ COMMON_SRC += src/game_loop/check/is_wall.c
 COMMON_SRC += src/controls/controller_moves.c
 COMMON_SRC += src/controls/mouse_moves.c
 
+COMMON_SRC += src/game_loop/render/sprites/is_valid.c \
+	src/game_loop/render/sprites/sort_sprites.c \
+	src/game_loop/render/sprites/sprites.c
+
 COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/draw_floor_and_ceiling.c \
 	src/game_loop/render/proces_column.c \
 	src/game_loop/render/raycasting.c \
 	src/game_loop/render/render_utils.c \
 	src/game_loop/render/render.c \
-	src/game_loop/render/sort_sprites.c \
-	src/game_loop/render/sprites.c
 
 COMMON_SRC += src/game_loop/mini_map/mini_map_circle.c \
 	src/game_loop/mini_map/mini_map_cone.c \
