@@ -98,29 +98,37 @@ void rotate_player(game_t *game, float rotSpeed)
         oldPlaneX * sinR + game->player->planeY * cosR;
 }
 
+static void handle_movement(game_t *game, float moveSpeed)
+{
+    if (sfKeyboard_isKeyPressed(sfKeyLShift))
+        moveSpeed = (PLAYER_STEP * 2) * moveSpeed / PLAYER_STEP;
+    if (sfKeyboard_isKeyPressed(sfKeyLControl))
+        moveSpeed = (PLAYER_STEP / 1.5) * moveSpeed / PLAYER_STEP;
+    if (sfKeyboard_isKeyPressed(sfKeyZ))
+        move_forward(game, moveSpeed);
+    if (sfKeyboard_isKeyPressed(sfKeyS))
+        move_backward(game, moveSpeed);
+    if (sfKeyboard_isKeyPressed(sfKeyQ))
+        move_left(game, moveSpeed);
+    if (sfKeyboard_isKeyPressed(sfKeyD))
+        move_right(game, moveSpeed);
+}
+
+static void handle_rotation(game_t *game, float rotSpeed)
+{
+    if (sfKeyboard_isKeyPressed(sfKeyLeft))
+        rotate_player(game, -rotSpeed);
+    if (sfKeyboard_isKeyPressed(sfKeyRight))
+        rotate_player(game, rotSpeed);
+}
+
 void update(game_t *game, float dt)
 {
     float moveSpeed = PLAYER_STEP * dt;
     float rotSpeed = CAMERA_ROT_SPEED * dt;
 
-    if (game->player->lock_move == 0) {
-        if (sfKeyboard_isKeyPressed(sfKeyLShift))
-            moveSpeed = (PLAYER_STEP * 2) * dt;
-        if (sfKeyboard_isKeyPressed(sfKeyLControl))
-            moveSpeed = (PLAYER_STEP / 1.5) * dt;
-        if (sfKeyboard_isKeyPressed(sfKeyZ))
-            move_forward(game, moveSpeed);
-        if (sfKeyboard_isKeyPressed(sfKeyS))
-            move_backward(game, moveSpeed);
-        if (sfKeyboard_isKeyPressed(sfKeyQ))
-            move_left(game, moveSpeed);
-        if (sfKeyboard_isKeyPressed(sfKeyD))
-            move_right(game, moveSpeed);
-    }
-    if (game->player->lock_camera == 0) {
-        if (sfKeyboard_isKeyPressed(sfKeyLeft))
-            rotate_player(game, -rotSpeed);
-        if (sfKeyboard_isKeyPressed(sfKeyRight))
-            rotate_player(game, rotSpeed);
-    }
+    if (game->player->lock_move == 0)
+        handle_movement(game, moveSpeed);
+    if (game->player->lock_camera == 0)
+        handle_rotation(game, rotSpeed);
 }
