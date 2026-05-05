@@ -13,10 +13,9 @@ int wolf3d(void)
 {
     sfVideoMode mode = {800, 600, 32};
     sfRenderWindow *window = sfRenderWindow_create(mode, "Wolf3d",
-        sfDefaultStyle | sfClose, NULL);
-    game_t *game = NULL;
+        sfClose, NULL);
+    game_t *game = init_game();
 
-    game = init_game();
     if (!game || !game->player || !game->map || !window) {
         free_game(game);
         return EXIT_ERROR;

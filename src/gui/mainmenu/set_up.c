@@ -57,6 +57,7 @@ int render_main_menu(game_t *game)
     if (!game || !game->guis || !game->guis->frames[GUI_MAIN_MENU])
         return EXIT_ERROR;
     render_background(game);
+    game->running = false;
     main_menu = game->guis->frames[GUI_MAIN_MENU];
     for (int i = 0; i < main_menu->button_count; i++) {
         sfRenderWindow_drawRectangleShape(game->window,

@@ -24,7 +24,7 @@
     #define FOV 90
     #define MAX_RENDER_DISTANCE 10.0
     #define SHADOW_DIST 2.0
-    #define FPS 60.0
+    #define FPS 120.0
     #define DEAD_ZONE 10.0f
     #define A_BUTTON 0
     #define B_BUTTON 1
@@ -116,6 +116,7 @@ typedef struct game_s {
     gui_t *guis;
     render_ctx_t *render_ctx;
     float dt;
+    bool running;
 } game_t;
 
 void update(game_t *game, float dt);

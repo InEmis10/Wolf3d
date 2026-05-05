@@ -14,6 +14,7 @@ void game_loop(game_t *game)
     int old = 0;
 
     while (sfRenderWindow_isOpen(game->window)) {
+        game->running = true;
         game->dt = get_delta_time(game);
         event(game);
         sfRenderWindow_clear(game->window, sfBlack);
