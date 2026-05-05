@@ -79,5 +79,6 @@ void draw_walls(game_t *game)
     draw_floor_and_ceiling(ctx, game);
     render_columns(ctx, game, &pos);
     draw_sprites(ctx, game, &pos);
+    display_mini_map(game);
     render_to_window(game->window, ctx);
 }

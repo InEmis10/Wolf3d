@@ -23,7 +23,7 @@
     #define BORDER_SIZE 1
     #define FOV 90
     #define MAX_RENDER_DISTANCE 10.0
-    #define SHADOW_DIST 5.0
+    #define SHADOW_DIST 2.0
     #define FPS 60.0
     #define DEAD_ZONE 10.0f
     #define A_BUTTON 0
@@ -97,6 +97,14 @@ typedef struct {
     unsigned int tex_h;
     double z_buffer[SCREEN_WIDTH];
 } render_ctx_t;
+
+typedef struct draw_cell_params_s {
+    render_ctx_t *ctx;
+    int ox;
+    int oy;
+    int cell;
+    sfColor color;
+} draw_cell_params_t;
 
 typedef struct game_s {
     player_t *player;

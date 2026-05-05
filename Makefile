@@ -29,6 +29,12 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/sort_sprites.c \
 	src/game_loop/render/sprites.c
 
+COMMON_SRC += src/game_loop/mini_map/mini_map_circle.c \
+	src/game_loop/mini_map/mini_map_cone.c \
+	src/game_loop/mini_map/mini_map_rect.c \
+	src/game_loop/mini_map/mini_map_render.c \
+	src/game_loop/mini_map/mini_map_utils.c
+
 COMMON_SRC += src/game_loop/display.c \
 	src/game_loop/events.c \
 	src/game_loop/game_loop.c \
@@ -42,13 +48,13 @@ COMMON_SRC += src/wolf3d.c
 
 ##GUI / WIDGETS
 COMMON_SRC += src/gui/draw_gui.c \
-			  src/gui/pause/set_up.c \
-			  src/gui/wigets/create_frame.c \
-			  src/gui/wigets/button_handler.c
+	src/gui/pause/set_up.c \
+	src/gui/wigets/create_frame.c \
+	src/gui/wigets/button_handler.c
 
 ##MAIN MENU
 COMMON_SRC += src/gui/mainmenu/set_up.c \
-			  src/gui/mainmenu/play_button.c
+	src/gui/mainmenu/play_button.c
 
 SRC = $(COMMON_SRC)
 SRC += src/main.c

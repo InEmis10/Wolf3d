@@ -60,5 +60,4 @@ void free_game(game_t *game)
         cleanup_render_ctx(game->render_ctx);
         free(game);
     }
-    printf("Free game ended \n");
 }
