@@ -40,10 +40,9 @@ static int check_pixel(cone_check_t *c, cone_params_t *p, int x, int y)
 
 static void draw_cone_row(cone_params_t *p, bounds_t *b, int y)
 {
-    int x;
+    int x = b->minx;
     cone_check_t c;
 
-    x = b->minx;
     while (x <= b->maxx) {
         if (!check_pixel(&c, p, x, y)) {
             x++;
@@ -63,12 +62,9 @@ static void draw_cone(cone_params_t *p)
 {
     bounds_t b;
     sfVector2u size = sfImage_getSize(p->buffer);
-    cone_bounds_params_t bp;
+    cone_bounds_params_t bp = {.cx = p->cx, .cy = p->cy, .length = p->length};
     int y;
 
-    bp.cx = p->cx;
-    bp.cy = p->cy;
-    bp.length = p->length;
     calc_bounds(&b, &bp, size);
     y = b.miny;
     while (y <= b.maxy) {
@@ -79,17 +75,17 @@ static void draw_cone(cone_params_t *p)
 
 void draw_player_cone(game_t *game, float cx, float cy)
 {
-    cone_params_t p;
-    render_ctx_t *ctx;
+    render_ctx_t *ctx = game->render_ctx;
+    cone_params_t p = {
+        p.buffer = ctx->buffer,
+        p.cx = cx,
+        p.cy = cy,
+        p.dirX = game->player->dirX,
+        p.dirY = game->player->dirY,
+        p.length = MINIMAP_CELL_SIZE * 4.0f,
+        p.cos_thresh = cosf((30.0f * 3.14159f) / 180.0f),
+        p.color = sfColor_fromRGBA(0, 100, 255, 120),
+    };
 
-    ctx = game->render_ctx;
-    p.buffer = ctx->buffer;
-    p.cx = cx;
-    p.cy = cy;
-    p.dirX = game->player->dirX;
-    p.dirY = game->player->dirY;
-    p.length = MINIMAP_CELL_SIZE * 4.0f;
-    p.cos_thresh = cosf((30.0f * 3.14159f) / 180.0f);
-    p.color = sfColor_fromRGBA(0, 100, 255, 120);
     draw_cone(&p);
 }
