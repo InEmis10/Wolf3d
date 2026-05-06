@@ -133,6 +133,6 @@ void controller_move(game_t *game, float dt);
 float get_delta_time(game_t *game);
 bool is_wall(float x, float y, int **map);
 void rotate_player(game_t *game, float rotSpeed);
-int mouse_move(game_t *game, float dt, int old);
+int mouse_move(game_t *game, int old);
 
 #endif /* !GAME_H_ */

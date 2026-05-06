@@ -18,6 +18,7 @@ static void play_game(game_t *game, button_t *button)
     game->player->lock_camera = 0;
     game->player->lock_move = 0;
     game->player->gui_id = 0;
+    game->running = true;
 }
 
 static void on_enter(button_t *button)

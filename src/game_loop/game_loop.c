@@ -13,8 +13,11 @@ void game_loop(game_t *game)
 {
     int old = 0;
 
-    while (sfRenderWindow_isOpen(game->window)) {
-        game->running = true;
+    while (sfRenderWindow_isOpen(game->window)){
+        if (game->running) {
+            sfRenderWindow_setMouseCursorVisible(game->window, sfFalse);
+            sfRenderWindow_setMouseCursorGrabbed(game->window, sfTrue);
+        }
         game->dt = get_delta_time(game);
         event(game);
         sfRenderWindow_clear(game->window, sfBlack);
@@ -23,7 +26,7 @@ void game_loop(game_t *game)
             display(game);
         }
         controller_move(game, game->dt);
-        old = mouse_move(game, game->dt, old);
+        old = mouse_move(game, old);
         draw_gui(game);
         sfRenderWindow_display(game->window);
     }
