@@ -126,7 +126,7 @@ $(NAME): $(OBJ)
 # 	make -C src/lib
 
 coding-style:
-	epiclang -o $(NAME) $(SRC) -Iinclude
+	epiclang -o $(NAME) $(SRC) -Iinclude $(CSFML_FLAGS) $(LDFLAGS)
 
 unit_tests: fclean
 	gcc -o unit_tests $(TEST_SRC) $(CFLAGS) --coverage -lcriterion
