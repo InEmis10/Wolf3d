@@ -24,6 +24,10 @@ typedef struct gui_s {
     frame_t *frames[GUI_COUNT];
 } gui_t;
 
+typedef struct font_s {
+    sfFont *compacta;
+} font_t;
+
 //Pause
 int render_pause(game_t *game);
 
@@ -32,5 +36,11 @@ int draw_gui(game_t *game);
 int init_gui(game_t *game);
 void handle_button_event(const frame_t *frame, sfEvent evt, game_t *game);
 void gui_events(game_t *game, sfEvent event);
+font_t *init_game_font(void);
+void free_game_font(font_t *font);
+
+//TEXT
+void center_text_from_rect(sfText *text, sfRectangleShape *rect);
+void set_text(sfText *text, char *str, sfColor *color);
 
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_GUI_H
