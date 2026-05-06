@@ -16,7 +16,7 @@ int wolf3d(void)
         sfClose, NULL);
     game_t *game = init_game();
 
-    if (!game || !game->player || !game->map || !window) {
+    if (!game || !game->player || !game->map || !game->settings || !window) {
         free_game(game);
         return EXIT_ERROR;
     }

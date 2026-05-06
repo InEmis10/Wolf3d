@@ -12,18 +12,19 @@
 
 player_settings_t *init_settings(void)
 {
-    player_settings_t *settings = NULL;
+    player_settings_t *settings = restore_settings();
 
-    restore_settings(settings);
-    if (settings)
-        return settings;
-    settings = malloc(sizeof(player_settings_t) * 1);
-    settings->brightness = 50;
-    settings->fov = FOV;
-    settings->fps = FPS;
-    settings->fullscreen = sfFalse;
-    settings->game_resolution = (sfVector2i){SCREEN_WIDTH, SCREEN_HEIGHT};
-    settings->sens = DEFAULT_SENS;
-    settings->volume = DEFAULT_VOLUME;
+    if (!settings){
+        settings = calloc(1, sizeof(player_settings_t));
+        settings->brightness = 50;
+        settings->fov = FOV;
+        settings->fps = FPS;
+        settings->fullscreen = sfFalse;
+        settings->game_resolution.x = SCREEN_WIDTH;
+        settings->game_resolution.y = SCREEN_HEIGHT;
+        settings->sens = DEFAULT_SENS;
+        settings->volume = DEFAULT_VOLUME;
+        settings->cam_smooth = true;
+    }
     return settings;
 }
