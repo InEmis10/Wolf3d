@@ -82,6 +82,14 @@ COMMON_SRC += src/object/player/stats/health/set_health.c \
 			  src/object/player/stats/health/add_max_health.c \
 			  src/object/player/stats/health/remove_max_health.c
 
+##PLAYER ARMOR
+COMMON_SRC += src/object/player/stats/armor/set_armor.c \
+			  src/object/player/stats/armor/add_armor.c \
+			  src/object/player/stats/armor/remove_armor.c \
+			  src/object/player/stats/armor/set_max_armor.c \
+			  src/object/player/stats/armor/add_max_armor.c \
+			  src/object/player/stats/armor/remove_max_armor.c
+
 SRC = $(COMMON_SRC)
 SRC += src/main.c
 
