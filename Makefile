@@ -54,7 +54,9 @@ COMMON_SRC += src/game_loop/display.c \
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \
 	src/init/init_settings.c \
-	src/init/init_player.c
+	src/init/init_player.c \
+	src/init/init_currency.c \
+	src/init/init_stats.c
 
 COMMON_SRC += src/wolf3d.c
 
@@ -71,6 +73,14 @@ COMMON_SRC += src/gui/draw_gui.c \
 ##MAIN MENU
 COMMON_SRC += src/gui/mainmenu/set_up.c \
 	src/gui/mainmenu/play_button.c
+
+##PLAYER HEALTH
+COMMON_SRC += src/object/player/stats/health/set_health.c \
+			  src/object/player/stats/health/add_health.c \
+			  src/object/player/stats/health/remove_health.c \
+			  src/object/player/stats/health/set_max_health.c \
+			  src/object/player/stats/health/add_max_health.c \
+			  src/object/player/stats/health/remove_max_health.c
 
 SRC = $(COMMON_SRC)
 SRC += src/main.c
