@@ -109,4 +109,12 @@ int add_max_health(player_t *player, float health, bool is_max_health);
 int remove_max_health(player_t *player, float health, bool is_max_health);
 int set_max_health(player_t *player, float health, bool is_max_health);
 
+int add_armor(player_t *player, float armor);
+int set_armor(player_t *player, float armor);
+int remove_armor(player_t *player, float armor);
+int add_max_armor(player_t *player, float max_armor, bool is_set_armor);
+int remove_max_armor(player_t *player, float max_armor, bool is_set_armor);
+int set_max_armor(player_t *player, float max_armor, bool is_set_armor);
+
+
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_PLAYER_H
