@@ -11,7 +11,7 @@
 
 void game_loop(game_t *game)
 {
-    int old = 0;
+    int old = SCREEN_WIDTH / 2;
 
     while (sfRenderWindow_isOpen(game->window)){
         if (game->running) {
