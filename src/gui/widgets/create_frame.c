@@ -61,6 +61,7 @@ void *free_frame(frame_t *frame)
     free_buttons(frame);
     free_texts(frame);
     free_sprites(frame);
+    sfRectangleShape_destroy(frame->rect);
     free(frame);
     return NULL;
 }
