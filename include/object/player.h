@@ -36,6 +36,9 @@ typedef struct settings_s {
     size_t volume;
     size_t brightness;
     bool cam_smooth;
+} player_settings_t;
+
+typedef struct player_attribute_s {
     bool lock_camera;
     bool lock_move;
     bool damage_enable;
@@ -43,7 +46,7 @@ typedef struct settings_s {
     bool fire_enable;
     bool light_enable;
     bool sprint_enable;
-} player_settings_t;
+} player_attribute_t;
 
 typedef struct currency_s {
     int money;
@@ -85,6 +88,7 @@ typedef struct player_s {
     currency_t *currency;
     player_stat_t *stats;
     player_settings_t *settings;
+    player_attribute_t *attributes;
 } player_t;
 
 //Init
