@@ -22,9 +22,9 @@ static void clear_buffer(sfImage *buffer)
 void init_render_ctx(render_ctx_t *ctx)
 {
     ctx->buffer = sfImage_create(SCREEN_WIDTH, SCREEN_HEIGHT);
-    ctx->wall_tex = sfImage_createFromFile("assets/greystone.png");
-    ctx->floor_tex = sfImage_createFromFile("assets/colorstone.png");
-    ctx->ceil_tex = sfImage_createFromFile("assets/wood.png");
+    ctx->wall_tex = sfImage_createFromFile("assets/sprite/greystone.png");
+    ctx->floor_tex = sfImage_createFromFile("assets/sprite/colorstone.png");
+    ctx->ceil_tex = sfImage_createFromFile("assets/sprite/wood.png");
     ctx->tex_w = sfImage_getSize(ctx->wall_tex).x;
     ctx->tex_h = sfImage_getSize(ctx->wall_tex).y;
     ctx->tex = sfTexture_create(SCREEN_WIDTH, SCREEN_HEIGHT);
