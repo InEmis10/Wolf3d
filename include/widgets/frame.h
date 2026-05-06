@@ -17,9 +17,14 @@ typedef struct frame_s {
     sfSprite **sprites;
     int sprite_count;
     game_t *parent;
+    sfRectangleShape *rect;
+    sfColor color;
+    sfVector2f pos;
+    sfVector2f size;
 } frame_t;
 
 frame_t *create_frame(int buttons, int texts, int sprites);
 void *free_frame(frame_t *frame);
+void frame_update(game_t *game, frame_t *frame);
 
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_FRAME_H
