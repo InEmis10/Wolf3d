@@ -1,16 +1,23 @@
+/*
+** EPITECH PROJECT, 2026
+** wolf3d-1
+** File description:
+** init font
+*/
+
 #include <stdio.h>
 #include <stdlib.h>
-
 #include "game.h"
 
 void free_game_font(font_t *font)
 {
-    sfFont **ptr = (sfFont**) font;
+    sfFont **ptr = (sfFont **) font;
     int count = sizeof(font_t) / sizeof(sfFont *);
 
-    while (count--) {
+    while (count) {
         sfFont_destroy(*ptr);
         ptr++;
+        count--;
     }
     free(font);
 }
