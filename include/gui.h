@@ -43,4 +43,14 @@ void free_game_font(font_t *font);
 void center_text_from_rect(sfText *text, sfRectangleShape *rect);
 void set_text(sfText *text, char *str, sfColor *color);
 
+//Render gui core
+void get_child_size(sfVector2f *parent_size, sfVector2f *child_scale,
+    sfVector2f *child_offset, sfVector2f *dest);
+void get_child_pos_scale(sfVector2f *parent_size,
+    sfVector2f *child_scale, sfVector2f *dest);
+void get_child_pos_offset(sfVector2f *parent_pos,
+    sfVector2f *scaled_pos, sfVector2f *child_offset, sfVector2f *dest);
+void set_origin_from_size(sfVector2f *size, sfVector2f *factor,
+    sfVector2f *dest);
+
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_GUI_H
