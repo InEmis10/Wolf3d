@@ -28,7 +28,6 @@ static void on_enter(button_t *button)
     if (!button || !button->rect)
         return;
     sfRectangleShape_setScale(button->rect, scale);
-    printf("On enter\n");
 }
 
 static void on_leave(button_t *button)
@@ -38,7 +37,6 @@ static void on_leave(button_t *button)
     if (!button || !button->rect)
         return;
     sfRectangleShape_setScale(button->rect, scale);
-    printf("On leave\n");
 }
 
 void play_button_init(frame_t *main_menu)
