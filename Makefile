@@ -20,15 +20,17 @@ COMMON_SRC += src/game_loop/check/is_wall.c
 COMMON_SRC += src/controls/controller_moves.c
 COMMON_SRC += src/controls/mouse_moves.c
 
-COMMON_SRC += src/game_loop/render/sprites/is_valid.c \
-	src/game_loop/render/sprites/sort_sprites.c \
-	src/game_loop/render/sprites/sprites.c
-
 COMMON_SRC += src/game_loop/mini_map/mini_map_circle.c \
 	src/game_loop/mini_map/mini_map_cone.c \
 	src/game_loop/mini_map/mini_map_rect.c \
 	src/game_loop/mini_map/mini_map_render.c \
 	src/game_loop/mini_map/mini_map_utils.c
+
+COMMON_SRC += src/game_loop/render/sprites/is_valid.c \
+	src/game_loop/render/sprites/sort_sprites.c \
+	src/game_loop/render/sprites/sprite_compute.c \
+	src/game_loop/render/sprites/sprite_draw.c \
+	src/game_loop/render/sprites/sprite_manager.c
 
 COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/draw_floor_and_ceiling.c \
@@ -37,7 +39,8 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/render_utils.c \
 	src/game_loop/render/render.c
 
-COMMON_SRC += src/game_loop/update/update_cam.c \
+COMMON_SRC += src/game_loop/update/smooth_cam.c \
+	src/game_loop/update/update_cam.c \
 	src/game_loop/update/update_moves.c \
 	src/game_loop/update/update.c
 

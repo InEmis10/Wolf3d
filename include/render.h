@@ -120,6 +120,35 @@ typedef struct sprite_draw_params_s {
     game_t *game;
 } sprite_draw_params_t;
 
+typedef struct {
+    render_ctx_t *ctx;
+    sprite_t sp;
+    sprite_proj_t *p;
+    game_t *game;
+    float sneak;
+} sprite_render_t;
+
+typedef struct {
+    int *tex;
+    sprite_proj_t *p;
+    sfVector2u size;
+    int stripe;
+} tex_compute_t;
+
+typedef struct {
+    sprite_draw_params_t *d;
+    int y;
+    sfVector2u size;
+    float sneak;
+} pixel_draw_t;
+
+typedef struct {
+    render_ctx_t *ctx;
+    game_t *game;
+    player_pos_t *pos;
+    int *order;
+} render_sprites_t;
+
 int is_valid_sprite(sprite_t sp, sprite_proj_t *p);
 
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);

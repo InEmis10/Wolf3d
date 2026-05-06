@@ -152,5 +152,8 @@ void handle_player_controls(game_t *game, float moveSpeed,
     float rotSpeed);
 void update_move_effect(game_t *game, float dt);
 void handle_idle_state(game_t *game, float dt);
+void smooth_cam_dir(game_t *game, float lerp);
+void update_cam_back(game_t *game, float dt);
+void smooth_cam_plane(game_t *game, float lerp);
 
 #endif /* !GAME_H_ */
