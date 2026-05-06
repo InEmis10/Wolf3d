@@ -8,14 +8,14 @@
 #include "object/player.h"
 #include "include.h"
 
-int add_health(player_t *player, float health)
+int add_stamina(player_t *player, float stamina)
 {
     if (!player || !player->stats)
         return EXIT_ERROR;
-    if (player->stats->health + health > player->stats->max_health) {
-        player->stats->health = player->stats->max_health;
+    if (player->stats->stamina + stamina > player->stats->max_stamina) {
+        player->stats->stamina = player->stats->max_stamina;
         return EXIT_SUCCESS;
     }
-    player->stats->health += health;
+    player->stats->stamina += stamina;
     return EXIT_SUCCESS;
 }

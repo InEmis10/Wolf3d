@@ -8,14 +8,14 @@
 #include "object/player.h"
 #include "include.h"
 
-int remove_health(player_t *player, float health)
+int remove_stamina(player_t *player, float stamina)
 {
     if (!player || !player->stats)
         return EXIT_ERROR;
-    if (player->stats->health - health < 0) {
-        player->stats->health = 0;
+    if (player->stats->stamina - stamina < 0) {
+        player->stats->stamina = 0;
         return EXIT_SUCCESS;
     }
-    player->stats->health -= health;
+    player->stats->stamina -= stamina;
     return EXIT_SUCCESS;
 }

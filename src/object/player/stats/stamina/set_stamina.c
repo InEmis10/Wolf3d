@@ -8,10 +8,10 @@
 #include "object/player.h"
 #include "include.h"
 
-int set_health(player_t *player, float health)
+int set_stamina(player_t *player, float stamina)
 {
     if (!player || !player->stats)
         return EXIT_ERROR;
-    player->stats->health = health;
+    player->stats->stamina = stamina;
     return EXIT_SUCCESS;
 }
