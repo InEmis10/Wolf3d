@@ -13,20 +13,25 @@
     #include "gui.h"
     #include "object/player.h"
     #include "default_values.h"
+    #include "event.h"
     #define MAP_WIDTH 20
     #define MAP_HEIGHT 20
     #define PLAYER_STEP 2
     #define CAMERA_ROT_SPEED 1
     #define BORDER_SIZE 1.4
     #define SHADOW_DIST 2.0
-    #define A_BUTTON 0
+    #define A_BUTTON -0
     #define B_BUTTON 1
     #define X_BUTTON 2
     #define Y_BUTTON 3
     #define LB_BUTTON 4
     #define RB_BUTTON 5
-    #define START_BUTTON 7
     #define BACK_BUTTON 6
+    #define START_BUTTON 7
+    #define LS_BUTTON 8
+    #define RS_BUTTON 9
+    #define HOME_BUTTON 10
+    #define JOY_MAX 10
     #define SETTINGS_SET_PATH "save/settings.wlf"
 
 typedef struct sprite_s {
