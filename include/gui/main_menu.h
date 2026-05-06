@@ -21,7 +21,7 @@
 
     #define BUTTON_COUNT 1
     #define TEXT_COUNT 1
-    #define SPRITE_COUNT 1
+    #define SPRITE_COUNT 0
 
 
 void play_button_init(game_t *game, frame_t *main_menu);
