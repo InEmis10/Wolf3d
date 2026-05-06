@@ -32,19 +32,19 @@ static int render_background(game_t *game)
     return EXIT_SUCCESS;
 }
 
-static void init_buttons(frame_t *main_menu)
+static void init_object(game_t *game, frame_t *main_menu)
 {
-    play_button_init(main_menu);
+    play_button_init(game, main_menu);
 }
 
 frame_t *create_render_main_menu(game_t *game)
 {
-    frame_t *main_menu = create_frame(1, 0, 0);
+    frame_t *main_menu = create_frame(BUTTON_COUNT, TEXT_COUNT, SPRITE_COUNT);
 
     if (!main_menu)
         return NULL;
     main_menu->parent = game;
-    init_buttons(main_menu);
+    init_object(game, main_menu);
     return main_menu;
 }
 
@@ -62,6 +62,14 @@ int render_main_menu(game_t *game)
     for (int i = 0; i < main_menu->button_count; i++) {
         sfRenderWindow_drawRectangleShape(game->window,
             main_menu->buttons[i].rect, NULL);
+    }
+    for (int i = 0; i < main_menu->text_count; i++) {
+        sfRenderWindow_drawText(game->window,
+            main_menu->texts[i], NULL);
+    }
+    for (int i = 0; i < main_menu->sprite_count; i++) {
+        sfRenderWindow_drawSprite(game->window,
+            main_menu->sprites[i], NULL);
     }
     return EXIT_SUCCESS;
 }
