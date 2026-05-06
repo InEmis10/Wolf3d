@@ -40,6 +40,31 @@ typedef struct settings_s {
     size_t brightness;
 } player_settings_t;
 
+typedef struct currency_s {
+    int money;
+    int score;
+} currency_t;
+
+typedef struct player_params_s {
+    int lock_camera;
+    int lock_move;
+    int damage_enable;
+    int friendly_fire;
+    int fire_enable;
+    int light_enable;
+    int camera_smooth_enable;
+    int sprint_enable;
+} player_params_t;
+
+typedef struct player_stat_s {
+    int health;
+    int max_health;
+    int stamina;
+    int max_stamina;
+    int armor;
+    int armor_max;
+} player_stat_t;
+
 typedef struct player_s {
     enum gui_id gui_id;
     float x;
@@ -62,8 +87,9 @@ typedef struct player_s {
     float cam_back;
     float cam_back_target;
     float cam_back_smooth;
-    int lock_camera;
-    int lock_move;
+    player_params_t *params;
+    currency_t *currency;
+    player_stat_t *stats;
 } player_t;
 
 typedef struct sprite_s {
