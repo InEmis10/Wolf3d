@@ -42,6 +42,8 @@ void free_game(game_t *game)
 {
     if (game && game->player)
         free_player(game->player);
+    if (game && game->settings)
+        free(game->settings);
     if (game && game->map)
         free_map(game->map);
     if (game && game->clock)
@@ -52,9 +54,7 @@ void free_game(game_t *game)
         free_frame_list(game->guis);
     if (game && game->sprites) {
         destroy_images(game);
-        printf("Destroy image ended\n");
         free(game->sprites);
-        printf("Sprites liste free\n");
     }
     if (game) {
         cleanup_render_ctx(game->render_ctx);

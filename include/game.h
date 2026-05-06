@@ -9,23 +9,16 @@
 #include <SFML/System/Clock.h>
 #include <stdbool.h>
 #include "gui.h"
+#include "default_values.h"
 
 #ifndef GAME_H_
     #define GAME_H_
-    #define PLAYER_START_X 2.5
-    #define PLAYER_START_Y 2.5
     #define MAP_WIDTH 20
     #define MAP_HEIGHT 20
-    #define SCREEN_WIDTH 800
-    #define SCREEN_HEIGHT 600
     #define PLAYER_STEP 2
     #define CAMERA_ROT_SPEED 1
     #define BORDER_SIZE 1.4
-    #define FOV 90
-    #define MAX_RENDER_DISTANCE 10.0
     #define SHADOW_DIST 2.0
-    #define FPS 120.0
-    #define DEAD_ZONE 10.0f
     #define A_BUTTON 0
     #define B_BUTTON 1
     #define X_BUTTON 2
@@ -34,6 +27,18 @@
     #define RB_BUTTON 5
     #define START_BUTTON 7
     #define BACK_BUTTON 6
+    #define SETTINGS_SET_PATH "save/settings.wlf"
+
+
+typedef struct settings_s {
+    bool fullscreen;
+    float sens;
+    sfVector2i game_resolution;
+    int fps;
+    float fov;
+    size_t volume;
+    size_t brightness;
+} player_settings_t;
 
 typedef struct player_s {
     enum gui_id gui_id;
@@ -129,6 +134,7 @@ typedef struct game_s {
     render_ctx_t *render_ctx;
     float dt;
     bool running;
+    player_settings_t *settings;
 } game_t;
 
 void update(game_t *game, float dt);
@@ -146,7 +152,9 @@ float get_delta_time(game_t *game);
 bool is_wall(float x, float y, int **map);
 void rotate_player(game_t *game, float rotSpeed);
 int mouse_move(game_t *game, int old);
-
+player_settings_t *init_settings(void);
+void save_settings(game_t *game);
+void restore_settings(player_settings_t *settings);
 int is_player_moving(void);
 void handle_player_controls(game_t *game, float moveSpeed,
     float rotSpeed);

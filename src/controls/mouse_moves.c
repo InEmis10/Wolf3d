@@ -7,15 +7,16 @@
 
 #include "include.h"
 #include "game.h"
+#include "default_values.h"
 #include <SFML/Window/Mouse.h>
 #include <stdio.h>
 
 int mouse_move(game_t *game, int old)
 {
     sfVector2i pos = sfMouse_getPositionRenderWindow(game->window);
-    int center_x = SCREEN_WIDTH / 2;
-    int center_y = SCREEN_HEIGHT / 2;
-    float sensi = 0.003f;
+    int center_x = game->settings->game_resolution.x / 2;
+    int center_y = game->settings->game_resolution.y / 2;
+    float sensi = game->settings->sens * SENS_RATIO;
     int dx = pos.x - center_x;
     sfVector2i center = {center_x, center_y};
 
