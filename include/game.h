@@ -5,14 +5,14 @@
 ** game
 */
 
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/System/Clock.h>
-#include <stdbool.h>
-#include "gui.h"
-#include "default_values.h"
-
 #ifndef GAME_H_
     #define GAME_H_
+    #include <SFML/Graphics/RenderWindow.h>
+    #include <SFML/System/Clock.h>
+    #include <stdbool.h>
+    #include "gui.h"
+    #include "object/player.h"
+    #include "default_values.h"
     #define MAP_WIDTH 20
     #define MAP_HEIGHT 20
     #define PLAYER_STEP 2
@@ -29,70 +29,6 @@
     #define BACK_BUTTON 6
     #define SETTINGS_SET_PATH "save/settings.wlf"
 
-
-typedef struct settings_s {
-    bool fullscreen;
-    float sens;
-    sfVector2i game_resolution;
-    int fps;
-    float fov;
-    size_t volume;
-    size_t brightness;
-    bool cam_smooth;
-} player_settings_t;
-
-typedef struct currency_s {
-    int money;
-    int score;
-} currency_t;
-
-typedef struct player_params_s {
-    int lock_camera;
-    int lock_move;
-    int damage_enable;
-    int friendly_fire;
-    int fire_enable;
-    int light_enable;
-    int camera_smooth_enable;
-    int sprint_enable;
-} player_params_t;
-
-typedef struct player_stat_s {
-    int health;
-    int max_health;
-    int stamina;
-    int max_stamina;
-    int armor;
-    int armor_max;
-} player_stat_t;
-
-typedef struct player_s {
-    enum gui_id gui_id;
-    float x;
-    float y;
-    float dirX;
-    float dirY;
-    float planeX;
-    float planeY;
-    float sneak;
-    float light;
-    float camDirX;
-    float camDirY;
-    float camPlaneX;
-    float camPlaneY;
-    float head_move_effect;
-    float move_effect_phase;
-    float move_effect_amount;
-    float move_effect_speed;
-    float cam_smooth;
-    float cam_back;
-    float cam_back_target;
-    float cam_back_smooth;
-    player_params_t *params;
-    currency_t *currency;
-    player_stat_t *stats;
-} player_t;
-
 typedef struct sprite_s {
     float x;
     float y;
@@ -102,15 +38,6 @@ typedef struct sprite_s {
     int vMove;
     int vMoveScreen;
 } sprite_t;
-
-typedef struct {
-    float posX;
-    float posY;
-    float dirX;
-    float dirY;
-    float planeX;
-    float planeY;
-} player_pos_t;
 
 typedef struct {
     float rayDirX;
@@ -165,25 +92,23 @@ typedef struct game_s {
     font_t *font;
 } game_t;
 
+//core
 void update(game_t *game, float dt);
 void display(game_t *game);
 void event(game_t *game);
 void game_loop(game_t *game);
-player_t *init_player(void);
-int **init_map(void);
 game_t *init_game(void);
 void free_game(game_t *game);
-void free_player(player_t *player);
-void free_map(int **map);
-void controller_move(game_t *game, float dt);
 float get_delta_time(game_t *game);
+
+//Map
+int **init_map(void);
+void free_map(int **map);
 bool is_wall(float x, float y, int **map);
-void rotate_player(game_t *game, float rotSpeed);
+
+//Control
+void controller_move(game_t *game, float dt);
 int mouse_move(game_t *game, int old);
-player_settings_t *init_settings(void);
-void save_settings(game_t *game);
-player_settings_t *restore_settings(void);
-int is_player_moving(void);
 void handle_player_controls(game_t *game, float moveSpeed,
     float rotSpeed);
 void update_move_effect(game_t *game, float dt);
