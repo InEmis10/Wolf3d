@@ -22,8 +22,6 @@ int mouse_move(game_t *game, int old)
 
     if (!game || !game->window)
         return old;
-    if (game->player->lock_camera)
-        return old;
     if (dx != 0)
         rotate_player(game, (float)dx * sensi);
     sfMouse_setPositionRenderWindow(center, game->window);
