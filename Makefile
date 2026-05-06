@@ -20,6 +20,9 @@ COMMON_SRC += src/game_loop/check/is_wall.c
 COMMON_SRC += src/controls/controller_moves.c
 COMMON_SRC += src/controls/mouse_moves.c
 
+COMMON_SRC += src/save/restore_settings.c
+COMMON_SRC += src/save/save_settings.c
+
 COMMON_SRC += src/game_loop/render/sprites/is_valid.c \
 	src/game_loop/render/sprites/sort_sprites.c \
 	src/game_loop/render/sprites/sprites.c
@@ -47,6 +50,7 @@ COMMON_SRC += src/game_loop/display.c \
 
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \
+	src/init/init_settings.c \
 	src/init/init_player.c
 
 COMMON_SRC += src/wolf3d.c

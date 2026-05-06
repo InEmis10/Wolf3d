@@ -18,6 +18,8 @@ game_t *init_game(void)
     if (!game)
         return NULL;
     game->clock = sfClock_create();
+    game->settings = init_settings();
+    game->running = false;
     game->map = init_map();
     game->player = init_player();
     game->num_sprites = 1;
