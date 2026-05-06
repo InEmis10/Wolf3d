@@ -36,13 +36,13 @@ typedef struct settings_s {
     size_t volume;
     size_t brightness;
     bool cam_smooth;
-    int lock_camera;
-    int lock_move;
-    int damage_enable;
-    int friendly_fire;
-    int fire_enable;
-    int light_enable;
-    int sprint_enable;
+    bool lock_camera;
+    bool lock_move;
+    bool damage_enable;
+    bool friendly_fire;
+    bool fire_enable;
+    bool light_enable;
+    bool sprint_enable;
 } player_settings_t;
 
 typedef struct currency_s {
@@ -120,7 +120,7 @@ int add_walkspeed(player_t *player, float stamina);
 int set_stamina(player_t *player, float stamina);
 int remove_stamina(player_t *player, float stamina);
 int add_max_stamina(player_t *player, float max_stamina, bool is_set_stamina);
-int remove_max_stamina(player_t *player, float max_stamina, bool is_set_stamina);
+int remove_max_stamina(player_t *, float, bool);
 int set_max_stamina(player_t *player, float max_stamina, bool is_set_stamina);
 
 int add_walkspeed(player_t *player, float walkspeed);
