@@ -12,7 +12,6 @@
     #define ORIGIN_X (float) (SIZE_X / 2)
     #define ORIGIN_Y (float) (SIZE_Y / 2)
     #define ENTER_SCALE 2
-    #define LEAVE_SCALE 1
     #define MENU_ROT_SPEED 0.3f
 
 //Frame context
