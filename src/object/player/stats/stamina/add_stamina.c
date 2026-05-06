@@ -8,7 +8,7 @@
 #include "object/player.h"
 #include "include.h"
 
-int add_walkspeed(player_t *player, float stamina)
+int add_stamina(player_t *player, float stamina)
 {
     if (!player || !player->stats)
         return EXIT_ERROR;
