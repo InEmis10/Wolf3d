@@ -135,6 +135,7 @@ typedef struct game_s {
     float dt;
     bool running;
     player_settings_t *settings;
+    font_t *font;
 } game_t;
 
 void update(game_t *game, float dt);
