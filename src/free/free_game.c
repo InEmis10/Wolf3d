@@ -58,6 +58,7 @@ void free_game(game_t *game)
     if (game) {
         free_game_font(game->font);
         cleanup_render_ctx(game->render_ctx);
+        free(game->render_ctx);
         free(game);
     }
 }
