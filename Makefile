@@ -51,6 +51,10 @@ COMMON_SRC += src/game_loop/display.c \
 	src/game_loop/events.c \
 	src/game_loop/game_loop.c
 
+##EVENT
+COMMON_SRC += src/game_loop/event/close_window.c \
+			  src/game_loop/event/light_on.c
+
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \
 	src/init/init_settings.c \
@@ -72,7 +76,7 @@ COMMON_SRC += src/gui/draw_gui.c \
 
 ##MAIN MENU
 COMMON_SRC += src/gui/mainmenu/set_up.c \
-	src/gui/mainmenu/play_button.c
+			  src/gui/mainmenu/play_button.c
 
 ##PLAYER HEALTH
 COMMON_SRC += src/object/player/stats/health/set_health.c \
@@ -102,6 +106,9 @@ COMMON_SRC += src/object/player/stats/stamina/set_stamina.c \
 COMMON_SRC += src/object/player/stats/walkspeed/set_walkspeed.c \
 			  src/object/player/stats/walkspeed/add_walkspeed.c \
 			  src/object/player/stats/walkspeed/remove_walkspeed.c
+
+##PLAYER SETTINGS
+COMMON_SRC += src/object/player/settings/set_sprint.c
 
 SRC = $(COMMON_SRC)
 SRC += src/main.c
