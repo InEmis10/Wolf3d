@@ -30,10 +30,11 @@ static int compute_tex(int *tex, sprite_proj_t *p,
 }
 
 static void draw_sprite_pixel(sprite_draw_params_t *d,
-    int y, sfVector2u size)
+    int y, sfVector2u size, float sneak)
 {
     int tex[3];
-    int dval = y * 256 - SCREEN_HEIGHT * 128 + d->p->height * 128;
+    int dval =
+        y * 256 - SCREEN_HEIGHT * 128 + d->p->height * 128 + sneak * 256;
     sfColor c;
 
     tex[0] = dval;
@@ -47,7 +48,7 @@ static void draw_sprite_pixel(sprite_draw_params_t *d,
     sfImage_setPixel(d->ctx->buffer, d->stripe, y, c);
 }
 
-static void draw_column(sprite_draw_params_t *d)
+static void draw_column(sprite_draw_params_t *d, float sneak)
 {
     int y = d->p->start_y;
     sfVector2u size = sfImage_getSize(d->sp.texture);
@@ -55,7 +56,7 @@ static void draw_column(sprite_draw_params_t *d)
     if (!is_valid_sprite(d->sp, d->p))
         return;
     while (y < d->p->end_y) {
-        draw_sprite_pixel(d, y, size);
+        draw_sprite_pixel(d, y, size, sneak);
         y++;
     }
 }
@@ -74,12 +75,12 @@ static void compute_proj(sprite_proj_t *p, player_pos_t *pos,
         * (1 + tx / p->transform_y));
 }
 
-static void compute_size(sprite_proj_t *p, sprite_t sp)
+static void compute_size(sprite_proj_t *p, sprite_t sp, float sneak)
 {
     p->height = abs((int)(SCREEN_HEIGHT / p->transform_y));
     p->width = p->height;
-    p->start_y = -p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen;
-    p->end_y = p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen;
+    p->start_y = -p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen - sneak;
+    p->end_y = p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen - sneak;
     if (p->start_y < 0)
         p->start_y = 0;
     if (p->end_y >= SCREEN_HEIGHT)
@@ -116,7 +117,7 @@ static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
             continue;
         }
         d.stripe = x;
-        draw_column(&d);
+        draw_column(&d, game->player->sneak);
         x++;
     }
 }
@@ -149,7 +150,7 @@ static void render_sprites(render_ctx_t *ctx, game_t *game,
     while (i < game->num_sprites) {
         sp = game->sprites[order[i]];
         compute_proj(&p, pos, sp);
-        compute_size(&p, sp);
+        compute_size(&p, sp, game->player->sneak);
         draw_sprite(ctx, sp, &p, game);
         i++;
     }
