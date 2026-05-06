@@ -44,6 +44,10 @@ frame_t *create_render_main_menu(game_t *game)
     if (!main_menu)
         return NULL;
     main_menu->parent = game;
+    main_menu->color = sfTransparent;
+    main_menu->size = (sfVector2f) {SCREEN_WIDTH, SCREEN_HEIGHT};
+    main_menu->pos = (sfVector2f) {0, 0};
+    main_menu->rect = sfRectangleShape_create();
     init_object(game, main_menu);
     return main_menu;
 }
@@ -52,24 +56,11 @@ int render_main_menu(game_t *game)
 {
     frame_t *main_menu = NULL;
 
-    game->player->lock_camera = 1;
-    game->player->lock_move = 1;
     if (!game || !game->guis || !game->guis->frames[GUI_MAIN_MENU])
         return EXIT_ERROR;
     render_background(game);
     game->running = false;
     main_menu = game->guis->frames[GUI_MAIN_MENU];
-    for (int i = 0; i < main_menu->button_count; i++) {
-        sfRenderWindow_drawRectangleShape(game->window,
-            main_menu->buttons[i].rect, NULL);
-    }
-    for (int i = 0; i < main_menu->text_count; i++) {
-        sfRenderWindow_drawText(game->window,
-            main_menu->texts[i], NULL);
-    }
-    for (int i = 0; i < main_menu->sprite_count; i++) {
-        sfRenderWindow_drawSprite(game->window,
-            main_menu->sprites[i], NULL);
-    }
+    frame_update(game, main_menu);
     return EXIT_SUCCESS;
 }
