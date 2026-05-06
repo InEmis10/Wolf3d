@@ -83,7 +83,7 @@ void draw_player_cone(game_t *game, float cx, float cy)
         p.dirX = game->player->dirX,
         p.dirY = game->player->dirY,
         p.length = MINIMAP_CELL_SIZE * 4.0f,
-        p.cos_thresh = cosf((30.0f * 3.14159f) / 180.0f),
+        p.cos_thresh = cosf((FOV / 2.0f) * (3.14159f / 180.0f)),
         p.color = sfColor_fromRGBA(0, 100, 255, 120),
     };
 
