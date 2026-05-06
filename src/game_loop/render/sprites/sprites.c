@@ -105,7 +105,7 @@ static int can_draw_sprite(render_ctx_t *ctx,
 }
 
 static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
-    sprite_proj_t *p, game_t *game)
+    sprite_proj_t *p, game_t *game, float sneak)
 {
     int x = p->start_x;
     sprite_draw_params_t d =
@@ -117,7 +117,7 @@ static void draw_sprite(render_ctx_t *ctx, sprite_t sp,
             continue;
         }
         d.stripe = x;
-        draw_column(&d, game->player->sneak);
+        draw_column(&d, sneak);
         x++;
     }
 }
@@ -148,10 +148,11 @@ static void render_sprites(render_ctx_t *ctx, game_t *game,
     sprite_t sp;
 
     while (i < game->num_sprites) {
+        float camera_sneak = game->player->sneak + game->player->head_move_effect;
         sp = game->sprites[order[i]];
         compute_proj(&p, pos, sp);
-        compute_size(&p, sp, game->player->sneak);
-        draw_sprite(ctx, sp, &p, game);
+        compute_size(&p, sp, camera_sneak);
+        draw_sprite(ctx, sp, &p, game, camera_sneak);
         i++;
     }
 }
