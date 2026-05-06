@@ -25,6 +25,7 @@ void destroy_images(game_t *game)
             sfImage_destroy(game->sprites[i].texture);
         i++;
     }
+    free(game->sprites);
 }
 
 void free_frame_list(gui_t *gui)
@@ -52,10 +53,8 @@ void free_game(game_t *game)
         sfRenderWindow_destroy(game->window);
     if (game && game->guis)
         free_frame_list(game->guis);
-    if (game && game->sprites) {
+    if (game && game->sprites)
         destroy_images(game);
-        free(game->sprites);
-    }
     if (game) {
         free_game_font(game->font);
         cleanup_render_ctx(game->render_ctx);

@@ -11,20 +11,22 @@
 #include <stdlib.h>
 #include <errno.h>
 
-void restore_settings(player_settings_t *settings)
+player_settings_t *restore_settings(void)
 {
     FILE *file = fopen(SETTINGS_SET_PATH, "r");
+    player_settings_t *settings = calloc(1, sizeof(player_settings_t));
 
-    settings = malloc(sizeof(player_settings_t) * 1);
-    if (!file || errno == 2){
+    if (!file || !settings){
         if (file)
             fclose(file);
-        if (settings)
+        if (settings) {
             free(settings);
-        settings = NULL;
-        return;
+            settings = NULL;
+        }
+        return NULL;
     }
     fread(settings, sizeof(player_settings_t), 1, file);
     fclose(file);
     printf("Save restored\n");
+    return settings;
 }

@@ -59,6 +59,10 @@ static void smooth_camera(game_t *game, float dt)
 {
     float lerp;
 
+    if (!game->settings->cam_smooth)
+        game->player->cam_smooth = 100.0f;
+    else
+        game->player->cam_smooth = 6.0f;
     lerp = fminf(1.0f, game->player->cam_smooth * dt);
     smooth_cam_dir(game, lerp);
     smooth_cam_plane(game, lerp);

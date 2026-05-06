@@ -38,6 +38,7 @@ typedef struct settings_s {
     float fov;
     size_t volume;
     size_t brightness;
+    bool cam_smooth;
 } player_settings_t;
 
 typedef struct player_s {
@@ -155,7 +156,7 @@ void rotate_player(game_t *game, float rotSpeed);
 int mouse_move(game_t *game, int old);
 player_settings_t *init_settings(void);
 void save_settings(game_t *game);
-void restore_settings(player_settings_t *settings);
+player_settings_t *restore_settings(void);
 int is_player_moving(void);
 void handle_player_controls(game_t *game, float moveSpeed,
     float rotSpeed);
