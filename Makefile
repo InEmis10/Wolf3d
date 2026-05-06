@@ -90,6 +90,14 @@ COMMON_SRC += src/object/player/stats/armor/set_armor.c \
 			  src/object/player/stats/armor/add_max_armor.c \
 			  src/object/player/stats/armor/remove_max_armor.c
 
+##PLAYER STAMINA
+COMMON_SRC += src/object/player/stats/stamina/set_stamina.c \
+			  src/object/player/stats/stamina/add_stamina.c \
+			  src/object/player/stats/stamina/remove_stamina.c \
+			  src/object/player/stats/stamina/set_max_stamina.c \
+			  src/object/player/stats/stamina/add_max_stamina.c \
+			  src/object/player/stats/stamina/remove_max_stamina.c
+
 SRC = $(COMMON_SRC)
 SRC += src/main.c
 
