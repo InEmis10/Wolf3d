@@ -98,6 +98,11 @@ COMMON_SRC += src/object/player/stats/stamina/set_stamina.c \
 			  src/object/player/stats/stamina/add_max_stamina.c \
 			  src/object/player/stats/stamina/remove_max_stamina.c
 
+##PLAYER WALKSPEED
+COMMON_SRC += src/object/player/stats/walkspeed/set_walkspeed.c \
+			  src/object/player/stats/walkspeed/add_walkspeed.c \
+			  src/object/player/stats/walkspeed/remove_walkspeed.c
+
 SRC = $(COMMON_SRC)
 SRC += src/main.c
 
