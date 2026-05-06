@@ -39,7 +39,17 @@ static void on_leave(button_t *button)
     sfRectangleShape_setScale(button->rect, scale);
 }
 
-void play_button_init(frame_t *main_menu)
+static void init_player_button_text(game_t *game, button_t *play, frame_t *main_menu)
+{
+    sfText *text = sfText_create();
+
+    sfText_setFont(text, game->font->compacta);
+    set_text(text, PLAY_TEXT, &sfWhite);
+    center_text_from_rect(text, play->rect);
+    main_menu->texts[0] = text;
+}
+
+void play_button_init(game_t *game, frame_t *main_menu)
 {
     button_t *play = &main_menu->buttons[0];
     sfVector2f size = {200, 50};
@@ -58,4 +68,5 @@ void play_button_init(frame_t *main_menu)
     play->on_enter = on_enter;
     play->on_leave = on_leave;
     play->hovered = 0;
+    init_player_button_text(game, play, main_menu);
 }
