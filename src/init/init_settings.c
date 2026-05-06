@@ -25,6 +25,7 @@ player_settings_t *init_settings(void)
         settings->sens = DEFAULT_SENS;
         settings->volume = DEFAULT_VOLUME;
         settings->cam_smooth = true;
+        settings->sprint_enable = true;
     }
     return settings;
 }
