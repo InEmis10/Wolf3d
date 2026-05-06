@@ -26,7 +26,8 @@ game_t *init_game(void)
     game->sprites = malloc(sizeof(sprite_t) * game->num_sprites);
     game->dt = 0.0f;
     game->sprites[0] = (sprite_t){5.5, 5.5,
-        sfImage_createFromFile("assets/Officer1.png"), 1, 1, 0, 0};
+        sfImage_createFromFile("assets/sprite/Officer1.png"), 1, 1, 0, 0};
+    game->font = init_game_font();
     if (init_gui(game) == EXIT_ERROR)
         free_game(game);
     game->render_ctx = malloc(sizeof(render_ctx_t));
