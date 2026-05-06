@@ -10,33 +10,57 @@
 #include "game.h"
 
 #include <stdio.h>
+//Key bind def
+static const key_handler_t key_handlers[sfKeyCount] = {
+    [sfKeyC] = handle_light,
+    [sfKeyEscape] = close_window,
+};
 
-static void handle_light(game_t *game)
+//Button bind def
+static const key_handler_t joy_handlers[JOY_MAX] = {
+    [X_BUTTON] = handle_light,
+};
+
+
+//Handle key event bind
+void handle_key_pressed(game_t *game, sfEvent *event)
 {
-    if (game->player->light == 0)
-        game->player->light = 6.0;
-    else
-        game->player->light = 0;
+    key_handler_t key_func = key_handlers[event->key.code];
+
+    if (key_func)
+        key_func(game);
 }
 
+//Handle button event bind
+void handle_joystick_button_pressed(game_t *game, sfEvent *event)
+{
+    key_handler_t key_func = joy_handlers[event->joystickButton.button];
+
+    if (key_func)
+        key_func(game);
+}
+//Handler list
+static const event_handler_t event_handlers[] = {
+    [sfEvtClosed] = NULL,
+    [sfEvtKeyPressed] = handle_key_pressed,
+    [sfEvtKeyReleased] = NULL,
+    [sfEvtMouseButtonPressed] = NULL,
+    [sfEvtMouseButtonReleased] = NULL,
+    [sfEvtJoystickButtonPressed] = handle_joystick_button_pressed,
+    [sfEvtMouseMoved] = NULL,
+};
+
+//Handler getter
 void event(game_t *game)
 {
     sfEvent event;
+    event_handler_t evt_func = NULL;
 
     while (sfRenderWindow_pollEvent(game->window, &event)) {
         gui_events(game, event);
-        if (event.type == sfEvtClosed) {
-            sfRenderWindow_close(game->window);
-            return;
-        }
-        if (event.type == sfEvtKeyPressed && event.key.code == sfKeyEscape) {
-            sfRenderWindow_close(game->window);
-            return;
-        }
-        if ((event.type == sfEvtKeyPressed && event.key.code == sfKeyC) ||
-            (event.type == sfEvtJoystickButtonPressed &&
-            event.joystickButton.button == X_BUTTON)) {
-            handle_light(game);
-        }
+        evt_func = event_handlers[event.type];
+        if (!evt_func)
+            continue;
+        evt_func(game, &event);
     }
 }
