@@ -15,7 +15,8 @@
 static int compute_tex(int *tex, sprite_proj_t *p,
     sfVector2u size, int stripe)
 {
-    int tex_x = (int)(256 * (stripe - p->start_x)
+    int start_x = p->screen_x - p->width / 2;
+    int tex_x = (int)(256 * (stripe - start_x)
         * size.x / p->width) / 256;
     int tex_y = ((tex[0] * size.y) / p->height) / 256;
 
