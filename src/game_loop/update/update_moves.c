@@ -125,8 +125,6 @@ static void handle_rotation(game_t *game, float rotSpeed)
 void handle_player_controls(game_t *game, float moveSpeed,
     float rotSpeed)
 {
-    if (game->player->lock_move == 0)
-        handle_movement(game, moveSpeed);
-    if (game->player->lock_camera == 0)
-        handle_rotation(game, rotSpeed);
+    handle_movement(game, moveSpeed);
+    handle_rotation(game, rotSpeed);
 }
