@@ -13,6 +13,6 @@ int set_sprint(player_t *player, bool state)
 {
     if (!player || !player->stats)
         return EXIT_ERROR;
-    player->settings->sprint_enable = state;
+    player->attributes->sprint_enable = state;
     return EXIT_SUCCESS;
 }
