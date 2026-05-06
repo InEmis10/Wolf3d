@@ -66,5 +66,6 @@ player_t *init_player(void)
     init_player_effects(player);
     init_player_cam_smooth(player);
     init_player_states(player);
+    init_stats(player);
     return player;
 }
