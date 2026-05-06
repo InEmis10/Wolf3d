@@ -24,23 +24,26 @@ COMMON_SRC += src/game_loop/render/sprites/is_valid.c \
 	src/game_loop/render/sprites/sort_sprites.c \
 	src/game_loop/render/sprites/sprites.c
 
-COMMON_SRC += src/game_loop/render/apply_shading.c \
-	src/game_loop/render/draw_floor_and_ceiling.c \
-	src/game_loop/render/proces_column.c \
-	src/game_loop/render/raycasting.c \
-	src/game_loop/render/render_utils.c \
-	src/game_loop/render/render.c \
-
 COMMON_SRC += src/game_loop/mini_map/mini_map_circle.c \
 	src/game_loop/mini_map/mini_map_cone.c \
 	src/game_loop/mini_map/mini_map_rect.c \
 	src/game_loop/mini_map/mini_map_render.c \
 	src/game_loop/mini_map/mini_map_utils.c
 
+COMMON_SRC += src/game_loop/render/apply_shading.c \
+	src/game_loop/render/draw_floor_and_ceiling.c \
+	src/game_loop/render/proces_column.c \
+	src/game_loop/render/raycasting.c \
+	src/game_loop/render/render_utils.c \
+	src/game_loop/render/render.c
+
+COMMON_SRC += src/game_loop/update/update_cam.c \
+	src/game_loop/update/update_moves.c \
+	src/game_loop/update/update.c
+
 COMMON_SRC += src/game_loop/display.c \
 	src/game_loop/events.c \
-	src/game_loop/game_loop.c \
-	src/game_loop/update.c
+	src/game_loop/game_loop.c
 
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \

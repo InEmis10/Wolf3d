@@ -122,11 +122,9 @@ static void handle_rotation(game_t *game, float rotSpeed)
         rotate_player(game, rotSpeed);
 }
 
-void update(game_t *game, float dt)
+void handle_player_controls(game_t *game, float moveSpeed,
+    float rotSpeed)
 {
-    float moveSpeed = PLAYER_STEP * dt;
-    float rotSpeed = CAMERA_ROT_SPEED * dt;
-
     if (game->player->lock_move == 0)
         handle_movement(game, moveSpeed);
     if (game->player->lock_camera == 0)

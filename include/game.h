@@ -45,6 +45,18 @@ typedef struct player_s {
     float planeY;
     float sneak;
     float light;
+    float camDirX;
+    float camDirY;
+    float camPlaneX;
+    float camPlaneY;
+    float head_move_effect;
+    float move_effect_phase;
+    float move_effect_amount;
+    float move_effect_speed;
+    float cam_smooth;
+    float cam_back;
+    float cam_back_target;
+    float cam_back_smooth;
     int lock_camera;
     int lock_move;
 } player_t;
@@ -134,5 +146,11 @@ float get_delta_time(game_t *game);
 bool is_wall(float x, float y, int **map);
 void rotate_player(game_t *game, float rotSpeed);
 int mouse_move(game_t *game, int old);
+
+int is_player_moving(void);
+void handle_player_controls(game_t *game, float moveSpeed,
+    float rotSpeed);
+void update_move_effect(game_t *game, float dt);
+void handle_idle_state(game_t *game, float dt);
 
 #endif /* !GAME_H_ */

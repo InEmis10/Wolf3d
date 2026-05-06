@@ -56,16 +56,18 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
 {
     column_params_t params;
     int x = 0;
+    float camera_sneak = 0;
 
     while (x < SCREEN_WIDTH) {
         params.ctx = ctx;
         params.game = game;
         params.x = x;
         params.pos = pos;
-        params.sneak = game->player->sneak;
+        camera_sneak = game->player->sneak + game->player->head_move_effect;
+        params.sneak = camera_sneak;
         process_column(&params,
             game->player->light,
-            game->player->sneak);
+            camera_sneak);
         x++;
     }
 }

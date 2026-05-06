@@ -60,10 +60,12 @@ int calc_texx(texx_params_t *params)
 
 void init_player_pos(player_pos_t *pos, game_t *game)
 {
-    pos->posX = game->player->x;
-    pos->posY = game->player->y;
-    pos->dirX = game->player->dirX;
-    pos->dirY = game->player->dirY;
-    pos->planeX = game->player->planeX;
-    pos->planeY = game->player->planeY;
+    float back = game->player->cam_back;
+
+    pos->posX = game->player->x - game->player->camDirX * back;
+    pos->posY = game->player->y - game->player->camDirY * back;
+    pos->dirX = game->player->camDirX;
+    pos->dirY = game->player->camDirY;
+    pos->planeX = game->player->camPlaneX;
+    pos->planeY = game->player->camPlaneY;
 }

@@ -9,12 +9,14 @@
 #include "render.h"
 static void init_player_dir(player_dir_t *dir, game_t *game)
 {
-    dir->dirX = game->player->dirX;
-    dir->dirY = game->player->dirY;
-    dir->planeX = game->player->planeX;
-    dir->planeY = game->player->planeY;
-    dir->posX = game->player->x;
-    dir->posY = game->player->y;
+    float back = game->player->cam_back;
+
+    dir->dirX = game->player->camDirX;
+    dir->dirY = game->player->camDirY;
+    dir->planeX = game->player->camPlaneX;
+    dir->planeY = game->player->camPlaneY;
+    dir->posX = game->player->x - dir->dirX * back;
+    dir->posY = game->player->y - dir->dirY * back;
 }
 
 static void init_ray_dirs(ray_dirs_t *rays, player_dir_t *dir)
@@ -106,7 +108,8 @@ static void process_scanline(scanline_params_t params)
     floor_step_t step;
     float shade;
 
-    horizon = SCREEN_HEIGHT / 2 - (int)(params.game->player->sneak);
+    horizon = SCREEN_HEIGHT / 2 - (int)(params.game->player->sneak
+        + params.game->player->head_move_effect);
     is_floor = params.y > horizon;
     rowDist = calc_row_dist(params.y, horizon);
     init_floor_step(&step, params.rays, params.dir, rowDist);
