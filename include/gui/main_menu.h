@@ -15,7 +15,16 @@
     #define LEAVE_SCALE 1
     #define MENU_ROT_SPEED 0.3f
 
-void play_button_init(frame_t *main_menu);
+//Frame context
+
+    #define PLAY_TEXT "Play"
+
+    #define BUTTON_COUNT 1
+    #define TEXT_COUNT 1
+    #define SPRITE_COUNT 1
+
+
+void play_button_init(game_t *game, frame_t *main_menu);
 int render_main_menu(game_t *game);
 frame_t *create_render_main_menu(game_t *game);
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_MAIN_MENU_H
