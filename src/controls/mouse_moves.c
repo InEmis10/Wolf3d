@@ -11,7 +11,6 @@
 
 int mouse_move(game_t *game, int old)
 {
-    sfVector2i vect = {0};
     sfEvent event;
     float sensi = 0.01 / 10;
     int x_pos = sfMouse_getPositionRenderWindow(game->window).x;
