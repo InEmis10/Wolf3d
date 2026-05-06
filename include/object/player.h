@@ -116,10 +116,15 @@ int add_max_armor(player_t *player, float max_armor, bool is_set_armor);
 int remove_max_armor(player_t *player, float max_armor, bool is_set_armor);
 int set_max_armor(player_t *player, float max_armor, bool is_set_armor);
 
-int add_stamina(player_t *player, float stamina);
+int add_walkspeed(player_t *player, float stamina);
 int set_stamina(player_t *player, float stamina);
 int remove_stamina(player_t *player, float stamina);
 int add_max_stamina(player_t *player, float max_stamina, bool is_set_stamina);
 int remove_max_stamina(player_t *player, float max_stamina, bool is_set_stamina);
 int set_max_stamina(player_t *player, float max_stamina, bool is_set_stamina);
+
+int add_walkspeed(player_t *player, float walkspeed);
+int set_walkspeed(player_t *player, float walkspeed);
+int remove_walkspeed(player_t *player, float walkspeed);
+
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_PLAYER_H
