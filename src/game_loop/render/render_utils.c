@@ -38,11 +38,11 @@ double calc_wallx(wallx_params_t *params)
     double wallX;
 
     if (params->dda->side == 0)
-        wallX =
-        params->pos->posY + params->perpWallDist * params->ray->rayDirY;
+        wallX = params->pos->posY + params->perpWallDist *
+            params->ray->rayDirY;
     else
-        wallX =
-        params->pos->posX + params->perpWallDist * params->ray->rayDirX;
+        wallX = params->pos->posX + params->perpWallDist *
+            params->ray->rayDirX;
     wallX -= floor(wallX);
     return wallX;
 }

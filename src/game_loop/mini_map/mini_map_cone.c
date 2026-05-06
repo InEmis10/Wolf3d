@@ -10,7 +10,7 @@
 #include <math.h>
 
 static void calc_bounds(bounds_t *b,
-    cone_bounds_params_t *p, sfVector2u size)
+    cone_bounds_params_t *p, sfVector2u *size)
 {
     b->minx = (int)(p->cx - p->length);
     b->maxx = (int)(p->cx + p->length);
@@ -20,10 +20,10 @@ static void calc_bounds(bounds_t *b,
         b->minx = 0;
     if (b->miny < 0)
         b->miny = 0;
-    if (b->maxx >= (int)size.x)
-        b->maxx = size.x - 1;
-    if (b->maxy >= (int)size.y)
-        b->maxy = size.y - 1;
+    if (b->maxx >= (int)size->x)
+        b->maxx = (int)size->x - 1;
+    if (b->maxy >= (int)size->y)
+        b->maxy = (int)size->y - 1;
 }
 
 static int check_pixel(cone_check_t *c, cone_params_t *p, int x, int y)
@@ -65,7 +65,7 @@ static void draw_cone(cone_params_t *p)
     cone_bounds_params_t bp = {.cx = p->cx, .cy = p->cy, .length = p->length};
     int y;
 
-    calc_bounds(&b, &bp, size);
+    calc_bounds(&b, &bp, &size);
     y = b.miny;
     while (y <= b.maxy) {
         draw_cone_row(p, &b, y);
@@ -77,14 +77,14 @@ void draw_player_cone(game_t *game, float cx, float cy)
 {
     render_ctx_t *ctx = game->render_ctx;
     cone_params_t p = {
-        p.buffer = ctx->buffer,
-        p.cx = cx,
-        p.cy = cy,
-        p.dirX = game->player->dirX,
-        p.dirY = game->player->dirY,
-        p.length = MINIMAP_CELL_SIZE * 4.0f,
-        p.cos_thresh = cosf((FOV / 2.0f) * (3.14159f / 180.0f)),
-        p.color = sfColor_fromRGBA(0, 100, 255, 120),
+        .buffer = ctx->buffer,
+        .cx = cx,
+        .cy = cy,
+        .dirX = game->player->dirX,
+        .dirY = game->player->dirY,
+        .length = MINIMAP_CELL_SIZE * 4.0f,
+        .cos_thresh = cosf((FOV / 2.0f) * (3.14159f / 180.0f)),
+        .color = sfColor_fromRGBA(0, 100, 255, 120),
     };
 
     draw_cone(&p);

@@ -62,7 +62,7 @@ typedef struct cone_bounds_params_s {
     float length;
 } cone_bounds_params_t;
 
-int is_pixel_in_bounds(sfVector2u size, int px, int py);
+int is_pixel_in_bounds(sfVector2u *size, int px, int py);
 void draw_player_circle(game_t *game, float cx, float cy);
 void draw_case_cell(draw_cell_params_t *p);
 void draw_player_cone(game_t *game, float cx, float cy);

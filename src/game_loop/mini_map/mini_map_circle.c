@@ -25,7 +25,7 @@ static void draw_circle_row(circle_params_t *p, int dy)
     dx = -dx_max;
     while (dx <= dx_max) {
         px = p->cx + dx;
-        if (is_pixel_in_bounds(size, px, py))
+        if (is_pixel_in_bounds(&size, px, py))
             sfImage_setPixel(p->buffer, px, py, p->color);
         dx++;
     }

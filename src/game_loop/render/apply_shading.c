@@ -29,10 +29,10 @@ static void apply_distance_shading(sfColor *color, double perpWallDist,
     color->b *= shade;
 }
 
-sfColor apply_shading(sfColor color, int side, double perpWallDist,
+sfColor *apply_shading(sfColor *color, int side, double perpWallDist,
     float light)
 {
-    apply_side_shading(&color, side);
-    apply_distance_shading(&color, perpWallDist, light);
+    apply_side_shading(color, side);
+    apply_distance_shading(color, perpWallDist, light);
     return color;
 }

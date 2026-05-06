@@ -22,7 +22,7 @@ static void draw_rect_row(rect_params_t *p, int yy)
     xx = 0;
     while (xx < p->w) {
         px = p->x + xx;
-        if (is_pixel_in_bounds(size, px, py))
+        if (is_pixel_in_bounds(&size, px, py))
             sfImage_setPixel(p->buffer, px, py, p->color);
         xx++;
     }

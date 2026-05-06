@@ -10,26 +10,26 @@
 #include "render.h"
 #include <stdlib.h>
 
-int compute_tex(tex_compute_t params)
+int compute_tex(tex_compute_t *params)
 {
     int start_x;
     int tex_x;
     int tex_y;
 
-    start_x = params.p->screen_x - params.p->width / 2;
-    tex_x = (int)(256 * (params.stripe - start_x) * params.size.x /
-        params.p->width) / 256;
-    tex_y = ((params.tex[0] * params.size.y) / params.p->height) / 256;
-    if (tex_x < 0 || tex_x >= (int)params.size.x)
+    start_x = params->p->screen_x - params->p->width / 2;
+    tex_x = (int)(256 * (params->stripe - start_x) * params->size.x /
+        params->p->width) / 256;
+    tex_y = ((params->tex[0] * params->size.y) / params->p->height) / 256;
+    if (tex_x < 0 || tex_x >= (int)params->size.x)
         return 0;
-    if (tex_y < 0 || tex_y >= (int)params.size.y)
+    if (tex_y < 0 || tex_y >= (int)params->size.y)
         return 0;
-    params.tex[1] = tex_x;
-    params.tex[2] = tex_y;
+    params->tex[1] = tex_x;
+    params->tex[2] = tex_y;
     return 1;
 }
 
-void compute_proj(sprite_proj_t *p, player_pos_t *pos, sprite_t sp)
+void compute_proj(sprite_proj_t *p, player_pos_t *pos, sprite_t *sp)
 {
     double inv;
     double sx;
@@ -37,19 +37,19 @@ void compute_proj(sprite_proj_t *p, player_pos_t *pos, sprite_t sp)
     double tx;
 
     inv = 1.0 / (pos->planeX * pos->dirY - pos->dirX * pos->planeY);
-    sx = sp.x - pos->posX;
-    sy = sp.y - pos->posY;
+    sx = sp->x - pos->posX;
+    sy = sp->y - pos->posY;
     tx = inv * (pos->dirY * sx - pos->dirX * sy);
     p->transform_y = inv * (-pos->planeY * sx + pos->planeX * sy);
     p->screen_x = (int)((SCREEN_WIDTH / 2) * (1 + tx / p->transform_y));
 }
 
-static void compute_size_height(sprite_proj_t *p, sprite_t sp, float sneak)
+static void compute_size_height(sprite_proj_t *p, sprite_t *sp, float sneak)
 {
     p->height = abs((int)(SCREEN_HEIGHT / p->transform_y));
     p->width = p->height;
-    p->start_y = -p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen - sneak;
-    p->end_y = p->height / 2 + SCREEN_HEIGHT / 2 + sp.vMoveScreen - sneak;
+    p->start_y = -p->height / 2 + SCREEN_HEIGHT / 2 + sp->vMoveScreen - sneak;
+    p->end_y = p->height / 2 + SCREEN_HEIGHT / 2 + sp->vMoveScreen - sneak;
     if (p->start_y < 0)
         p->start_y = 0;
     if (p->end_y >= SCREEN_HEIGHT)
@@ -66,7 +66,7 @@ static void compute_size_width(sprite_proj_t *p)
         p->end_x = SCREEN_WIDTH - 1;
 }
 
-void compute_size(sprite_proj_t *p, sprite_t sp, float sneak)
+void compute_size(sprite_proj_t *p, sprite_t *sp, float sneak)
 {
     compute_size_height(p, sp, sneak);
     compute_size_width(p);

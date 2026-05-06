@@ -23,12 +23,14 @@ int is_player_moving(void)
 
 void update_move_effect(game_t *game, float dt)
 {
+    float lerp = 0.0f;
+
     game->player->move_effect_phase += game->player->move_effect_speed * dt;
     game->player->head_move_effect = sinf(game->player->move_effect_phase *
         2.0f) * game->player->move_effect_amount;
     game->player->cam_back_target = 0.12f;
     {
-        float lerp = fminf(1.0f, game->player->cam_smooth * dt);
+        lerp = fminf(1.0f, game->player->cam_smooth * dt);
         smooth_cam_dir(game, lerp);
         smooth_cam_plane(game, lerp);
     }

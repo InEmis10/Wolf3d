@@ -149,7 +149,7 @@ typedef struct {
     int *order;
 } render_sprites_t;
 
-int is_valid_sprite(sprite_t sp, sprite_proj_t *p);
+int is_valid_sprite(sprite_t *sp, sprite_proj_t *p);
 
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
 void init_dda(dda_t *dda, ray_t *ray, player_pos_t *pos);
@@ -160,7 +160,7 @@ void calc_draw_limits(draw_limits_params_t *params, int *drawStart,
     int *drawEnd);
 double calc_wallx(wallx_params_t *params);
 int calc_texx(texx_params_t *params);
-sfColor apply_shading(sfColor color, int side, double perpWallDist,
+sfColor *apply_shading(sfColor *color, int side, double perpWallDist,
     float light);
 void init_player_pos(player_pos_t *pos, game_t *game);
 

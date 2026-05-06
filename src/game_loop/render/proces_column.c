@@ -39,14 +39,15 @@ static void draw_wall_column(wall_col_params_t *p, float light, float sneak)
         + p->lineHeight / 2.0) * step;
     int y = p->drawStart;
     int texY;
-    sfColor color;
+    sfColor *color;
+    sfColor pix;
 
     while (y < p->drawEnd) {
         texY = (int)texPos & (p->ctx->tex_h - 1);
         texPos += step;
-        color = sfImage_getPixel(p->ctx->wall_tex, p->texX, texY);
-        color = apply_shading(color, p->dda->side, p->perpWallDist, light);
-        sfImage_setPixel(p->ctx->buffer, p->x, y, color);
+        pix = sfImage_getPixel(p->ctx->wall_tex, p->texX, texY);
+        color = apply_shading(&pix, p->dda->side, p->perpWallDist, light);
+        sfImage_setPixel(p->ctx->buffer, p->x, y, *color);
         y++;
     }
 }

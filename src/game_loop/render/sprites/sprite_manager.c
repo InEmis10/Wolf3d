@@ -29,7 +29,7 @@ static void init_sprites(int *order, double *dist, game_t *game,
     }
 }
 
-static void render_sprites(render_sprites_t params)
+static void render_sprites(render_sprites_t *params)
 {
     int i;
     sprite_proj_t p;
@@ -37,14 +37,14 @@ static void render_sprites(render_sprites_t params)
     float camera_sneak;
 
     i = 0;
-    while (i < params.game->num_sprites) {
-        camera_sneak = params.game->player->sneak +
-            params.game->player->head_move_effect;
-        sp = params.game->sprites[params.order[i]];
-        compute_proj(&p, params.pos, sp);
-        compute_size(&p, sp, camera_sneak);
-        draw_sprite((sprite_render_t){params.ctx, sp, &p, params.game,
-            camera_sneak});
+    while (i < params->game->num_sprites) {
+        camera_sneak = params->game->player->sneak +
+            params->game->player->head_move_effect;
+        sp = params->game->sprites[params->order[i]];
+        compute_proj(&p, params->pos, &sp);
+        compute_size(&p, &sp, camera_sneak);
+        draw_sprite(&(sprite_render_t){params->ctx, sp, &p, params->game,
+                camera_sneak});
         i++;
     }
 }
@@ -62,7 +62,7 @@ void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos)
     dist = malloc(sizeof(double) * n);
     init_sprites(order, dist, game, pos);
     sort_sprites(order, dist, n);
-    render_sprites((render_sprites_t){ctx, game, pos, order});
+    render_sprites(&(render_sprites_t){ctx, game, pos, order});
     free(order);
     free(dist);
 }

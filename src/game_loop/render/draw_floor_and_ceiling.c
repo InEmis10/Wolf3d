@@ -72,15 +72,14 @@ static sfColor get_tex_color(render_ctx_t *ctx, int tx, int ty, int is_floor)
     return col;
 }
 
-static sfColor apply_shade_to_color(sfColor col, float shade)
+static void apply_shade_to_color(sfColor *col, float shade)
 {
-    col.r = (sfUint8)(col.r * shade);
-    col.g = (sfUint8)(col.g * shade);
-    col.b = (sfUint8)(col.b * shade);
-    return col;
+    col->r = (sfUint8)(col->r * shade);
+    col->g = (sfUint8)(col->g * shade);
+    col->b = (sfUint8)(col->b * shade);
 }
 
-static void render_row(row_render_t params)
+static void render_row(row_render_t *params)
 {
     int x;
     int tx;
@@ -89,18 +88,18 @@ static void render_row(row_render_t params)
 
     x = 0;
     while (x < SCREEN_WIDTH) {
-        tx = (int)(params.step->floorX * params.tex_w) & (params.tex_w - 1);
-        ty = (int)(params.step->floorY * params.tex_h) & (params.tex_h - 1);
-        params.step->floorX += params.step->stepX;
-        params.step->floorY += params.step->stepY;
-        col = get_tex_color(params.ctx, tx, ty, params.is_floor);
-        col = apply_shade_to_color(col, params.shade);
-        sfImage_setPixel(params.ctx->buffer, x, params.y, col);
+        tx = (int)(params->step->floorX * params->tex_w) & (params->tex_w - 1);
+        ty = (int)(params->step->floorY * params->tex_h) & (params->tex_h - 1);
+        params->step->floorX += params->step->stepX;
+        params->step->floorY += params->step->stepY;
+        col = get_tex_color(params->ctx, tx, ty, params->is_floor);
+        apply_shade_to_color(&col, params->shade);
+        sfImage_setPixel(params->ctx->buffer, x, params->y, col);
         x++;
     }
 }
 
-static void process_scanline(scanline_params_t params)
+static void process_scanline(scanline_params_t *params)
 {
     int horizon;
     int is_floor;
@@ -108,14 +107,14 @@ static void process_scanline(scanline_params_t params)
     floor_step_t step;
     float shade;
 
-    horizon = SCREEN_HEIGHT / 2 - (int)(params.game->player->sneak
-        + params.game->player->head_move_effect);
-    is_floor = params.y > horizon;
-    rowDist = calc_row_dist(params.y, horizon);
-    init_floor_step(&step, params.rays, params.dir, rowDist);
-    shade = calc_shade(rowDist, params.game);
-    render_row((row_render_t){params.ctx, &step, params.tex_w, params.tex_h,
-        params.y, is_floor, shade});
+    horizon = SCREEN_HEIGHT / 2 - (int)(params->game->player->sneak
+        + params->game->player->head_move_effect);
+    is_floor = params->y > horizon;
+    rowDist = calc_row_dist(params->y, horizon);
+    init_floor_step(&step, params->rays, params->dir, rowDist);
+    shade = calc_shade(rowDist, params->game);
+    render_row(&(row_render_t){params->ctx, &step, params->tex_w,
+            params->tex_h, params->y, is_floor, shade});
 }
 
 void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game)
@@ -132,8 +131,8 @@ void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game)
     tex_h = (int)sfImage_getSize(ctx->floor_tex).y;
     y = 0;
     while (y < SCREEN_HEIGHT) {
-        process_scanline((scanline_params_t){ctx, game, y, &dir, &rays,
-            tex_w, tex_h});
+        process_scanline(&(scanline_params_t){ctx, game, y, &dir, &rays,
+                tex_w, tex_h});
         y++;
     }
 }
