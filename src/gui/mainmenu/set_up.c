@@ -28,7 +28,7 @@ static void rotate_menu_camera(const game_t *game)
 static int render_background(game_t *game)
 {
     rotate_menu_camera(game);
-    draw_walls(game);
+    draw_game(game);
     return EXIT_SUCCESS;
 }
 

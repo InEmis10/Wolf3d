@@ -35,6 +35,9 @@ COMMON_SRC += src/game_loop/render/sprites/is_valid.c \
 	src/game_loop/render/sprites/sprite_draw.c \
 	src/game_loop/render/sprites/sprite_manager.c
 
+COMMON_SRC += src/game_loop/render/weapons/init_weapons_tex.c \
+	src/game_loop/render/weapons/weapons.c
+
 COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/draw_floor_and_ceiling.c \
 	src/game_loop/render/proces_column.c \
@@ -53,14 +56,14 @@ COMMON_SRC += src/game_loop/display.c \
 
 ##EVENT
 COMMON_SRC += src/game_loop/event/close_window.c \
-			  src/game_loop/event/light_on.c
+	src/game_loop/event/light_on.c
 
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \
 	src/init/init_settings.c \
 	src/init/init_player.c \
-	src/init/init_currency.c \
-	src/init/init_stats.c
+	src/init/init_stats.c \
+# 	src/init/init_currency.c \
 
 COMMON_SRC += src/wolf3d.c
 

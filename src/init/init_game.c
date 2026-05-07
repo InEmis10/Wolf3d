@@ -32,5 +32,6 @@ game_t *init_game(void)
         free_game(game);
     game->render_ctx = malloc(sizeof(render_ctx_t));
     init_render_ctx(game->render_ctx);
+    init_weapons_tex(game);
     return game;
 }

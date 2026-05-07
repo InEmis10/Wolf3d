@@ -168,12 +168,14 @@ void init_render_ctx(render_ctx_t *ctx);
 void cleanup_render_ctx(render_ctx_t *ctx);
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx);
 void process_column(column_params_t *p, float light, float sneak);
-void draw_walls(game_t *game);
+void draw_game(game_t *game);
 void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game);
 void sort_sprites(int *sprite_order, double *sprite_distance, int num_sprites);
 void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos);
 void sort_sprites(int *order, double *dist, int n);
 
 void display_mini_map(game_t *game);
+int init_weapons_tex(game_t *game);
+void display_weapon(game_t *game);
 
 #endif /* !RENDER_H_ */

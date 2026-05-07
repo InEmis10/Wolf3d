@@ -69,6 +69,8 @@ typedef struct {
     sfImage *ceil_tex;
     sfTexture *tex;
     sfSprite *sprite;
+    sfTexture *weapon_tex;
+    sfSprite *weapon_sprite;
     unsigned int tex_w;
     unsigned int tex_h;
     double z_buffer[SCREEN_WIDTH];

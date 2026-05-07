@@ -39,6 +39,7 @@ void handle_joystick_button_pressed(game_t *game, sfEvent *event)
     if (key_func)
         key_func(game);
 }
+
 //Handler list
 static const event_handler_t event_handlers[] = {
     [sfEvtClosed] = NULL,

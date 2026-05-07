@@ -14,5 +14,6 @@ void display(game_t *game)
     game->player->sneak = 0;
     if (sfKeyboard_isKeyPressed(sfKeyLControl))
         game->player->sneak = 30;
-    draw_walls(game);
+    draw_game(game);
+    display_weapon(game);
 }

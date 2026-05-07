@@ -43,6 +43,8 @@ void cleanup_render_ctx(render_ctx_t *ctx)
     sfImage_destroy(ctx->buffer);
     sfTexture_destroy(ctx->tex);
     sfSprite_destroy(ctx->sprite);
+    sfSprite_destroy(ctx->weapon_sprite);
+    sfTexture_destroy(ctx->weapon_tex);
 }
 
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx)
@@ -72,7 +74,7 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
     }
 }
 
-void draw_walls(game_t *game)
+void draw_game(game_t *game)
 {
     render_ctx_t *ctx = game->render_ctx;
     player_pos_t pos;
@@ -83,4 +85,5 @@ void draw_walls(game_t *game)
     draw_sprites(ctx, game, &pos);
     display_mini_map(game);
     render_to_window(game->window, ctx);
+    display_weapon(game);
 }
