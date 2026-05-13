@@ -175,7 +175,7 @@ void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos);
 void sort_sprites(int *order, double *dist, int n);
 
 void display_mini_map(game_t *game);
-int init_weapons_tex(game_t *game);
+int init_weapons(game_t *game);
 void display_weapon(game_t *game);
 
 #endif /* !RENDER_H_ */

@@ -62,6 +62,13 @@ typedef struct {
     int side;
 } dda_t;
 
+typedef struct weapon_s {
+    sfSprite *sprite;
+    sfVector2f pos;
+    sfIntRect area;
+    sfClock *anim_clock;
+} weapon_t;
+
 typedef struct {
     sfImage *buffer;
     sfImage *wall_tex;
@@ -69,8 +76,7 @@ typedef struct {
     sfImage *ceil_tex;
     sfTexture *tex;
     sfSprite *sprite;
-    sfTexture *weapon_tex;
-    sfSprite *weapon_sprite;
+    weapon_t *gun;
     unsigned int tex_w;
     unsigned int tex_h;
     double z_buffer[SCREEN_WIDTH];

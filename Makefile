@@ -35,7 +35,7 @@ COMMON_SRC += src/game_loop/render/sprites/is_valid.c \
 	src/game_loop/render/sprites/sprite_draw.c \
 	src/game_loop/render/sprites/sprite_manager.c
 
-COMMON_SRC += src/game_loop/render/weapons/init_weapons_tex.c \
+COMMON_SRC += src/game_loop/render/weapons/init_weapons.c \
 	src/game_loop/render/weapons/weapons.c
 
 COMMON_SRC += src/game_loop/render/apply_shading.c \

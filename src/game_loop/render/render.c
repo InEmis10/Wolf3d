@@ -43,8 +43,7 @@ void cleanup_render_ctx(render_ctx_t *ctx)
     sfImage_destroy(ctx->buffer);
     sfTexture_destroy(ctx->tex);
     sfSprite_destroy(ctx->sprite);
-    sfSprite_destroy(ctx->weapon_sprite);
-    sfTexture_destroy(ctx->weapon_tex);
+    sfSprite_destroy(ctx->gun->sprite);
 }
 
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx)

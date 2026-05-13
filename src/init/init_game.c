@@ -23,6 +23,8 @@ game_t *init_game(void)
     game->player = init_player();
     game->num_sprites = 1;
     game->sprites = malloc(sizeof(sprite_t) * game->num_sprites);
+    if (!game->sprites)
+        return NULL;
     game->dt = 0.0f;
     game->sprites[0] = (sprite_t){5.5, 5.5,
         sfImage_createFromFile("assets/sprite/Officer1.png"), 1, 1, 0, 0};
@@ -30,7 +32,12 @@ game_t *init_game(void)
     if (init_gui(game) == EXIT_ERROR)
         free_game(game);
     game->render_ctx = malloc(sizeof(render_ctx_t));
+    if (!game->render_ctx)
+        return NULL;
+    game->render_ctx->gun = malloc(sizeof(*game->render_ctx->gun));
+    if (!game->render_ctx->gun)
+        return NULL;
     init_render_ctx(game->render_ctx);
-    init_weapons_tex(game);
+    init_weapons(game);
     return game;
 }
