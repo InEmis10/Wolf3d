@@ -47,6 +47,7 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 
 COMMON_SRC += src/game_loop/update/smooth_cam.c \
 	src/game_loop/update/update_cam.c \
+	src/game_loop/update/animate_shoot.c \
 	src/game_loop/update/update_moves.c \
 	src/game_loop/update/update.c
 

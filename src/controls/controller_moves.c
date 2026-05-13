@@ -7,6 +7,7 @@
 
 #include "include.h"
 #include "game.h"
+#include "sprite.h"
 #include <stdio.h>
 
 static void move_y(game_t *game, float moveSpeed)
@@ -48,7 +49,7 @@ void controller_keys(game_t *game)
     if (sfJoystick_isButtonPressed(0, LB_BUTTON))
         return;
     if (sfJoystick_isButtonPressed(0, RB_BUTTON))
-        return;
+        animate_shoot(game);
     if (sfJoystick_isButtonPressed(0, START_BUTTON))
         return sfRenderWindow_close(game->window);
 }

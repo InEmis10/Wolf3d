@@ -32,7 +32,7 @@
     #define RS_BUTTON 9
     #define HOME_BUTTON 10
     #define JOY_MAX 10
-    #define SETTINGS_SET_PATH "save/settings.wlf"
+    #define SETTINGS_SET_PATH "./.save/settings.wlf"
 
 typedef struct sprite_s {
     float x;
@@ -123,5 +123,6 @@ void handle_idle_state(game_t *game, float dt);
 void smooth_cam_dir(game_t *game, float lerp);
 void update_cam_back(game_t *game, float dt);
 void smooth_cam_plane(game_t *game, float lerp);
-
+void handle_key_pressed(game_t *game, sfEvent *event);
+void handle_joystick_button_pressed(game_t *game, sfEvent *event);
 #endif /* !GAME_H_ */

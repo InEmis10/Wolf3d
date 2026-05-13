@@ -16,6 +16,16 @@ static const key_handler_t key_handlers[sfKeyCount] = {
     [sfKeyEscape] = close_window,
 };
 
+static const event_handler_t event_handlers[] = {
+    [sfEvtClosed] = NULL,
+    [sfEvtKeyPressed] = handle_key_pressed,
+    [sfEvtKeyReleased] = NULL,
+    [sfEvtMouseButtonPressed] = NULL,
+    [sfEvtMouseButtonReleased] = NULL,
+    [sfEvtJoystickButtonPressed] = handle_joystick_button_pressed,
+    [sfEvtMouseMoved] = NULL,
+};
+
 //Button bind def
 static const key_handler_t joy_handlers[JOY_MAX] = {
     [X_BUTTON] = handle_light,
@@ -40,18 +50,6 @@ void handle_joystick_button_pressed(game_t *game, sfEvent *event)
         key_func(game);
 }
 
-//Handler list
-static const event_handler_t event_handlers[] = {
-    [sfEvtClosed] = NULL,
-    [sfEvtKeyPressed] = handle_key_pressed,
-    [sfEvtKeyReleased] = NULL,
-    [sfEvtMouseButtonPressed] = NULL,
-    [sfEvtMouseButtonReleased] = NULL,
-    [sfEvtJoystickButtonPressed] = handle_joystick_button_pressed,
-    [sfEvtMouseMoved] = NULL,
-};
-
-//Handler getter
 void event(game_t *game)
 {
     sfEvent event;
