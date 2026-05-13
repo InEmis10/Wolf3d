@@ -9,7 +9,8 @@
 #include "render.h"
 #include "include.h"
 
-static sfSprite *create_sprite(char *filepath, sfIntRect *area, float sx, float sy)
+static sfSprite *create_sprite
+(char *filepath, sfIntRect *area, float sx, float sy)
 {
     sfTexture *texture = sfTexture_createFromFile(filepath, NULL);
     sfSprite *sprite = sfSprite_create();
@@ -27,15 +28,16 @@ int init_weapons(game_t *game)
 {
     render_ctx_t *ctx = game->render_ctx;
     sfIntRect area = {.width = 500, .height = 375};
-    sfVector2u win_size;
-    sfVector2u tex_size;
+    sfVector2u win_size = {0};
+    sfVector2u tex_size = {0};
 
-    if (!game || !game->render_ctx)
+    if (!game || !game->render_ctx || !game->window)
         return EXIT_ERROR;
-    ctx->gun->sprite = create_sprite("assets/sprite/gun_sprite.png", &area, 1, 1);
+    ctx->gun->sprite = create_sprite("assets/sprite/gun_sprite.png",
+        &area, 1, 1);
     if (!ctx->gun->sprite)
         return EXIT_ERROR;
-    win_size = sfRenderWindow_getSize(game->window);
+    win_size = (sfVector2u){800, 600};
     tex_size = sfTexture_getSize(sfSprite_getTexture(ctx->gun->sprite));
     sfSprite_setPosition(ctx->gun->sprite,
         (sfVector2f){0, win_size.y - tex_size.y});

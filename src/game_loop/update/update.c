@@ -14,6 +14,7 @@ void update(game_t *game, float dt)
     int moving = is_player_moving();
 
     handle_player_controls(game, moveSpeed, rotSpeed);
+    animate_shoot(game);
     if (moving)
         update_move_effect(game, dt);
     else

@@ -49,7 +49,7 @@ void controller_keys(game_t *game)
     if (sfJoystick_isButtonPressed(0, LB_BUTTON))
         return;
     if (sfJoystick_isButtonPressed(0, RB_BUTTON))
-        animate_shoot(game);
+        shoot(game, NULL);
     if (sfJoystick_isButtonPressed(0, START_BUTTON))
         return sfRenderWindow_close(game->window);
 }

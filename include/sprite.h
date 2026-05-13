@@ -24,6 +24,6 @@ void draw_sprite(sprite_render_t *params);
 void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos);
 
 // animate
-void animate_shoot(game_t *game);
+void shoot(game_t *game, sfEvent *event);
 
 #endif /* !SPRITE_H_ */

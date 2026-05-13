@@ -12,7 +12,8 @@ void display_weapon(game_t *game)
 {
     render_ctx_t *ctx = game->render_ctx;
 
-    if (!game || !game->render_ctx || !game->window || !ctx->gun || !ctx->gun->sprite)
+    if (!game || !game->render_ctx || !game->window ||
+        !ctx->gun || !ctx->gun->sprite)
         return;
     sfRenderWindow_drawSprite(game->window, ctx->gun->sprite, NULL);
 }

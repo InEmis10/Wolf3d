@@ -90,6 +90,12 @@ typedef struct draw_cell_params_s {
     sfColor color;
 } draw_cell_params_t;
 
+typedef struct shoot_s {
+    bool shooting;
+    int dt_frames;
+    int cooldown;
+} shoot_t;
+
 typedef struct game_s {
     player_t *player;
     int **map;
@@ -103,6 +109,7 @@ typedef struct game_s {
     bool running;
     player_settings_t *settings;
     font_t *font;
+    shoot_t *shoot;
 } game_t;
 
 //core
@@ -131,4 +138,5 @@ void update_cam_back(game_t *game, float dt);
 void smooth_cam_plane(game_t *game, float lerp);
 void handle_key_pressed(game_t *game, sfEvent *event);
 void handle_joystick_button_pressed(game_t *game, sfEvent *event);
+void animate_shoot(game_t *game);
 #endif /* !GAME_H_ */

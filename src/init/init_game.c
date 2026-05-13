@@ -11,6 +11,22 @@
 #include "include.h"
 #include "render.h"
 
+static game_t *init_game_2(game_t *game)
+{
+    game->font = init_game_font();
+    if (init_gui(game) == EXIT_ERROR)
+        free_game(game);
+    game->render_ctx = malloc(sizeof(render_ctx_t));
+    if (!game->render_ctx)
+        return NULL;
+    game->render_ctx->gun = malloc(sizeof(*game->render_ctx->gun));
+    if (!game->render_ctx->gun)
+        return NULL;
+    init_render_ctx(game->render_ctx);
+    init_weapons(game);
+    return game;
+}
+
 game_t *init_game(void)
 {
     game_t *game = malloc(sizeof(game_t));
@@ -28,16 +44,8 @@ game_t *init_game(void)
     game->dt = 0.0f;
     game->sprites[0] = (sprite_t){5.5, 5.5,
         sfImage_createFromFile("assets/sprite/Officer1.png"), 1, 1, 0, 0};
-    game->font = init_game_font();
-    if (init_gui(game) == EXIT_ERROR)
-        free_game(game);
-    game->render_ctx = malloc(sizeof(render_ctx_t));
-    if (!game->render_ctx)
+    game->shoot = malloc(sizeof(shoot_t));
+    if (!game->shoot)
         return NULL;
-    game->render_ctx->gun = malloc(sizeof(*game->render_ctx->gun));
-    if (!game->render_ctx->gun)
-        return NULL;
-    init_render_ctx(game->render_ctx);
-    init_weapons(game);
-    return game;
+    return init_game_2(game);
 }

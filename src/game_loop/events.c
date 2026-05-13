@@ -8,6 +8,7 @@
 #include <SFML/Window/Cursor.h>
 #include <math.h>
 #include "game.h"
+#include "sprite.h"
 
 #include <stdio.h>
 //Key bind def
@@ -20,7 +21,7 @@ static const event_handler_t event_handlers[] = {
     [sfEvtClosed] = NULL,
     [sfEvtKeyPressed] = handle_key_pressed,
     [sfEvtKeyReleased] = NULL,
-    [sfEvtMouseButtonPressed] = NULL,
+    [sfEvtMouseButtonPressed] = shoot,
     [sfEvtMouseButtonReleased] = NULL,
     [sfEvtJoystickButtonPressed] = handle_joystick_button_pressed,
     [sfEvtMouseMoved] = NULL,
