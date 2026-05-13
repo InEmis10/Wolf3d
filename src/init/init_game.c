@@ -15,9 +15,8 @@ game_t *init_game(void)
 {
     game_t *game = malloc(sizeof(game_t));
 
-    if (!game)
-        return NULL;
-    game->clock = sfClock_create();
+    if (game)
+        game->clock = sfClock_create();
     game->settings = init_settings();
     game->running = false;
     game->map = init_map();
