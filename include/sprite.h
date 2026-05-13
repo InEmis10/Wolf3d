@@ -23,4 +23,7 @@ void draw_sprite(sprite_render_t *params);
 // sprite_manager.c
 void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos);
 
+// animate
+void animate_shoot(game_t *game);
+
 #endif /* !SPRITE_H_ */
