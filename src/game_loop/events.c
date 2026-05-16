@@ -57,7 +57,7 @@ void event(game_t *game)
     event_handler_t evt_func = NULL;
 
     while (sfRenderWindow_pollEvent(game->window, &event)) {
-        gui_events(game, event);
+        gui_events_handle(game, event);
         evt_func = event_handlers[event.type];
         if (!evt_func)
             continue;
