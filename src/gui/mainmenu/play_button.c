@@ -11,53 +11,48 @@
 #include "widgets/button.h"
 #include "widgets/frame.h"
 
-static void play_game(game_t *game, button_t *button)
+static void play_game(game_t *game, button_t *play)
 {
-    if (!game || !button || !game->player)
+    if (!game || !play || !game->player)
         return;
     game->player->gui_id = 0;
     game->running = true;
 }
 
-static void on_enter(button_t *button)
+static void on_enter(button_t *play)
 {
-    if (!button || !button->rect)
+    if (!play || !play->rect)
         return;
-    button->sscale = (sfVector2f) {button->sscale.x * ENTER_SCALE,
-        button->sscale.y * ENTER_SCALE};
+    play->sscale = (sfVector2f){
+        play->sscale.x * ENTER_SCALE,
+        play->sscale.y * ENTER_SCALE
+    };
 }
 
-static void on_leave(button_t *button)
+static void on_leave(button_t *play)
 {
-    if (!button || !button->rect)
+    if (!play || !play->rect)
         return;
-    button->sscale = (sfVector2f) {button->sscale.x / ENTER_SCALE,
-        button->sscale.y / ENTER_SCALE};
+    play->sscale = play->init_sscale;
 }
 
-static void init_player_button_text(game_t *game, button_t *play,
-    frame_t *main_menu)
+static void init_player_button_data(game_t *game, button_t *play)
 {
-    sfText *text = sfText_create();
-
-    sfText_setFont(text, game->font->compacta);
-    set_text(text, PLAY_TEXT, &sfWhite);
-    center_text_from_rect(text, play->rect);
-    main_menu->texts[0] = text;
-}
-
-static void init_player_button_data(button_t *play)
-{
-    play->sscale = (sfVector2f) {0.25f, 0.05f};
-    play->pscale = (sfVector2f) {0.5f, 0.5f};
+    play->sscale = (sfVector2f) {0.2f, 0.2f};
+    play->pscale = (sfVector2f) {0.5f, 0.2f};
     play->soffset = (sfVector2f) {0, 0};
     play->poffset = (sfVector2f) {0, 0};
     play->origin = (sfVector2f) {0.5f, 0.5f};
-    play->color = sfGreen;
+    play->init_sscale = play->sscale;
+    play->color = sfTransparent;
     play->visible = 1;
+    play->texture = game->gui_tex->play_btn;
+    play->sprite = sfSprite_create();
+    play->nav_hovered = false;
+    sfSprite_setTexture(play->sprite, play->texture, sfTrue);
 }
 
-void play_button_init(game_t *game, frame_t *main_menu)
+void play_button_init(game_t *game, const frame_t *main_menu)
 {
     button_t *play = &main_menu->buttons[0];
     sfVector2f origin = {ORIGIN_X, ORIGIN_Y};
@@ -71,6 +66,7 @@ void play_button_init(game_t *game, frame_t *main_menu)
     play->on_enter = on_enter;
     play->on_leave = on_leave;
     play->hovered = 0;
-    init_player_button_text(game, play, main_menu);
-    init_player_button_data(play);
+    play->window = game->window;
+    play->btn_id = 0;
+    init_player_button_data(game, play);
 }
