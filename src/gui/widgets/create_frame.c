@@ -6,6 +6,8 @@
 */
 #include <stdio.h>
 #include <stdlib.h>
+
+#include "game.h"
 #include "include.h"
 #include "widgets/frame.h"
 
@@ -23,13 +25,13 @@ static int verify_integrity(const frame_t *frame)
 
 static void free_buttons(const frame_t *frame)
 {
+    button_t button;
+
     if (!frame->buttons)
         return;
     for (int i = 0; i < frame->button_count; i++) {
-        if (frame->buttons[i].rect)
-            sfRectangleShape_destroy(frame->buttons[i].rect);
-        if (frame->buttons[i].text != NULL)
-            sfText_destroy(frame->buttons[i].text);
+        button = frame->buttons[i];
+        free_button(&button);
     }
     free(frame->buttons);
 }
@@ -66,7 +68,7 @@ void *free_frame(frame_t *frame)
     return NULL;
 }
 
-frame_t *create_frame(int buttons, int texts, int sprites)
+frame_t *create_frame(game_t *game, int buttons, int texts, int sprites)
 {
     frame_t *frame = malloc(sizeof(frame_t));
 
@@ -78,6 +80,9 @@ frame_t *create_frame(int buttons, int texts, int sprites)
     frame->text_count = texts;
     frame->sprites = sprites > 0 ? calloc(sprites, sizeof(sfSprite *)) : NULL;
     frame->sprite_count = sprites;
+    frame->window = game->window;
+    frame->nav_button = 0;
+    frame->nav_init = false;
     if (verify_integrity(frame) == EXIT_ERROR)
         return free_frame(frame);
     return frame;
