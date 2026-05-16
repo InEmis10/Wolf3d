@@ -14,6 +14,8 @@ void free_game_font(font_t *font)
     sfFont **ptr = (sfFont **) font;
     int count = sizeof(font_t) / sizeof(sfFont *);
 
+    if (!font)
+        return;
     while (count) {
         sfFont_destroy(*ptr);
         ptr++;
