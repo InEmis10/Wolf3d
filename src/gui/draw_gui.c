@@ -15,6 +15,12 @@ static const gui_call_t gui_funcs[GUI_COUNT] = {
     [GUI_PAUSE] = render_pause,
 };
 
+static const gui_event_t gui_events[GUI_COUNT] = {
+    [GUI_NONE] = NULL,
+    [GUI_MAIN_MENU] = main_menu_event,
+    [GUI_PAUSE] = NULL,
+};
+
 int draw_gui(game_t *game)
 {
     enum gui_id id = game->player->gui_id;
@@ -26,15 +32,21 @@ int draw_gui(game_t *game)
     return EXIT_SUCCESS;
 }
 
-void gui_events(game_t *game, sfEvent event)
+void gui_events_handle(game_t *game, sfEvent event)
 {
     frame_t *displayed;
+    int guiid = 0;
+    gui_event_t ev_call = NULL;
 
     if (!game || !game->guis || !game->player)
         return;
-    if (game->player->gui_id == GUI_NONE)
+    guiid = game->player->gui_id;
+    if (guiid == GUI_NONE)
         return;
-    displayed = game->guis->frames[game->player->gui_id];
+    displayed = game->guis->frames[guiid];
+    ev_call = gui_events[guiid];
+    if (ev_call)
+        ev_call(game, &event, displayed);
     handle_button_event(displayed, event, game);
 }
 
