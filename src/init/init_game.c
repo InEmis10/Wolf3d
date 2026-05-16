@@ -13,17 +13,18 @@
 
 static game_t *init_game_2(game_t *game)
 {
-    game->font = init_game_font();
-    if (init_gui(game) == EXIT_ERROR)
-        free_game(game);
     game->render_ctx = malloc(sizeof(render_ctx_t));
     if (!game->render_ctx)
         return NULL;
+    init_render_ctx(game->render_ctx);
     game->render_ctx->gun = malloc(sizeof(*game->render_ctx->gun));
     if (!game->render_ctx->gun)
         return NULL;
-    init_render_ctx(game->render_ctx);
     init_weapons(game);
+    load_gui_asset(game);
+    game->font = init_game_font();
+    if (init_gui(game) == EXIT_ERROR)
+        free_game(game);
     return game;
 }
 
@@ -31,8 +32,9 @@ game_t *init_game(void)
 {
     game_t *game = malloc(sizeof(game_t));
 
-    if (game)
-        game->clock = sfClock_create();
+    if (!game)
+        return NULL;
+    game->clock = sfClock_create();
     game->settings = init_settings();
     game->running = false;
     game->map = init_map();
