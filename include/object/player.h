@@ -46,6 +46,8 @@ typedef struct player_attribute_s {
     bool fire_enable;
     bool light_enable;
     bool sprint_enable;
+    bool map_enable;
+    bool gun_enable;
 } player_attribute_t;
 
 typedef struct currency_s {
