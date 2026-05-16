@@ -13,20 +13,21 @@ void game_loop(game_t *game)
 {
     int old = SCREEN_WIDTH / 2;
 
-    while (sfRenderWindow_isOpen(game->window)){
-        if (game->running) {
-            sfRenderWindow_setMouseCursorVisible(game->window, sfFalse);
-            sfRenderWindow_setMouseCursorGrabbed(game->window, sfTrue);
-        }
+    while (sfRenderWindow_isOpen(game->window)) {
         game->dt = get_delta_time(game);
         event(game);
         sfRenderWindow_clear(game->window, sfBlack);
-        if (game->player->gui_id == GUI_NONE) {
+        if (game->running) {
+            sfRenderWindow_setMouseCursorVisible(game->window, sfFalse);
+            sfRenderWindow_setMouseCursorGrabbed(game->window, sfTrue);
             update(game, game->dt);
             display(game);
+            controller_move(game, game->dt);
+            old = mouse_move(game, old);
+        } else {
+            sfRenderWindow_setMouseCursorVisible(game->window, sfTrue);
+            sfRenderWindow_setMouseCursorGrabbed(game->window, sfFalse);
         }
-        controller_move(game, game->dt);
-        old = mouse_move(game, old);
         draw_gui(game);
         sfRenderWindow_display(game->window);
     }
