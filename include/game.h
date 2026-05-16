@@ -20,7 +20,7 @@
     #define CAMERA_ROT_SPEED 1
     #define BORDER_SIZE 1.4
     #define SHADOW_DIST 2.0
-    #define A_BUTTON -0
+    #define A_BUTTON 0
     #define B_BUTTON 1
     #define X_BUTTON 2
     #define Y_BUTTON 3
