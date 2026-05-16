@@ -13,7 +13,8 @@ NAME = wolf3d
 
 COMMON_SRC = src/free/free_game.c \
 	src/free/free_map.c \
-	src/free/free_player.c
+	src/free/free_player.c \
+	src/free/free_gui_texture.c
 
 COMMON_SRC += src/game_loop/check/is_wall.c
 
@@ -76,11 +77,16 @@ COMMON_SRC += src/gui/draw_gui.c \
 	src/gui/widgets/text_utils.c \
 	src/gui/init_font.c \
 	src/gui/widgets/transfrom_from_parent.c \
-	src/gui/widgets/frame_update.c
+	src/gui/widgets/frame_update.c \
+	src/gui/widgets/get_widgets_absolute.c \
+	src/gui/asset_loader.c \
+	src/gui/widgets/scale_texture.c
 
 ##MAIN MENU
 COMMON_SRC += src/gui/mainmenu/set_up.c \
-			  src/gui/mainmenu/play_button.c
+			  src/gui/mainmenu/play_button.c \
+			  src/gui/mainmenu/keyboard_main_menu.c \
+			  src/gui/mainmenu/settings_button.c
 
 ##PLAYER HEALTH
 COMMON_SRC += src/object/player/stats/health/set_health.c \
