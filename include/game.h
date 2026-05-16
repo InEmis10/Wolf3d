@@ -109,6 +109,7 @@ typedef struct game_s {
     bool running;
     player_settings_t *settings;
     font_t *font;
+    texture_t *gui_tex;
     shoot_t *shoot;
 } game_t;
 
@@ -119,6 +120,7 @@ void event(game_t *game);
 void game_loop(game_t *game);
 game_t *init_game(void);
 void free_game(game_t *game);
+void free_gui_texture(texture_t *texture);
 float get_delta_time(game_t *game);
 
 //Map
