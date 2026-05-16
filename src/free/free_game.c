@@ -39,6 +39,17 @@ void free_frame_list(gui_t *gui)
     printf("Free gui ended\n");
 }
 
+static void free_game_2(game_t *game)
+{
+    if (game) {
+        free_gui_texture(game->gui_tex);
+        free_game_font(game->font);
+        cleanup_render_ctx(game->render_ctx);
+        free(game->render_ctx);
+        free(game);
+    }
+}
+
 void free_game(game_t *game)
 {
     if (game && game->player)
@@ -55,10 +66,5 @@ void free_game(game_t *game)
         free_frame_list(game->guis);
     if (game && game->sprites)
         destroy_images(game);
-    if (game) {
-        free_game_font(game->font);
-        cleanup_render_ctx(game->render_ctx);
-        free(game->render_ctx);
-        free(game);
-    }
+    free_game_2(game);
 }
