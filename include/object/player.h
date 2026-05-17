@@ -104,6 +104,8 @@ void rotate_player(game_t *game, float rotSpeed);
 //Settings
 player_settings_t *init_settings(void);
 void save_settings(game_t *game);
+void save_player(game_t *game);
+player_t *restore_player(void);
 player_settings_t *restore_settings(void);
 int is_player_moving(void);
 

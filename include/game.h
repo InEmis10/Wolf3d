@@ -33,6 +33,7 @@
     #define HOME_BUTTON 10
     #define JOY_MAX 10
     #define SETTINGS_SET_PATH "./.save/settings.wlf"
+    #define PLAYER_SAVE_PATH "./.save/player/"
 
 typedef struct sprite_s {
     float x;

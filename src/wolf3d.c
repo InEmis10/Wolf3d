@@ -23,6 +23,7 @@ int wolf3d(void)
     game->window = window;
     game_loop(game);
     save_settings(game);
+    //save_player(game);
     free_game(game);
     return EXIT_SUCCESS;
 }

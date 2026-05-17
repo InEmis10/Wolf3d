@@ -23,6 +23,8 @@ COMMON_SRC += src/controls/mouse_moves.c
 
 COMMON_SRC += src/save/restore_settings.c
 COMMON_SRC += src/save/save_settings.c
+COMMON_SRC += src/save/restore_player.c
+COMMON_SRC += src/save/save_player.c
 
 COMMON_SRC += src/game_loop/mini_map/mini_map_circle.c \
 	src/game_loop/mini_map/mini_map_cone.c \

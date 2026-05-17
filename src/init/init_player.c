@@ -55,6 +55,7 @@ static void init_player_states(player_t *player)
 
 player_t *init_player(void)
 {
+    //player_t *player = restore_player();
     player_t *player;
 
     player = malloc(sizeof(player_t));
