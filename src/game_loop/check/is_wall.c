@@ -26,7 +26,7 @@ bool is_wall(float x, float y, int **map)
         cy = checks[i][1];
         if (cx < 0 || cx >= MAP_WIDTH || cy < 0 || cy >= MAP_HEIGHT)
             return true;
-        if (map[cx][cy] == 1)
+        if (map[cy][cx] == 1)
             return true;
     }
     return false;
