@@ -11,9 +11,18 @@
 void display_weapon(game_t *game)
 {
     render_ctx_t *ctx = game->render_ctx;
+    sfRectangleShape *dot = sfRectangleShape_create();
+    sfVector2f win_size = {800 / 2, 600 / 2};
 
+    sfRectangleShape_setSize(dot, (sfVector2f){5, 5});
+    sfRectangleShape_setPosition(dot, win_size);
+    sfRectangleShape_setFillColor(dot, sfWhite);
+    sfRectangleShape_setOutlineColor(dot, sfWhite);
     if (!game || !game->render_ctx || !game->window ||
         !ctx->gun || !ctx->gun->sprite)
         return;
+    if (game->running)
+    sfRenderWindow_drawRectangleShape(game->window, dot, NULL);
     sfRenderWindow_drawSprite(game->window, ctx->gun->sprite, NULL);
+    sfRectangleShape_destroy(dot);
 }
