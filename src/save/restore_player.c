@@ -14,8 +14,6 @@
 
 void read_attributes(player_t *player)
 {
-    char *path = malloc(sizeof(char) * (strlen(PLAYER_SAVE_PATH) +
-        strlen("attributes.wlf") + 1));
     FILE *file = NULL;
 
     player->attributes = malloc(sizeof(player_attribute_t));
@@ -28,8 +26,6 @@ void read_attributes(player_t *player)
 
 void read_stats(player_t *player)
 {
-    char *path = malloc(sizeof(char) * (strlen(PLAYER_SAVE_PATH) +
-        strlen("stats.wlf") + 1));
     FILE *file = NULL;
 
     player->stats = malloc(sizeof(player_stat_t));
@@ -42,8 +38,6 @@ void read_stats(player_t *player)
 
 void read_currency(player_t *player)
 {
-    char *path = malloc(sizeof(char) * (strlen(PLAYER_SAVE_PATH) +
-        strlen("currency.wlf") + 1));
     FILE *file = NULL;
 
     player->currency = malloc(sizeof(currency_t));
@@ -56,8 +50,6 @@ void read_currency(player_t *player)
 
 player_t *restore_player(void)
 {
-    char *path = malloc(sizeof(char) * (strlen(PLAYER_SAVE_PATH) +
-        strlen("player.wlf") + 4));
     FILE *file = NULL;
     player_t *player = calloc(1, sizeof(player_t));
 
