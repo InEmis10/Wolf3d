@@ -11,7 +11,13 @@ CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
 LDFLAGS = -lm
 NAME = wolf3d
 
-COMMON_SRC = src/free/free_game.c \
+COMMON_SRC = src/Astar/astar_ctx.c \
+	src/Astar/astar_heap.c \
+	src/Astar/astar_path.c \
+	src/Astar/astar.c
+
+
+COMMON_SRC += src/free/free_game.c \
 	src/free/free_map.c \
 	src/free/free_player.c \
 	src/free/free_gui_texture.c
@@ -51,6 +57,7 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 COMMON_SRC += src/game_loop/update/smooth_cam.c \
 	src/game_loop/update/update_cam.c \
 	src/game_loop/update/animate_shoot.c \
+	src/game_loop/update/enemy.c \
 	src/game_loop/update/update_moves.c \
 	src/game_loop/update/update.c
 

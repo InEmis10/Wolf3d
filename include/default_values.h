@@ -18,5 +18,6 @@
     #define DEFAULT_SENS 1.0f
     #define SENS_RATIO 0.005f
     #define DEFAULT_VOLUME 100
+    #define MAX_SPRITES 64
 
 #endif /* !DEFAULT_VALUES */
