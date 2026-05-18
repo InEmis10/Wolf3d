@@ -97,9 +97,16 @@ typedef struct shoot_s {
     int cooldown;
 } shoot_t;
 
+typedef struct map_s {
+    size_t cols;
+    size_t rows;
+    char **map;
+} map_t;
+
+
 typedef struct game_s {
     player_t *player;
-    int **map;
+    char **map;
     sfClock *clock;
     sprite_t *sprites;
     int num_sprites;
@@ -125,9 +132,9 @@ void free_gui_texture(texture_t *texture);
 float get_delta_time(game_t *game);
 
 //Map
-int **init_map(void);
-void free_map(int **map);
-bool is_wall(float x, float y, int **map);
+char **init_map(void);
+void free_map(char **map);
+bool is_wall(float x, float y, char **map);
 
 //Control
 void controller_move(game_t *game, float dt);

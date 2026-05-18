@@ -8,7 +8,7 @@
 #include <stdbool.h>
 #include "game.h"
 
-bool is_wall(float x, float y, int **map)
+bool is_wall(float x, float y, char **map)
 {
     float margin = (float)BORDER_SIZE * 0.3f;
     int cx;
