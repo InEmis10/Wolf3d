@@ -40,6 +40,6 @@ int init_weapons(game_t *game)
     win_size = (sfVector2u){800, 600};
     tex_size = sfTexture_getSize(sfSprite_getTexture(ctx->gun->sprite));
     sfSprite_setPosition(ctx->gun->sprite,
-        (sfVector2f){0, win_size.y - tex_size.y});
+        (sfVector2f){win_size.x / 3, win_size.y - tex_size.y});
     return EXIT_SUCCESS;
 }
