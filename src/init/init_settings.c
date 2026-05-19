@@ -25,6 +25,7 @@ player_settings_t *init_settings(void)
         settings->sens = DEFAULT_SENS;
         settings->volume = DEFAULT_VOLUME;
         settings->cam_smooth = true;
+        settings->weapon = 0;
     }
     return settings;
 }

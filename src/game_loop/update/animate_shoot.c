@@ -6,6 +6,7 @@
 */
 
 #include "game.h"
+#include <stdio.h>
 
 
 void move_rect(sfIntRect *rect, int offset, int max_value, game_t *game)
@@ -21,15 +22,23 @@ void move_rect(sfIntRect *rect, int offset, int max_value, game_t *game)
 
 void animate_shoot(game_t *game)
 {
-    sfIntRect rect = sfSprite_getTextureRect(game->render_ctx->gun->sprite);
-
+    sfIntRect rect;
+    
+    if (game->settings->weapon == 1)
+        rect = sfSprite_getTextureRect(game->render_ctx->gun->sprite);
+    if (game->settings->weapon == 0)
+        rect = sfSprite_getTextureRect(game->render_ctx->knife->sprite);
     if (game->shoot->cooldown){
         game->shoot->cooldown--;
     }
     if (game->shoot->shooting) {
-        if (game->shoot->dt_frames > 5) {
+        if (game->shoot->dt_frames > 5 && game->settings->weapon == 1) {
             move_rect(&rect, rect.width, rect.width * 3, game);
             sfSprite_setTextureRect(game->render_ctx->gun->sprite, rect);
+        }
+        if (game->shoot->dt_frames > 3 && game->settings->weapon == 0) {
+            move_rect(&rect, rect.width, rect.width * 6, game);
+            sfSprite_setTextureRect(game->render_ctx->knife->sprite, rect);
         }
         game->shoot->dt_frames++;
     }
