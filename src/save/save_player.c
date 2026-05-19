@@ -32,6 +32,7 @@ void write_stats(game_t *game)
         fclose(file);
     }
 }
+
 void write_currency(game_t *game)
 {
     FILE *file = fopen(strcpy(PLAYER_SAVE_PATH, "currency.wlf"), "w");
