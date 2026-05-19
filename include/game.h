@@ -35,6 +35,12 @@
     #define SETTINGS_SET_PATH "./.save/settings.wlf"
     #define PLAYER_SAVE_PATH "./.save/player/"
 
+typedef enum {
+    ENEMY_IDLE,
+    ENEMY_CHASE,
+    ENEMY_ATTACK,
+} enemy_state_t;
+
 typedef struct sprite_s {
     float x;
     float y;
@@ -43,6 +49,8 @@ typedef struct sprite_s {
     int vDiv;
     int vMove;
     int vMoveScreen;
+    enemy_state_t state;
+    float shoot_cooldown;
 } sprite_t;
 
 typedef struct {
@@ -153,4 +161,5 @@ void smooth_cam_plane(game_t *game, float lerp);
 void handle_key_pressed(game_t *game, sfEvent *event);
 void handle_joystick_button_pressed(game_t *game, sfEvent *event);
 void animate_shoot(game_t *game);
+
 #endif /* !GAME_H_ */

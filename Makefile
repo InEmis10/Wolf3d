@@ -11,7 +11,9 @@ CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
 LDFLAGS = -lm
 NAME = wolf3d
 
-COMMON_SRC = src/Astar/astar_ctx.c \
+COMMON_SRC = src/ai/enemy_ai.c
+
+COMMON_SRC += src/Astar/astar_ctx.c \
 	src/Astar/astar_heap.c \
 	src/Astar/astar_path.c \
 	src/Astar/astar.c
@@ -27,10 +29,10 @@ COMMON_SRC += src/game_loop/check/is_wall.c
 COMMON_SRC += src/controls/controller_moves.c
 COMMON_SRC += src/controls/mouse_moves.c
 
-COMMON_SRC += src/save/restore_settings.c
-COMMON_SRC += src/save/save_settings.c
-COMMON_SRC += src/save/restore_player.c
-COMMON_SRC += src/save/save_player.c
+COMMON_SRC += src/save/restore_settings.c \
+	src/save/save_settings.c \
+	src/save/restore_player.c \
+	src/save/save_player.c
 
 COMMON_SRC += src/game_loop/mini_map/mini_map_circle.c \
 	src/game_loop/mini_map/mini_map_cone.c \
@@ -57,7 +59,6 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 COMMON_SRC += src/game_loop/update/smooth_cam.c \
 	src/game_loop/update/update_cam.c \
 	src/game_loop/update/animate_shoot.c \
-	src/game_loop/update/enemy.c \
 	src/game_loop/update/update_moves.c \
 	src/game_loop/update/update.c
 

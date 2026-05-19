@@ -10,13 +10,13 @@
 #include "include.h"
 #include <stdio.h>
 
-static char *weapons_assets[] = {
+static const char *weapons_assets[] = {
     "assets/sprite/knife_spitesheet.png",
     "assets/sprite/gun_sprite.png"
 };
 
 static sfSprite *create_sprite
-(char *filepath, sfIntRect *area, float sx, float sy)
+(const char *filepath, sfIntRect *area, float sx, float sy)
 {
     sfTexture *texture = sfTexture_createFromFile(filepath, NULL);
     sfSprite *sprite = sfSprite_create();
@@ -58,7 +58,7 @@ void switch_weapon(game_t *game, sfEvent *event)
 {
     if (event->mouseWheelScroll.x > 0)
         game->settings->weapon += 1;
-    else 
+    else
         game->settings->weapon -= 1;
     if (!weapons_assets[game->settings->weapon])
         game->settings->weapon = 0;
