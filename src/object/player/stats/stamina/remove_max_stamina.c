@@ -9,7 +9,8 @@
 #include "object/player.h"
 #include "include.h"
 
-int remove_max_stamina(player_t *player, float max_stamina, bool is_set_stamina)
+int remove_max_stamina(player_t *player, float max_stamina,
+    bool is_set_stamina)
 {
     if (!player || !player->stats)
         return EXIT_ERROR;

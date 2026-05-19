@@ -13,7 +13,8 @@ static void handle_on_enter(const int hover, button_t *button, frame_t *frame)
 {
     button_t *nav_btn;
 
-    if (hover && !button->hovered && button->on_enter && !button->nav_hovered) {
+    if (hover && !button->hovered && button->on_enter &&
+        !button->nav_hovered) {
         nav_btn = &frame->buttons[frame->nav_button];
         if (nav_btn->nav_hovered) {
             nav_btn->on_leave(nav_btn);
@@ -27,7 +28,8 @@ static void handle_on_enter(const int hover, button_t *button, frame_t *frame)
 
 static void handle_on_leave(const int hover, button_t *button)
 {
-    if (!hover && button->hovered && button->on_leave && !button->nav_hovered) {
+    if (!hover && button->hovered && button->on_leave &&
+        !button->nav_hovered) {
         button->hovered = 0;
         button->on_leave(button);
     }

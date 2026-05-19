@@ -57,7 +57,7 @@ static void move_right(game_t *game, float moveSpeed)
     float newX = game->player->x + game->player->planeX * moveSpeed;
     float newY = game->player->y + game->player->planeY * moveSpeed;
 
-    if (!is_wall(newX, game->player->y, game->map)) 
+    if (!is_wall(newX, game->player->y, game->map))
         game->player->x = newX;
     if (!is_wall(game->player->x, newY, game->map))
         game->player->y = newY;
