@@ -13,7 +13,8 @@ typedef void (*key_handler_t)(game_t *game);
 
 
 //Event def
-void close_window(game_t *game);
+void pause_game(game_t *game);
 void handle_light(game_t *game);
+void close_window(game_t *game);
 
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_EVENT_H
