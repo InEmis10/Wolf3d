@@ -22,11 +22,11 @@ static void clear_buffer(sfImage *buffer)
 void init_render_ctx(render_ctx_t *ctx)
 {
     ctx->buffer = sfImage_create(SCREEN_WIDTH, SCREEN_HEIGHT);
-    ctx->wall_tex = sfImage_createFromFile("assets/sprite/greystone.png");
+    ctx->wall_1 = sfImage_createFromFile("assets/sprite/greystone.png");
     ctx->floor_tex = sfImage_createFromFile("assets/sprite/colorstone.png");
     ctx->ceil_tex = sfImage_createFromFile("assets/sprite/wood.png");
-    ctx->tex_w = sfImage_getSize(ctx->wall_tex).x;
-    ctx->tex_h = sfImage_getSize(ctx->wall_tex).y;
+    ctx->tex_w = sfImage_getSize(ctx->wall_1).x;
+    ctx->tex_h = sfImage_getSize(ctx->wall_1).y;
     ctx->tex = sfTexture_create(SCREEN_WIDTH, SCREEN_HEIGHT);
     ctx->sprite = sfSprite_create();
     sfSprite_setTexture(ctx->sprite, ctx->tex, sfTrue);
@@ -37,7 +37,7 @@ void init_render_ctx(render_ctx_t *ctx)
 
 void cleanup_render_ctx(render_ctx_t *ctx)
 {
-    sfImage_destroy(ctx->wall_tex);
+    sfImage_destroy(ctx->wall_1);
     sfImage_destroy(ctx->floor_tex);
     sfImage_destroy(ctx->ceil_tex);
     sfImage_destroy(ctx->buffer);
@@ -67,7 +67,7 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
         camera_sneak = game->player->sneak + game->player->head_move_effect;
         params.sneak = camera_sneak;
         process_column(&params,
-            game->player->light,
+            game,
             camera_sneak);
         x++;
     }
