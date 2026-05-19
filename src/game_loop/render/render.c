@@ -67,7 +67,7 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
         camera_sneak = game->player->sneak + game->player->head_move_effect;
         params.sneak = camera_sneak;
         process_column(&params,
-            game,
+            game->player->light,
             camera_sneak);
         x++;
     }

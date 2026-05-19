@@ -138,6 +138,9 @@ void free_map(char **map);
 bool is_wall(float x, float y, char **map);
 
 //Control
+void switch_weapon(game_t *game, sfEvent *event);
+void select_weapon_0(game_t *game);
+void select_weapon_1(game_t *game);
 void controller_move(game_t *game, float dt);
 int mouse_move(game_t *game, int old);
 void handle_player_controls(game_t *game, float moveSpeed,

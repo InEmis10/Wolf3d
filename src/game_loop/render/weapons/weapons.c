@@ -23,10 +23,10 @@ void display_weapon(game_t *game)
         return;
     if (game->running) {
         sfRenderWindow_drawRectangleShape(game->window, dot, NULL);
+        if (game->settings->weapon == 0)
+            sfRenderWindow_drawSprite(game->window, ctx->knife->sprite, NULL);
         if (game->settings->weapon == 1)
             sfRenderWindow_drawSprite(game->window, ctx->gun->sprite, NULL);
-        else
-            sfRenderWindow_drawSprite(game->window, ctx->knife->sprite, NULL);
     }
     sfRectangleShape_destroy(dot);
 }
