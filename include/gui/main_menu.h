@@ -18,15 +18,16 @@
 
     #define PLAY_TEXT "Play"
 
-    #define BUTTON_COUNT 2
+    #define BUTTON_COUNT 3
     #define TEXT_COUNT 0
     #define SPRITE_COUNT 0
 
 
-void play_button_init(game_t *game, const frame_t *main_menu);
+void play_button_init(game_t *game, const frame_t *pause_menu);
 void settings_button_init(game_t *game, const frame_t *main_menu);
 int render_main_menu(game_t *game);
 frame_t *create_render_main_menu(game_t *game);
 void main_menu_event(game_t *game, sfEvent *event, frame_t *frame);
+void left_button_init(game_t *game, const frame_t *main_menu);
 
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_MAIN_MENU_H

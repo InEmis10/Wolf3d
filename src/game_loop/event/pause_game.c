@@ -6,9 +6,10 @@
 */
 #include "game.h"
 
-void close_window(game_t *game)
+void pause_game(game_t *game)
 {
-    if (!game)
+    if (!game || !game->player)
         return;
-    sfRenderWindow_close(game->window);
+    game->player->gui_id = 2;
+    game->running = false;
 }
