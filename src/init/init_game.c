@@ -20,9 +20,6 @@ static game_t *init_game_2(game_t *game)
     game->render_ctx->gun = malloc(sizeof(*game->render_ctx->gun));
     if (!game->render_ctx->gun)
         return NULL;
-    game->render_ctx->knife = malloc(sizeof(*game->render_ctx->knife));
-    if (!game->render_ctx->knife)
-        return NULL;
     init_weapons(game);
     load_gui_asset(game);
     game->font = init_game_font();
@@ -50,7 +47,6 @@ game_t *init_game(void)
     game->sprites[0] = (sprite_t){5.5, 5.5,
         sfImage_createFromFile("assets/sprite/Officer1.png"), 1, 1, 0, 0};
     game->shoot = malloc(sizeof(shoot_t));
-    game->shoot->cooldown = 2;
     if (!game->shoot)
         return NULL;
     return init_game_2(game);

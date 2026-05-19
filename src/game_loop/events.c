@@ -15,14 +15,9 @@
 static const key_handler_t key_handlers[sfKeyCount] = {
     [sfKeyC] = handle_light,
     [sfKeyEscape] = close_window,
-    [sfKeyNum1] = select_weapon_0,
-    [sfKeyNum2] = select_weapon_1,
-    [sfKeyNumpad1] = select_weapon_0,
-    [sfKeyNumpad2] = select_weapon_1,
 };
 
 static const event_handler_t event_handlers[] = {
-    [sfEvtMouseWheelScrolled] = switch_weapon,
     [sfEvtClosed] = NULL,
     [sfEvtKeyPressed] = handle_key_pressed,
     [sfEvtKeyReleased] = NULL,

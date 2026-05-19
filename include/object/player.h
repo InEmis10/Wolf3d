@@ -36,7 +36,6 @@ typedef struct settings_s {
     size_t volume;
     size_t brightness;
     bool cam_smooth;
-    size_t weapon;
 } player_settings_t;
 
 typedef struct player_attribute_s {
