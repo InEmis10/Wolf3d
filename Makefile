@@ -66,8 +66,9 @@ COMMON_SRC += src/game_loop/display.c \
 	src/game_loop/game_loop.c
 
 ##EVENT
-COMMON_SRC += src/game_loop/event/close_window.c \
-	src/game_loop/event/light_on.c
+COMMON_SRC += src/game_loop/event/pause_game.c \
+	src/game_loop/event/light_on.c \
+	src/game_loop/event/close_window.c
 
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \
@@ -95,7 +96,13 @@ COMMON_SRC += src/gui/draw_gui.c \
 COMMON_SRC += src/gui/mainmenu/set_up.c \
 			  src/gui/mainmenu/play_button.c \
 			  src/gui/mainmenu/keyboard_main_menu.c \
-			  src/gui/mainmenu/settings_button.c
+			  src/gui/mainmenu/settings_button.c \
+			  src/gui/mainmenu/left_game.c
+
+##PAUSE MENU
+COMMON_SRC += src/gui/pause/button/settings.c \
+			  src/gui/pause/button/continue.c \
+			  src/gui/pause/button/back_to_main.c
 
 ##PLAYER HEALTH
 COMMON_SRC += src/object/player/stats/health/set_health.c \
