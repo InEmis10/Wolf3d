@@ -72,13 +72,13 @@ typedef struct weapon_s {
 
 typedef struct {
     sfImage *buffer;
-    sfImage *wall_1;
-    sfImage *wall_2;
+    sfImage *wall_tex;
     sfImage *floor_tex;
     sfImage *ceil_tex;
     sfTexture *tex;
     sfSprite *sprite;
     weapon_t *gun;
+    weapon_t *knife;
     unsigned int tex_w;
     unsigned int tex_h;
     double z_buffer[SCREEN_WIDTH];
@@ -138,9 +138,6 @@ void free_map(char **map);
 bool is_wall(float x, float y, char **map);
 
 //Control
-void switch_weapon(game_t *game, sfEvent *event);
-void select_weapon_0(game_t *game);
-void select_weapon_1(game_t *game);
 void controller_move(game_t *game, float dt);
 int mouse_move(game_t *game, int old);
 void handle_player_controls(game_t *game, float moveSpeed,
