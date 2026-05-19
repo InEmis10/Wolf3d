@@ -15,14 +15,10 @@ static void move_y(game_t *game, float moveSpeed)
     float newX = game->player->x - game->player->dirX * moveSpeed;
     float newY = game->player->y - game->player->dirY * moveSpeed;
 
-    if (!is_wall(newX, game->player->y, game->map)) {
+    if (!is_wall(newX, game->player->y, game->map))
         game->player->x = newX;
-        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
-    }
-    if (!is_wall(game->player->x, newY, game->map)) {
+    if (!is_wall(game->player->x, newY, game->map))
         game->player->y = newY;
-        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
-    }
 }
 
 static void move_x(game_t *game, float moveSpeed)
@@ -30,14 +26,10 @@ static void move_x(game_t *game, float moveSpeed)
     float newX = game->player->x + game->player->planeX * moveSpeed;
     float newY = game->player->y + game->player->planeY * moveSpeed;
 
-    if (!is_wall(newX, game->player->y, game->map)) {
+    if (!is_wall(newX, game->player->y, game->map))
         game->player->x = newX;
-        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
-    }
-    if (!is_wall(game->player->x, newY, game->map)) {
+    if (!is_wall(game->player->x, newY, game->map))
         game->player->y = newY;
-        printf("pos: %.2f | %.2f\n", game->player->x, game->player->y);
-    }
 }
 
 void controller_keys(game_t *game)

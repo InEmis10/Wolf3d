@@ -23,7 +23,7 @@ void move_rect(sfIntRect *rect, int offset, int max_value, game_t *game)
 void animate_shoot(game_t *game)
 {
     sfIntRect rect;
-    
+
     if (game->settings->weapon == 1)
         rect = sfSprite_getTextureRect(game->render_ctx->gun->sprite);
     if (game->settings->weapon == 0)

@@ -39,7 +39,8 @@ typedef struct astar_ctx_s {
 } astar_ctx_t;
 
 
-int astar(astar_pos_t *start, astar_pos_t *goal, char **map, astar_path_t *out);
+int astar(astar_pos_t *start, astar_pos_t *goal, char **map,
+    astar_path_t *out);
 void astar_heap_swap(astar_node_t **heap, int a, int b);
 void astar_heap_push(astar_node_t **heap, int *size,
     astar_node_t *node);

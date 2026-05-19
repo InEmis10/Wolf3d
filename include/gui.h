@@ -61,7 +61,8 @@ void get_child_pos_offset(sfVector2f *parent_pos,
 void set_origin_from_size(sfVector2f *size, sfVector2f *factor,
     sfVector2f *dest);
 sfVector2f button_get_absolute_size(const button_t *btn, sfVector2u *win_s);
-sfVector2f button_get_absolute_position(const button_t *btn, sfVector2i *win_s);
+sfVector2f button_get_absolute_position(const button_t *btn,
+    sfVector2i *win_s);
 void load_gui_asset(game_t *game);
 void scale_texture(sfTexture *tex, sfRectangleShape *rect, sfSprite *sprite);
 
