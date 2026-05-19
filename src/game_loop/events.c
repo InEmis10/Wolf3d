@@ -14,7 +14,7 @@
 //Key bind def
 static const key_handler_t key_handlers[sfKeyCount] = {
     [sfKeyC] = handle_light,
-    [sfKeyEscape] = close_window,
+    [sfKeyEscape] = pause_game,
 };
 
 static const event_handler_t event_handlers[] = {
