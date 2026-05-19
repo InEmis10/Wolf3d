@@ -45,7 +45,7 @@ static void draw_wall_column(wall_col_params_t *p, float light, float sneak)
     while (y < p->drawEnd) {
         texY = (int)texPos & (p->ctx->tex_h - 1);
         texPos += step;
-        pix = sfImage_getPixel(p->ctx->wall_tex, p->texX, texY);
+        pix = sfImage_getPixel(p->ctx->wall_1, p->texX, texY);
         color = apply_shading(&pix, p->dda->side, p->perpWallDist, light);
         sfImage_setPixel(p->ctx->buffer, p->x, y, *color);
         y++;
