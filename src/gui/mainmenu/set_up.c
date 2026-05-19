@@ -41,6 +41,7 @@ static void init_object(game_t *game, frame_t *main_menu)
 {
     play_button_init(game, main_menu);
     settings_button_init(game, main_menu);
+    left_button_init(game, main_menu);
 }
 
 frame_t *create_render_main_menu(game_t *game)

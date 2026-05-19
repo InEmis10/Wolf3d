@@ -11,50 +11,50 @@
 #include "widgets/button.h"
 #include "widgets/frame.h"
 
-static void play_game(game_t *game, button_t *play)
+static void on_click(game_t *game, button_t *continu)
 {
-    if (!game || !play || !game->player)
+    if (!game || !continu || !game->player)
         return;
     game->player->gui_id = 0;
     game->running = true;
 }
 
-static void on_enter(button_t *play)
+static void on_enter(button_t *continu)
 {
-    if (!play || !play->rect)
+    if (!continu || !continu->rect)
         return;
-    play->sscale = (sfVector2f){
-        play->sscale.x * ENTER_SCALE,
-        play->sscale.y * ENTER_SCALE
+    continu->sscale = (sfVector2f){
+        continu->sscale.x * ENTER_SCALE,
+        continu->sscale.y * ENTER_SCALE
     };
 }
 
-static void on_leave(button_t *play)
+static void on_leave(button_t *continu)
 {
-    if (!play || !play->rect)
+    if (!continu || !continu->rect)
         return;
-    play->sscale = play->init_sscale;
+    continu->sscale = continu->init_sscale;
 }
 
-static void init_player_button_data(game_t *game, button_t *play)
+static void init_player_button_data(game_t *game, button_t *continu)
 {
-    play->sscale = (sfVector2f) {0.2f, 0.2f};
-    play->pscale = (sfVector2f) {0.5f, 0.2f};
-    play->soffset = (sfVector2f) {0, 0};
-    play->poffset = (sfVector2f) {0, 0};
-    play->origin = (sfVector2f) {0.5f, 0.5f};
-    play->init_sscale = play->sscale;
-    play->color = sfTransparent;
-    play->visible = 1;
-    play->texture = game->gui_tex->play_btn;
-    play->sprite = sfSprite_create();
-    play->nav_hovered = false;
-    sfSprite_setTexture(play->sprite, play->texture, sfTrue);
+    continu->sscale = (sfVector2f) {0.2f, 0.2f};
+    continu->pscale = (sfVector2f) {0.5f, 0.2f};
+    continu->soffset = (sfVector2f) {0, 0};
+    continu->poffset = (sfVector2f) {0, 0};
+    continu->origin = (sfVector2f) {0.5f, 0.5f};
+    continu->init_sscale = continu->sscale;
+    continu->color = sfTransparent;
+    continu->visible = 1;
+    continu->texture = game->gui_tex->play_btn;
+    continu->sprite = sfSprite_create();
+    continu->nav_hovered = false;
+    sfSprite_setTexture(continu->sprite, continu->texture, sfTrue);
 }
 
-void play_button_init(game_t *game, const frame_t *main_menu)
+void play_button_init(game_t *game, const frame_t *pause_menu)
 {
-    button_t *play = &main_menu->buttons[0];
+    button_t *play = &pause_menu->buttons[0];
     sfVector2f origin = {ORIGIN_X, ORIGIN_Y};
 
     if (!play)
@@ -62,7 +62,7 @@ void play_button_init(game_t *game, const frame_t *main_menu)
     play->rect = sfRectangleShape_create();
     sfRectangleShape_setOrigin(play->rect, origin);
     sfRectangleShape_setFillColor(play->rect, sfGreen);
-    play->on_click = play_game;
+    play->on_click = on_click;
     play->on_enter = on_enter;
     play->on_leave = on_leave;
     play->hovered = 0;
