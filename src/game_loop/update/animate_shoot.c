@@ -24,14 +24,15 @@ void animate_shoot(game_t *game)
 {
     sfIntRect rect;
 
-    if (game->settings->weapon == 1)
+    if (game->settings->weapon == 1 && game->render_ctx->gun->sprite)
         rect = sfSprite_getTextureRect(game->render_ctx->gun->sprite);
-    if (game->settings->weapon == 0)
+    if (game->settings->weapon == 0 && game->render_ctx->knife->sprite)
         rect = sfSprite_getTextureRect(game->render_ctx->knife->sprite);
     if (game->shoot->cooldown){
         game->shoot->cooldown--;
     }
-    if (game->shoot->shooting) {
+    if (game->shoot->shooting && game->render_ctx->gun->sprite &&
+        game->render_ctx->knife->sprite) {
         if (game->shoot->dt_frames > 5 && game->settings->weapon == 1) {
             move_rect(&rect, rect.width, rect.width * 3, game);
             sfSprite_setTextureRect(game->render_ctx->gun->sprite, rect);

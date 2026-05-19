@@ -38,10 +38,10 @@ int init_weapons(game_t *game)
     sfVector2u win_size = {0};
     sfVector2u tex_size = {0};
 
-    if (!game || !game->render_ctx || !game->window)
+    if (!game || !ctx)
         return EXIT_ERROR;
     ctx->gun->sprite = create_sprite(weapons_assets[1], &area_g, 1.25, 1.25);
-    ctx->knife->sprite = create_sprite(weapons_assets[0], &area_k, 2, 2);
+    ctx->knife->sprite = create_sprite(weapons_assets[0], &area_k, 2.5, 2.5);
     if (!ctx->gun->sprite)
         return EXIT_ERROR;
     win_size = (sfVector2u){800, 600};

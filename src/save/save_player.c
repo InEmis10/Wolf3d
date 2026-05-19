@@ -16,9 +16,8 @@
 
 void write_attributes(game_t *game)
 {
-    FILE *file = NULL;
+    FILE *file = file = fopen(".save/player/attributes.wlf", "w");
 
-    file = fopen(".save/player/attributes.wlf", "w");
     if (file && game->player->attributes) {
         fwrite(game->player->attributes, sizeof(player_attribute_t), 1, file);
         fclose(file);
@@ -27,9 +26,8 @@ void write_attributes(game_t *game)
 
 void write_stats(game_t *game)
 {
-    FILE *file = NULL;
-
-    file = fopen(".save/player/stats.wlf", "w");
+    FILE *file = fopen(".save/player/stats.wlf", "w");
+    
     if (file && game->player->stats) {
         fwrite(game->player->stats, sizeof(player_stat_t), 1, file);
         fclose(file);
@@ -38,9 +36,8 @@ void write_stats(game_t *game)
 
 void write_currency(game_t *game)
 {
-    FILE *file = NULL;
+    FILE *file = fopen(".save/player/currency.wlf", "w");
 
-    file = fopen(".save/player/currency.wlf", "w");
     if (file && game->player->currency) {
         fwrite(game->player->currency, sizeof(currency_t), 1, file);
         fclose(file);
@@ -51,13 +48,13 @@ void save_player(game_t *game)
 {
     FILE *file = NULL;
 
-    mkdir("./.save", 0775);
-    mkdir("./.save/player", 0775);
-    file = fopen(".save/player/player.wlf", "w");
-    if (file){
-        fwrite(game->player, sizeof(player_settings_t), 1, file);
-        fclose(file);
+    if (game->player) {
+        mkdir("./.save", 0775);
+        mkdir("./.save/player", 0775);
+        file = fopen(".save/player/player.wlf", "w");
+        if (file){
+            fwrite(game->player, sizeof(player_settings_t), 1, file);
+            fclose(file);
+        }
     }
-    write_attributes(game);
-    write_stats(game);
 }
