@@ -24,14 +24,14 @@ static float heuristic(astar_pos_t *a, astar_pos_t *b)
     return (float)(dx + dy) + (1.414f - 2.0f) * (float)(dx < dy ? dx : dy);
 }
 
-static int is_walkable(int x, int y, int **map)
+static int is_walkable(int x, int y, char **map)
 {
     if (x < 0 || x >= MAP_WIDTH || y < 0 || y >= MAP_HEIGHT)
         return 0;
     return map[y][x] == 0;
 }
 
-static int diagonal_ok(astar_node_t *cur, int ddx, int ddy, int **map)
+static int diagonal_ok(astar_node_t *cur, int ddx, int ddy, char **map)
 {
     return is_walkable(cur->x + ddx, cur->y, map)
         && is_walkable(cur->x, cur->y + ddy, map);
@@ -99,7 +99,7 @@ static int run_astar(astar_ctx_t *ctx, astar_path_t *out)
     return EXIT_SUCCESS;
 }
 
-int astar(astar_pos_t *start, astar_pos_t *goal, int **map, astar_path_t *out)
+int astar(astar_pos_t *start, astar_pos_t *goal, char **map, astar_path_t *out)
 {
     astar_ctx_t ctx;
     astar_node_t *s;

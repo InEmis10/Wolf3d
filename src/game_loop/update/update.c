@@ -8,16 +8,10 @@
 #include "game.h"
 #include "enemy.h"
 
-static sprite_nav_t g_nav[MAX_SPRITES];
-
 static void update_enemies(game_t *game, float dt)
 {
-    int i = 0;
-
-    while (i < game->num_sprites) {
-        update_enemy(&game->sprites[i], &g_nav[i], game, dt);
-        i++;
-    }
+    for (int i = 0; i < game->num_sprites; i++)
+        update_enemy(&game->sprites[i], game, dt);
 }
 
 void update(game_t *game, float dt)
@@ -28,9 +22,9 @@ void update(game_t *game, float dt)
 
     handle_player_controls(game, moveSpeed, rotSpeed);
     animate_shoot(game);
+    update_enemies(game, dt);
     if (moving)
         update_move_effect(game, dt);
     else
         handle_idle_state(game, dt);
-    update_enemies(game, dt);
 }

@@ -8,7 +8,8 @@
 #include "gui.h"
 #include "gui/main_menu.h"
 
-static void handle_key_enter(game_t *game, const sfEvent *event, frame_t *frame)
+static void handle_key_enter(game_t *game, const sfEvent *event,
+    frame_t *frame)
 {
     button_t *button = NULL;
 

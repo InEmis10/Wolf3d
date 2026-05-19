@@ -14,9 +14,11 @@
 
 void read_attributes(player_t *player)
 {
-    FILE *file = fopen(strcpy(PLAYER_SAVE_PATH, "attibutes.wlf"), "w");
+    FILE *file = NULL;
 
-    if (file) {
+    player->attributes = malloc(sizeof(player_attribute_t));
+    file = fopen(".save/player/attributes.wlf", "r");
+    if (file && player->attributes) {
         fread(player->attributes, sizeof(player_attribute_t), 1, file);
         fclose(file);
     }
@@ -24,9 +26,11 @@ void read_attributes(player_t *player)
 
 void read_stats(player_t *player)
 {
-    FILE *file = fopen(strcpy(PLAYER_SAVE_PATH, "stats.wlf"), "w");
+    FILE *file = NULL;
 
-    if (file) {
+    player->stats = malloc(sizeof(player_stat_t));
+    file = fopen(".save/player/stats.wlf", "r");
+    if (file && player->stats) {
         fread(player->stats, sizeof(player_stat_t), 1, file);
         fclose(file);
     }
@@ -34,8 +38,10 @@ void read_stats(player_t *player)
 
 void read_currency(player_t *player)
 {
-    FILE *file = fopen(strcpy(PLAYER_SAVE_PATH, "currency.wlf"), "w");
+    FILE *file = NULL;
 
+    player->currency = malloc(sizeof(currency_t));
+    file = fopen(".save/player/currency.wlf", "w");
     if (file) {
         fread(player->currency, sizeof(currency_t), 1, file);
         fclose(file);
@@ -44,22 +50,16 @@ void read_currency(player_t *player)
 
 player_t *restore_player(void)
 {
-    FILE *file = fopen(strcpy(PLAYER_SAVE_PATH, "player.wlf"), "r");
+    FILE *file = NULL;
     player_t *player = calloc(1, sizeof(player_t));
 
-    if (!file || !player){
-        if (file)
-            fclose(file);
-        if (player) {
-            free(player);
-            player = NULL;
-        }
-        return NULL;
+    file = fopen(".save/player/player.wlf", "r");
+    if (file && player){
+        fread(player, sizeof(player_t), 1, file);
+        read_attributes(player);
+        read_stats(player);
+        read_currency(player);
+        fclose(file);
     }
-    read_attributes(player);
-    read_stats(player);
-    read_currency(player);
-    fread(player->attributes, sizeof(player_t), 1, file);
-    fclose(file);
     return player;
 }

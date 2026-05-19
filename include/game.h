@@ -35,6 +35,12 @@
     #define SETTINGS_SET_PATH "./.save/settings.wlf"
     #define PLAYER_SAVE_PATH "./.save/player/"
 
+typedef enum {
+    ENEMY_IDLE,
+    ENEMY_CHASE,
+    ENEMY_ATTACK,
+} enemy_state_t;
+
 typedef struct sprite_s {
     float x;
     float y;
@@ -43,6 +49,8 @@ typedef struct sprite_s {
     int vDiv;
     int vMove;
     int vMoveScreen;
+    enemy_state_t state;
+    float shoot_cooldown;
 } sprite_t;
 
 typedef struct {
@@ -78,6 +86,7 @@ typedef struct {
     sfTexture *tex;
     sfSprite *sprite;
     weapon_t *gun;
+    weapon_t *knife;
     unsigned int tex_w;
     unsigned int tex_h;
     double z_buffer[SCREEN_WIDTH];
@@ -97,9 +106,16 @@ typedef struct shoot_s {
     int cooldown;
 } shoot_t;
 
+typedef struct map_s {
+    size_t cols;
+    size_t rows;
+    char **map;
+} map_t;
+
+
 typedef struct game_s {
     player_t *player;
-    int **map;
+    char **map;
     sfClock *clock;
     sprite_t *sprites;
     int num_sprites;
@@ -125,11 +141,14 @@ void free_gui_texture(texture_t *texture);
 float get_delta_time(game_t *game);
 
 //Map
-int **init_map(void);
-void free_map(int **map);
-bool is_wall(float x, float y, int **map);
+char **init_map(void);
+void free_map(char **map);
+bool is_wall(float x, float y, char **map);
 
 //Control
+void switch_weapon(game_t *game, sfEvent *event);
+void select_weapon_0(game_t *game);
+void select_weapon_1(game_t *game);
 void controller_move(game_t *game, float dt);
 int mouse_move(game_t *game, int old);
 void handle_player_controls(game_t *game, float moveSpeed,
@@ -142,4 +161,5 @@ void smooth_cam_plane(game_t *game, float lerp);
 void handle_key_pressed(game_t *game, sfEvent *event);
 void handle_joystick_button_pressed(game_t *game, sfEvent *event);
 void animate_shoot(game_t *game);
+
 #endif /* !GAME_H_ */
