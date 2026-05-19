@@ -8,8 +8,10 @@
 
 void pause_game(game_t *game)
 {
-    if (!game || !game->player)
-        return;
-    game->player->gui_id = 2;
-    game->running = false;
+    if (game->running) {
+        if (!game || !game->player)
+            return;
+        game->player->gui_id = 2;
+        game->running = false;
+    }
 }
