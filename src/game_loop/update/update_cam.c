@@ -11,14 +11,23 @@
 int is_player_moving(void)
 {
     if (sfKeyboard_isKeyPressed(sfKeyZ))
-        return 1;
+        return true;
     if (sfKeyboard_isKeyPressed(sfKeyS))
-        return 1;
+        return true;
     if (sfKeyboard_isKeyPressed(sfKeyQ))
-        return 1;
+        return true;
     if (sfKeyboard_isKeyPressed(sfKeyD))
-        return 1;
-    return 0;
+        return true;
+    if (sfJoystick_getAxisPosition(0, sfJoystickY) > DEAD_ZONE ||
+        sfJoystick_getAxisPosition(0, sfJoystickY) < - DEAD_ZONE)
+        return true;
+    if (sfJoystick_getAxisPosition(0, sfJoystickX) > DEAD_ZONE ||
+        sfJoystick_getAxisPosition(0, sfJoystickX) < - DEAD_ZONE)
+        return true;
+    if (sfJoystick_getAxisPosition(0, sfJoystickU) > DEAD_ZONE ||
+        sfJoystick_getAxisPosition(0, sfJoystickU) < - DEAD_ZONE)
+        return true;
+    return false;
 }
 
 void update_move_effect(game_t *game, float dt)
