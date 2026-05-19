@@ -8,6 +8,7 @@
 #include "game.h"
 #include "include.h"
 #include "gui/main_menu.h"
+#include "gui/pause_menu.h"
 
 static const gui_call_t gui_funcs[GUI_COUNT] = {
     [GUI_NONE] = NULL,
@@ -52,16 +53,13 @@ void gui_events_handle(game_t *game, sfEvent event)
 
 int init_gui(game_t *game)
 {
-    frame_t *main_menu = NULL;
-
     if (!game)
         return EXIT_ERROR;
     game->guis = malloc(sizeof(gui_t));
     if (!game->guis)
         return EXIT_ERROR;
-    main_menu = create_render_main_menu(game);
     game->guis->frames[GUI_NONE] = NULL;
-    game->guis->frames[GUI_MAIN_MENU] = main_menu;
-    game->guis->frames[GUI_PAUSE] = NULL;
+    game->guis->frames[GUI_MAIN_MENU] = create_render_main_menu(game);
+    game->guis->frames[GUI_PAUSE] = create_render_pause(game);
     return EXIT_SUCCESS;
 }
