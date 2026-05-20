@@ -52,3 +52,12 @@ void shoot(game_t *game, sfEvent *event)
         game->shoot->dt_frames = 1000;
     }
 }
+
+void shoot_with_shift(game_t *game)
+{
+    (void)event;
+    if (!game->shoot->cooldown) {
+        game->shoot->shooting = true;
+        game->shoot->dt_frames = 1000;
+    }
+}

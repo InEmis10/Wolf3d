@@ -19,6 +19,7 @@ static const key_handler_t key_handlers[sfKeyCount] = {
     [sfKeyNum2] = select_weapon_1,
     [sfKeyNumpad1] = select_weapon_0,
     [sfKeyNumpad2] = select_weapon_1,
+    [sfKeyRShift] = shoot_with_shift,
 };
 
 static const event_handler_t event_handlers[] = {
@@ -29,7 +30,6 @@ static const event_handler_t event_handlers[] = {
     [sfEvtMouseButtonPressed] = shoot,
     [sfEvtMouseButtonReleased] = NULL,
     [sfEvtJoystickButtonPressed] = handle_joystick_button_pressed,
-    [sfEvtMouseMoved] = NULL,
 };
 
 //Button bind def
