@@ -46,9 +46,11 @@ static void handle_on_click(const int hover, button_t *button, game_t *game,
 
 static void handle_btn_text_update(button_t *button)
 {
-    if (!button || !button->text)
+    sfFloatRect bounds;
+    if (!button || !button->text || !button->rect)
         return;
-    center_text_from_rect(button->text, button->rect);
+    bounds = sfRectangleShape_getGlobalBounds(button->rect);
+    center_text_from_bounds(button->text, &bounds);
 }
 
 void btn_sprite_update(button_t *button, sfVector2f *pos, sfVector2f *size)
