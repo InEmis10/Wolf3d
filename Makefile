@@ -11,7 +11,8 @@ CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
 LDFLAGS = -lm
 NAME = wolf3d
 
-COMMON_SRC = src/ai/enemy_ai.c
+COMMON_SRC = src/ai/enemy_ai.c \
+	src/ai/enemy_nav.c
 
 COMMON_SRC += src/Astar/astar_ctx.c \
 	src/Astar/astar_heap.c \
