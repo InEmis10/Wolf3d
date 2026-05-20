@@ -89,6 +89,7 @@ COMMON_SRC += src/gui/draw_gui.c \
 	src/gui/pause/set_up.c \
 	src/gui/widgets/create_frame.c \
 	src/gui/widgets/button_handler.c \
+	src/gui/widgets/button/button_update.c \
 	src/gui/widgets/text_utils.c \
 	src/gui/init_font.c \
 	src/gui/widgets/transfrom_from_parent.c \
