@@ -17,7 +17,7 @@
     #define MAP_WIDTH 20
     #define MAP_HEIGHT 20
     #define PLAYER_STEP 2
-    #define CAMERA_ROT_SPEED 1
+    #define CAMERA_ROT_SPEED 3
     #define BORDER_SIZE 1.4
     #define SHADOW_DIST 2.0
     #define A_BUTTON 0

@@ -11,7 +11,8 @@ CSFML_FLAGS = -lcsfml-window -lcsfml-system -lcsfml-graphics -lcsfml-audio
 LDFLAGS = -lm
 NAME = wolf3d
 
-COMMON_SRC = src/ai/enemy_ai.c
+COMMON_SRC = src/ai/enemy_ai.c \
+	src/ai/enemy_nav.c
 
 COMMON_SRC += src/Astar/astar_ctx.c \
 	src/Astar/astar_heap.c \
@@ -177,6 +178,10 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+debug: $(OBJ)
+	$(CC) -o $(NAME) $(OBJ) $(CSFML_FLAGS) $(LDFLAGS) -fsanitize=address -g3
+
 
 .SILENT: $(NAME) lib unit_tests tests_run coverage clean fclean
 .PHONY: coding-style unit_tests tests_run coverage clean fclean

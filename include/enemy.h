@@ -17,12 +17,24 @@
     #define STOP_RANGE 2.5f
     #define LOSE_RANGE 9.0f
     #define SHOOT_COOLDOWN 1.2f
+    #define MAX_ENEMIES 64
 
 typedef struct sprite_nav_s {
     astar_path_t path;
     float repath_timer;
 } sprite_nav_t;
 
+typedef struct {
+    float dx;
+    float dy;
+    float dist;
+} vec2_t;
+
+extern sprite_nav_t g_nav[MAX_ENEMIES];
+
 void update_enemy(sprite_t *enemy, game_t *game, float dt);
+void init_enemy_nav(void);
+void enemy_move_nav(sprite_t *enemy, sprite_nav_t *nav,
+    game_t *game, float dt);
 
 #endif /* !ENEMY_H_ */

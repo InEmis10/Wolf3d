@@ -17,27 +17,6 @@ static float get_dist(sprite_t *enemy, player_t *player)
     return sqrtf(dx * dx + dy * dy);
 }
 
-static void enemy_move_toward(sprite_t *enemy, player_t *player,
-    char **map, float dt)
-{
-    float dx = player->x - enemy->x;
-    float dy = player->y - enemy->y;
-    float len = sqrtf(dx * dx + dy * dy);
-    float nx;
-    float ny;
-
-    if (len == 0)
-        return;
-    dx /= len;
-    dy /= len;
-    nx = enemy->x + dx * ENEMY_SPEED * dt;
-    ny = enemy->y + dy * ENEMY_SPEED * dt;
-    if (!is_wall(nx, enemy->y, map))
-        enemy->x = nx;
-    if (!is_wall(enemy->x, ny, map))
-        enemy->y = ny;
-}
-
 static void enemy_shoot(sprite_t *enemy, player_t *player, float dt)
 {
     enemy->shoot_cooldown -= dt;
@@ -55,6 +34,8 @@ static void update_idle(sprite_t *enemy, float dist)
 
 static void update_chase(sprite_t *enemy, game_t *game, float dist, float dt)
 {
+    int idx = (int)(enemy - game->sprites);
+
     if (dist > LOSE_RANGE) {
         enemy->state = ENEMY_IDLE;
         return;
@@ -63,7 +44,7 @@ static void update_chase(sprite_t *enemy, game_t *game, float dist, float dt)
         enemy->state = ENEMY_ATTACK;
         return;
     }
-    enemy_move_toward(enemy, game->player, game->map, dt);
+    enemy_move_nav(enemy, &g_nav[idx], game, dt);
 }
 
 static void update_attack(sprite_t *enemy, game_t *game, float dist, float dt)

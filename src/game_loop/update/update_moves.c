@@ -88,9 +88,9 @@ static void handle_movement(game_t *game, float moveSpeed)
         moveSpeed = (PLAYER_STEP * 2) * moveSpeed / PLAYER_STEP;
     if (sfKeyboard_isKeyPressed(sfKeyLControl))
         moveSpeed = (PLAYER_STEP / 1.5) * moveSpeed / PLAYER_STEP;
-    if (sfKeyboard_isKeyPressed(sfKeyZ))
+    if (sfKeyboard_isKeyPressed(sfKeyZ) || sfKeyboard_isKeyPressed(sfKeyUp))
         move_forward(game, moveSpeed);
-    if (sfKeyboard_isKeyPressed(sfKeyS))
+    if (sfKeyboard_isKeyPressed(sfKeyS) || sfKeyboard_isKeyPressed(sfKeyDown))
         move_backward(game, moveSpeed);
     if (sfKeyboard_isKeyPressed(sfKeyQ))
         move_left(game, moveSpeed);

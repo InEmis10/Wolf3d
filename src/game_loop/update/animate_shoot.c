@@ -28,9 +28,8 @@ void animate_shoot(game_t *game)
         rect = sfSprite_getTextureRect(game->render_ctx->gun->sprite);
     if (game->settings->weapon == 0 && game->render_ctx->knife->sprite)
         rect = sfSprite_getTextureRect(game->render_ctx->knife->sprite);
-    if (game->shoot->cooldown){
+    if (game->shoot->cooldown)
         game->shoot->cooldown--;
-    }
     if (game->shoot->shooting && game->render_ctx->gun->sprite &&
         game->render_ctx->knife->sprite) {
         if (game->shoot->dt_frames > 5 && game->settings->weapon == 1) {
@@ -46,6 +45,15 @@ void animate_shoot(game_t *game)
 }
 
 void shoot(game_t *game, sfEvent *event)
+{
+    (void)event;
+    if (!game->shoot->cooldown) {
+        game->shoot->shooting = true;
+        game->shoot->dt_frames = 1000;
+    }
+}
+
+void shoot_with_shift(game_t *game)
 {
     (void)event;
     if (!game->shoot->cooldown) {
