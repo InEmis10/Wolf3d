@@ -21,7 +21,9 @@ int wolf3d(void)
         return EXIT_ERROR;
     }
     game->window = window;
+    play_music(game->background_music);
     game_loop(game);
+    stop_music(game->background_music);
     save_settings(game);
     save_player(game);
     free_game(game);

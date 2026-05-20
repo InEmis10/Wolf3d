@@ -80,6 +80,8 @@ COMMON_SRC += src/init/init_game.c \
 	src/init/init_stats.c \
 # 	src/init/init_currency.c \
 
+COMMON_SRC += src/music/play_music.c
+
 COMMON_SRC += src/wolf3d.c
 
 ##GUI / WIDGETS

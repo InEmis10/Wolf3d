@@ -12,6 +12,18 @@
 #include "include.h"
 #include "render.h"
 
+
+static int init_musics(game_t *game)
+{
+    sfMusic *music = sfMusic_createFromFile(
+        "assets/audio/music/background.ogg");
+
+    if (!music)
+        return EXIT_FAILURE;
+    game->background_music = music;
+    return EXIT_SUCCESS;
+}
+
 static game_t *init_game_2(game_t *game)
 {
     game->render_ctx = malloc(sizeof(render_ctx_t));
@@ -28,6 +40,8 @@ static game_t *init_game_2(game_t *game)
     load_gui_asset(game);
     game->font = init_game_font();
     if (init_gui(game) == EXIT_ERROR)
+        free_game(game);
+    if (init_musics(game) == EXIT_ERROR)
         free_game(game);
     return game;
 }

@@ -5,8 +5,10 @@
 ** game
 */
 
+
 #ifndef GAME_H_
     #define GAME_H_
+    #include <SFML/Audio.h>
     #include <SFML/Graphics/RenderWindow.h>
     #include <SFML/System/Clock.h>
     #include <stdbool.h>
@@ -130,6 +132,7 @@ typedef struct game_s {
     font_t *font;
     texture_t *gui_tex;
     shoot_t *shoot;
+    sfMusic *background_music;
 } game_t;
 
 //core
@@ -164,5 +167,8 @@ void handle_key_pressed(game_t *game, sfEvent *event);
 void handle_joystick_button_pressed(game_t *game, sfEvent *event);
 void animate_shoot(game_t *game);
 void earthquake(game_t *game);
+
+void stop_music(sfMusic *music);
+void play_music(sfMusic *music);
 
 #endif /* !GAME_H_ */

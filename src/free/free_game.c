@@ -14,7 +14,7 @@
 #include "gui.h"
 #include "render.h"
 
-void destroy_images(game_t *game)
+static void destroy_images(game_t *game)
 {
     int i = 0;
 
@@ -28,7 +28,7 @@ void destroy_images(game_t *game)
     free(game->sprites);
 }
 
-void free_frame_list(gui_t *gui)
+static void free_frame_list(gui_t *gui)
 {
     if (!gui)
         return;
@@ -39,6 +39,13 @@ void free_frame_list(gui_t *gui)
     printf("Free gui ended\n");
 }
 
+static void free_musics(game_t *game)
+{
+    if (game)
+        if (game->background_music)
+            sfMusic_destroy(game->background_music);
+}
+
 static void free_game_2(game_t *game)
 {
     if (game) {
@@ -46,6 +53,7 @@ static void free_game_2(game_t *game)
         free_game_font(game->font);
         cleanup_render_ctx(game->render_ctx);
         free(game->render_ctx);
+        free_musics(game);
         free(game);
     }
 }

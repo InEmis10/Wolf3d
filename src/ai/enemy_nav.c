@@ -27,11 +27,8 @@ static void repath(sprite_t *enemy, sprite_nav_t *nav, game_t *game)
     astar_pos_t start;
     astar_pos_t goal;
 
-    printf("repath called\n");
-    if (!enemy || !nav || !game || !game->map) {
-        printf("repath: null pointer\n");
+    if (!enemy || !nav || !game || !game->map)
         return;
-    }
     start.x = (int)enemy->x;
     start.y = (int)enemy->y;
     goal.x = (int)game->player->x;
