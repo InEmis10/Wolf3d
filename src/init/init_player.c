@@ -57,15 +57,20 @@ player_t *init_player(void)
 {
     player_t *player = restore_player();
 
-    player = malloc(sizeof(player_t));
-    if (!player)
-        return NULL;
-    init_player_position(player);
-    init_player_direction(player);
-    init_player_camera(player);
-    init_player_effects(player);
-    init_player_cam_smooth(player);
-    init_player_states(player);
-    init_stats(player);
+    if (!player) {
+        player = malloc(sizeof(player_t));
+        init_player_position(player);
+        init_player_direction(player);
+        init_player_camera(player);
+        init_player_effects(player);
+        init_player_cam_smooth(player);
+        init_stats(player);
+        init_player_states(player);
+    } else {
+        init_player_direction(player);
+        init_player_camera(player);
+        init_player_effects(player);
+        init_player_states(player);
+    }
     return player;
 }

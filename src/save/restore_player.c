@@ -50,10 +50,13 @@ void read_currency(player_t *player)
 
 player_t *restore_player(void)
 {
-    FILE *file = NULL;
-    player_t *player = calloc(1, sizeof(player_t));
+    FILE *file = fopen(".save/player/player.wlf", "r");
+    player_t *player = malloc(sizeof(player_t));
 
-    file = fopen(".save/player/player.wlf", "r");
+    if (!file) {
+        free(player);
+        return NULL;
+    }
     if (file && player){
         fread(player, sizeof(player_t), 1, file);
         read_attributes(player);
