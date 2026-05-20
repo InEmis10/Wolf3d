@@ -15,15 +15,18 @@ void set_text(sfText *text, char *str, sfColor *color)
         sfText_setColor(text, *color);
 }
 
-void center_text_from_rect(sfText *text, sfRectangleShape *rect)
+void center_text_from_bounds(sfText *text, sfFloatRect *bounds)
 {
-    sfVector2f pos = sfRectangleShape_getPosition(rect);
-    sfFloatRect bounds;
+    if (!text)
+        return;
 
-    bounds = sfText_getLocalBounds(text);
+    sfVector2f center = {
+        bounds->left + bounds->width / 2.0f,
+        bounds->top + bounds->height / 2.0f
+    };
     sfText_setOrigin(text, (sfVector2f){
-            bounds.left + bounds.width / 2.0f,
-            bounds.top + bounds.height / 2.0f
+        bounds->width / 2.0f,
+        bounds->height / 2.0f
     });
-    sfText_setPosition(text, pos);
+    sfText_setPosition(text, center);
 }
