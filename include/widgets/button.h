@@ -32,6 +32,7 @@ typedef struct button_s {
     int nav_hovered;
     int visible;
     int btn_id;
+    game_t *parent;
 } button_t;
 
 void button_update(button_t *button, sfVector2f *parent_size,
