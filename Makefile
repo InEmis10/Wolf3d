@@ -171,5 +171,9 @@ fclean: clean
 
 re: fclean all
 
+debug: $(OBJ)
+	$(CC) -o $(NAME) $(OBJ) $(CSFML_FLAGS) $(LDFLAGS) -fsanitize=address -g3
+
+
 .SILENT: $(NAME) lib unit_tests tests_run coverage clean fclean
 .PHONY: coding-style unit_tests tests_run coverage clean fclean
