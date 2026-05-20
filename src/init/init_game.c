@@ -6,6 +6,7 @@
 */
 
 #include "game.h"
+#include "enemy.h"
 #include <SFML/Graphics.h>
 #include <stdlib.h>
 #include "include.h"
@@ -70,5 +71,6 @@ game_t *init_game(void)
     game->dt = 0.0f;
     if (init_sprites(game) == EXIT_ERROR || init_shoot(game) == EXIT_ERROR)
         return NULL;
+    init_enemy_nav();
     return init_game_2(game);
 }
