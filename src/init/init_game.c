@@ -69,6 +69,8 @@ game_t *init_game(void)
     game->map = init_map();
     game->player = init_player();
     game->dt = 0.0f;
+    game->earthquake = false;
+    game->shake = sfClock_create();
     if (init_sprites(game) == EXIT_ERROR || init_shoot(game) == EXIT_ERROR)
         return NULL;
     init_enemy_nav();

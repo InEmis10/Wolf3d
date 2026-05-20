@@ -70,7 +70,8 @@ COMMON_SRC += src/game_loop/display.c \
 ##EVENT
 COMMON_SRC += src/game_loop/event/pause_game.c \
 	src/game_loop/event/light_on.c \
-	src/game_loop/event/close_window.c
+	src/game_loop/event/close_window.c \
+	src/game_loop/event/earthquake.c 
 
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \

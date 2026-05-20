@@ -117,6 +117,8 @@ typedef struct game_s {
     player_t *player;
     char **map;
     sfClock *clock;
+    sfClock *shake;
+    bool earthquake;
     sprite_t *sprites;
     int num_sprites;
     sfRenderWindow *window;
@@ -161,5 +163,6 @@ void smooth_cam_plane(game_t *game, float lerp);
 void handle_key_pressed(game_t *game, sfEvent *event);
 void handle_joystick_button_pressed(game_t *game, sfEvent *event);
 void animate_shoot(game_t *game);
+void earthquake(game_t *game);
 
 #endif /* !GAME_H_ */

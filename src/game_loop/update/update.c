@@ -22,6 +22,7 @@ void update(game_t *game, float dt)
 
     handle_player_controls(game, moveSpeed, rotSpeed);
     animate_shoot(game);
+    earthquake(game);
     update_enemies(game, dt);
     if (moving)
         update_move_effect(game, dt);
