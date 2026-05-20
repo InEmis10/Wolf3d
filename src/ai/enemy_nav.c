@@ -38,9 +38,7 @@ static void repath(sprite_t *enemy, sprite_nav_t *nav, game_t *game)
     goal.y = (int)game->player->y;
     nav->path.len = 0;
     nav->path.step = 0;
-    printf("repath: calling astar\n");
     astar(&start, &goal, game->map, &nav->path);
-    printf("repath: done len=%d\n", nav->path.len);
 }
 
 static vec2_t get_waypoint_vec(sprite_t *enemy, sprite_nav_t *nav)

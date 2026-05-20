@@ -17,28 +17,6 @@ static float get_dist(sprite_t *enemy, player_t *player)
     return sqrtf(dx * dx + dy * dy);
 }
 
-static void enemy_move_toward(sprite_t *enemy, player_t *player,
-    char **map, float dt)
-{
-    float dx = player->x - enemy->x;
-    float dy = player->y - enemy->y;
-    float len = sqrtf(dx * dx + dy * dy);
-    float nx;
-    float ny;
-    float speed = ENEMY_SPEED * dt;
-
-    if (len == 0)
-        return;
-    dx /= len;
-    dy /= len;
-    nx = enemy->x + dx * speed;
-    ny = enemy->y + dy * speed;
-    if (!is_wall(nx, enemy->y, map))
-        enemy->x = nx;
-    if (!is_wall(enemy->x, ny, map))
-        enemy->y = ny;
-}
-
 static void enemy_shoot(sprite_t *enemy, player_t *player, float dt)
 {
     enemy->shoot_cooldown -= dt;
