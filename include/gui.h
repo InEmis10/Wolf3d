@@ -48,7 +48,7 @@ font_t *init_game_font(void);
 void free_game_font(font_t *font);
 
 //TEXT
-void center_text_from_rect(sfText *text, sfRectangleShape *rect);
+void center_text_from_bounds(sfText *text, sfFloatRect *bounds);
 void set_text(sfText *text, char *str, sfColor *color);
 
 //Render gui core
