@@ -6,11 +6,17 @@
 */
 #include "gui.h"
 
-void scale_texture(sfTexture *tex, sfRectangleShape *rect, sfSprite *sprite)
+void scale_texture(sfTexture *tex, sfVector2f *size, sfSprite *sprite)
 {
-    sfVector2u tex_size = sfTexture_getSize(tex);
-    sfVector2f rect_size = sfRectangleShape_getSize(rect);
+    sfVector2u tex_size;
 
-    sfSprite_setScale(sprite, (sfVector2f){(rect_size.x / (float) tex_size.x),
-            (rect_size.y / (float) tex_size.y)});
+    if (!tex || !size || !sprite)
+        return;
+    tex_size = sfTexture_getSize(tex);
+    if (tex_size.x == 0 || tex_size.y == 0)
+        return;
+    sfSprite_setScale(sprite, (sfVector2f){
+        size->x / (float)tex_size.x,
+        size->y / (float)tex_size.y
+    });
 }
