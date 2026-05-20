@@ -46,7 +46,7 @@ static void init_player_button_data(game_t *game, button_t *back)
     back->init_sscale = back->sscale;
     back->color = sfTransparent;
     back->visible = 1;
-    back->texture = game->gui_tex->play_btn;
+    back->texture = game->gui_tex->menu_btn;
     back->sprite = sfSprite_create();
     back->nav_hovered = false;
     sfSprite_setTexture(back->sprite, back->texture, sfTrue);

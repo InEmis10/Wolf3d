@@ -9,6 +9,9 @@
     #define GUI_COUNT 3
     #define TEXTURE_1 "assets/gui/button/play_button.png"
     #define TEXTURE_2 "assets/gui/button/settings_button.png"
+    #define TEXTURE_3 "assets/gui/button/resume.png"
+    #define TEXTURE_4 "assets/gui/button/quit.png"
+    #define TEXTURE_5 "assets/gui/button/menu.png"
     #include "widgets/button.h"
     #include "widgets/frame.h"
 
@@ -34,6 +37,10 @@ typedef struct font_s {
 typedef struct texture_s {
     sfTexture *play_btn;
     sfTexture *settings_btn;
+    sfTexture *empty_button;
+    sfTexture *quit_btn;
+    sfTexture *resume_btn;
+    sfTexture *menu_btn;
 } texture_t;
 
 //Pause

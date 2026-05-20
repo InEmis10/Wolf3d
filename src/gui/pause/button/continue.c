@@ -46,7 +46,7 @@ static void init_player_button_data(game_t *game, button_t *continu)
     continu->init_sscale = continu->sscale;
     continu->color = sfTransparent;
     continu->visible = 1;
-    continu->texture = game->gui_tex->play_btn;
+    continu->texture = game->gui_tex->resume_btn;
     continu->sprite = sfSprite_create();
     continu->nav_hovered = false;
     sfSprite_setTexture(continu->sprite, continu->texture, sfTrue);

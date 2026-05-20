@@ -44,7 +44,7 @@ static void init_settings_button_data(game_t *game, button_t *left_game)
     left_game->init_sscale = left_game->sscale;
     left_game->color = sfTransparent;
     left_game->visible = 1;
-    left_game->texture = game->gui_tex->settings_btn;
+    left_game->texture = game->gui_tex->quit_btn;
     left_game->sprite = sfSprite_create();
     left_game->nav_hovered = false;
     sfSprite_setTexture(left_game->sprite, left_game->texture, sfTrue);

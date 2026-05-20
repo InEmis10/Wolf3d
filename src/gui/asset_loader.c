@@ -20,4 +20,7 @@ void load_gui_asset(game_t *game)
     game->gui_tex = gui_tex;
     gui_tex->play_btn = sfTexture_createFromFile(TEXTURE_1, NULL);
     gui_tex->settings_btn = sfTexture_createFromFile(TEXTURE_2, NULL);
+    gui_tex->resume_btn = sfTexture_createFromFile(TEXTURE_3, NULL);
+    gui_tex->quit_btn = sfTexture_createFromFile(TEXTURE_4, NULL);
+    gui_tex->menu_btn = sfTexture_createFromFile(TEXTURE_5, NULL);
 }

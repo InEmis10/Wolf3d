@@ -10,23 +10,23 @@
 static void f_btn_update(const game_t *game, frame_t *frame)
 {
     sfText *text = NULL;
-    button_t button;
+    button_t *button;
 
     if (!game || !frame)
         return;
     for (int i = 0; i < frame->button_count; i++) {
-        button = frame->buttons[i];
-        text = button.text;
-        if (!button.visible)
-            return;
+        button = &frame->buttons[i];
+        text = button->text;
+        if (!button->visible)
+            continue;
+        button_update(button, &frame->size,
+                &frame->pos);
         sfRenderWindow_drawRectangleShape(game->window,
-            button.rect, NULL);
-        button_update(&button, &frame->size,
-            &frame->pos);
+            button->rect, NULL);
+        if (button->texture)
+            sfRenderWindow_drawSprite(game->window, button->sprite, NULL);
         if (text)
             sfRenderWindow_drawText(game->window, text, NULL);
-        if (button.texture)
-            sfRenderWindow_drawSprite(game->window, button.sprite, NULL);
     }
 }
 

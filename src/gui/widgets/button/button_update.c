@@ -12,7 +12,7 @@ static void handle_btn_text_update(button_t *button)
     center_text_from_bounds(button->text, &bounds);
 }
 
-void btn_sprite_update(button_t *button, sfVector2f *pos, sfVector2f *size)
+static void btn_sprite_update(button_t *button, sfVector2f *pos, sfVector2f *size)
 {
     sfVector2u tex_size = {0};
 
@@ -47,7 +47,11 @@ void button_update(button_t *button, sfVector2f *parent_size,
     sfVector2f size = {0};
     sfVector2f pos = {0};
     sfVector2f origin = {0};
+    sfFloatRect bounds;
 
+    if (!button)
+        return;
+    bounds = sfRectangleShape_getGlobalBounds(button->rect);
     get_child_pos_scale(parent_size, &button->pscale, &pos);
     get_child_pos_offset(parent_pos, &pos, &button->poffset, &pos);
     get_child_size(parent_size, &button->sscale, &button->soffset, &size);
@@ -55,4 +59,6 @@ void button_update(button_t *button, sfVector2f *parent_size,
     rect_update(button, &pos, &size, &origin);
     handle_btn_text_update(button);
     btn_sprite_update(button, &pos, &size);
+    if (button->text)
+        center_text_from_bounds(button->text, &bounds);
 }
