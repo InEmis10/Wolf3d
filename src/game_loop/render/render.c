@@ -79,6 +79,8 @@ void draw_game(game_t *game)
     render_ctx_t *ctx = game->render_ctx;
     player_pos_t pos;
 
+    for (int x = 0; x < SCREEN_WIDTH; x++)
+        ctx->z_buffer[x] = 0.0;
     init_player_pos(&pos, game);
     draw_floor_and_ceiling(ctx, game);
     render_columns(ctx, game, &pos);
