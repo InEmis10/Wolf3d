@@ -60,10 +60,8 @@ void get_child_pos_offset(sfVector2f *parent_pos,
     sfVector2f *scaled_pos, sfVector2f *child_offset, sfVector2f *dest);
 void set_origin_from_size(sfVector2f *size, sfVector2f *factor,
     sfVector2f *dest);
-sfVector2f button_get_absolute_size(const button_t *btn, sfVector2u *win_s);
-sfVector2f button_get_absolute_position(const button_t *btn,
-    sfVector2i *win_s);
 void load_gui_asset(game_t *game);
-void scale_texture(sfTexture *tex, sfRectangleShape *rect, sfSprite *sprite);
-
+void scale_texture(sfTexture *tex, sfVector2f *size, sfSprite *sprite);
+sfVector2f get_absolute_value(sfVector2f offset,
+    sfVector2f scale, sfVector2u *win_s);
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_GUI_H
