@@ -7,20 +7,14 @@
 
 #include "gui.h"
 
-sfVector2f button_get_absolute_position(const button_t *btn, sfVector2i *win_s)
+sfVector2f get_absolute_value(sfVector2f offset,
+    sfVector2f scale, sfVector2u *win_s)
 {
-    sfVector2f pos;
+    sfVector2f value;
 
-    pos.x = btn->poffset.x + btn->pscale.x * (float)win_s->x;
-    pos.y = btn->poffset.y + btn->pscale.y * (float)win_s->y;
-    return pos;
-}
-
-sfVector2f button_get_absolute_size(const button_t *btn, sfVector2u *win_s)
-{
-    sfVector2f size;
-
-    size.x = btn->soffset.x + btn->sscale.x * (float)win_s->x;
-    size.y = btn->soffset.y + btn->sscale.y * (float)win_s->y;
-    return size;
+    if (!win_s)
+        return (sfVector2f){0, 0};
+    value.x = offset.x + scale.x * (float)win_s->x;
+    value.y = offset.y + scale.y * (float)win_s->y;
+    return value;
 }
