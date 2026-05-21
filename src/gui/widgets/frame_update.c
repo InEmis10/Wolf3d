@@ -20,7 +20,7 @@ static void f_btn_update(const game_t *game, frame_t *frame)
         if (!button->visible)
             continue;
         button_update(button, &frame->size,
-                &frame->pos);
+            &frame->pos);
         sfRenderWindow_drawRectangleShape(game->window,
             button->rect, NULL);
         if (button->texture)

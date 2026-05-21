@@ -16,7 +16,7 @@ void scale_texture(sfTexture *tex, sfVector2f *size, sfSprite *sprite)
     if (tex_size.x == 0 || tex_size.y == 0)
         return;
     sfSprite_setScale(sprite, (sfVector2f){
-        size->x / (float)tex_size.x,
-        size->y / (float)tex_size.y
+            size->x / (float)tex_size.x,
+            size->y / (float)tex_size.y
     });
 }
