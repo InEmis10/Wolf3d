@@ -43,7 +43,7 @@ void handle_key_pressed(game_t *game, sfEvent *event)
 {
     key_handler_t key_func = key_handlers[event->key.code];
 
-    if (key_func)
+    if (key_func && game->running)
         key_func(game);
 }
 
@@ -62,10 +62,11 @@ void event(game_t *game)
     event_handler_t evt_func = NULL;
 
     while (sfRenderWindow_pollEvent(game->window, &event)) {
-        gui_events_handle(game, event);
         evt_func = event_handlers[event.type];
-        if (!evt_func)
-            continue;
-        evt_func(game, &event);
+        if (evt_func && game->running) {
+            evt_func(game, &event);
+            return;
+        }
+        gui_events_handle(game, &event);
     }
 }
