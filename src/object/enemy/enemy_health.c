@@ -7,10 +7,20 @@
 
 #include "game.h"
 
-void remove_health_enemy(sprite_t *enemy, float dmg)
+static void remove_sprite(game_t *game, sprite_t *enemy)
+{
+    int idx = (int)(enemy - game->sprites);
+
+    if (idx < 0 || idx >= game->num_sprites)
+        return;
+    sfImage_destroy(game->sprites[idx].texture);
+    game->sprites[idx] = game->sprites[game->num_sprites - 1];
+    game->num_sprites--;
+}
+
+void remove_health_enemy(game_t *game, sprite_t *enemy, float dmg)
 {
     enemy->health -= dmg;
     if (enemy->health <= 0)
-        enemy->health = 0;
-    //enemy->state = ENEMY_DEAD
+        remove_sprite(game, enemy);
 }

@@ -65,5 +65,5 @@ void player_shoot_hitscan(game_t *game)
     wdef = &WEAPON_DEFS[widx];
     best = find_best_target(game, wdef);
     if (best >= 0)
-        remove_health_enemy(&game->sprites[best], wdef->damage);
+        remove_health_enemy(game, &game->sprites[best], wdef->damage);
 }

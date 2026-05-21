@@ -173,6 +173,6 @@ void stop_music(sfMusic *music);
 void play_music(sfMusic *music);
 
 void player_shoot_hitscan(game_t *game);
-void remove_health_enemy(sprite_t *enemy, float dmg);
+void remove_health_enemy(game_t *game, sprite_t *enemy, float dmg);
 
 #endif /* !GAME_H_ */
