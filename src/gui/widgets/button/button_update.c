@@ -1,4 +1,9 @@
-#include <stdio.h>
+/*
+** EPITECH PROJECT, 2026
+** BS_Wolf3d
+** File description:
+** button update
+*/
 #include "gui.h"
 #include "widgets/button.h"
 
@@ -12,7 +17,8 @@ static void handle_btn_text_update(button_t *button)
     center_text_from_bounds(button->text, &bounds);
 }
 
-static void btn_sprite_update(button_t *button, sfVector2f *pos, sfVector2f *size)
+static void btn_sprite_update(button_t *button, sfVector2f *pos,
+    sfVector2f *size)
 {
     sfVector2u tex_size = {0};
 
@@ -22,18 +28,18 @@ static void btn_sprite_update(button_t *button, sfVector2f *pos, sfVector2f *siz
     scale_texture(button->texture, size, button->sprite);
     tex_size = sfTexture_getSize(button->texture);
     sfSprite_setScale(button->sprite, (sfVector2f){
-        size->x / (float)tex_size.x,
-        size->y / (float)tex_size.y
+            size->x / (float)tex_size.x,
+            size->y / (float)tex_size.y
     });
-    sfSprite_setOrigin(button->sprite, (sfVector2f){
-        (float)tex_size.x / 2.0f,
-        (float)tex_size.y / 2.0f
+    sfSprite_setOrigin(button->sprite, (sfVector2f) {
+            (float)tex_size.x / 2.0f,
+            (float)tex_size.y / 2.0f
     });
     sfSprite_setPosition(button->sprite, *pos);
 }
 
 static void rect_update(button_t *button, sfVector2f *pos,
-sfVector2f *size, sfVector2f *origin)
+    sfVector2f *size, sfVector2f *origin)
 {
     sfRectangleShape_setFillColor(button->rect, button->color);
     sfRectangleShape_setPosition(button->rect, *pos);
