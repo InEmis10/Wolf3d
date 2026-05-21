@@ -108,7 +108,8 @@ COMMON_SRC += src/gui/mainmenu/set_up.c \
 ##PAUSE MENU
 COMMON_SRC += src/gui/pause/button/settings.c \
 	src/gui/pause/button/continue.c \
-	src/gui/pause/button/back_to_main.c
+	src/gui/pause/button/back_to_main.c \
+	src/gui/pause/keyboard_pause_menu.c
 
 ##PLAYER HEALTH
 COMMON_SRC += src/object/player/stats/health/set_health.c \
