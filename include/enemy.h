@@ -36,5 +36,10 @@ void update_enemy(sprite_t *enemy, game_t *game, float dt);
 void init_enemy_nav(void);
 void enemy_move_nav(sprite_t *enemy, sprite_nav_t *nav,
     game_t *game, float dt);
+void sync_anim(sprite_t *enemy, float dt);
+void enemy_shoot(sprite_t *enemy, player_t *player, float dt);
+float get_dist(sprite_t *enemy, player_t *player);
+void reset_walk_frame(sprite_t *enemy);
+void update_walk_frames(sprite_t *enemy, float dt);
 
 #endif /* !ENEMY_H_ */

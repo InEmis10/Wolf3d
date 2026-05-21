@@ -5,16 +5,19 @@
 ** game
 */
 
+#include <SFML/Graphics/Image.h>
+#include <SFML/System/Clock.h>
+#include <SFML/Audio.h>
+#include <SFML/Graphics/RenderWindow.h>
+#include <stdbool.h>
+#include "gui.h"
+#include "object/player.h"
+#include "default_values.h"
+#include "event.h"
+#include "enemy_anim.h"
+
 #ifndef GAME_H_
     #define GAME_H_
-    #include <SFML/Audio.h>
-    #include <SFML/Graphics/RenderWindow.h>
-    #include <SFML/System/Clock.h>
-    #include <stdbool.h>
-    #include "gui.h"
-    #include "object/player.h"
-    #include "default_values.h"
-    #include "event.h"
     #define MAP_WIDTH 20
     #define MAP_HEIGHT 20
     #define PLAYER_STEP 2
@@ -38,6 +41,7 @@
     #define FLASH_VISOR_TIME 20
 
 typedef enum {
+    ENEMY_DEAD,
     ENEMY_IDLE,
     ENEMY_CHASE,
     ENEMY_ATTACK,
@@ -55,6 +59,11 @@ typedef struct sprite_s {
     float shoot_cooldown;
     float health;
     float max_health;
+    walk_frames_t *walk_frames;
+    int walk_frame_index;
+    float walk_frame_timer;
+    enemy_anim_t anim;
+    sfIntRect sheet_rect;
 } sprite_t;
 
 typedef struct {
@@ -151,6 +160,9 @@ float get_delta_time(game_t *game);
 char **init_map(void);
 void free_map(char **map);
 bool is_wall(float x, float y, char **map);
+
+//Sprites
+int init_sprites(game_t *game);
 
 //Control
 void switch_weapon(game_t *game, sfEvent *event);

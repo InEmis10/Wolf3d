@@ -1,30 +1,14 @@
 /*
 ** EPITECH PROJECT, 2026
-** G-ING-210-BDX-2-1-wolf3d-1
+** BS_Wolf3d
 ** File description:
-** enemy_ai
+** enemy_ai - state machine
 */
 
 #include "game.h"
 #include "enemy.h"
+#include "enemy_anim.h"
 #include <math.h>
-
-static float get_dist(sprite_t *enemy, player_t *player)
-{
-    float dx = player->x - enemy->x;
-    float dy = player->y - enemy->y;
-
-    return sqrtf(dx * dx + dy * dy);
-}
-
-static void enemy_shoot(sprite_t *enemy, player_t *player, float dt)
-{
-    enemy->shoot_cooldown -= dt;
-    if (enemy->shoot_cooldown > 0)
-        return;
-    enemy->shoot_cooldown = SHOOT_COOLDOWN;
-    remove_health(player, 10.0f);
-}
 
 static void update_idle(sprite_t *enemy, float dist)
 {
@@ -60,10 +44,8 @@ static void update_attack(sprite_t *enemy, game_t *game, float dist, float dt)
     enemy_shoot(enemy, game->player, dt);
 }
 
-void update_enemy(sprite_t *enemy, game_t *game, float dt)
+static void dispatch_state(sprite_t *enemy, game_t *game, float dist, float dt)
 {
-    float dist = get_dist(enemy, game->player);
-
     switch (enemy->state) {
         case ENEMY_IDLE:
             update_idle(enemy, dist);
@@ -74,5 +56,21 @@ void update_enemy(sprite_t *enemy, game_t *game, float dt)
         case ENEMY_ATTACK:
             update_attack(enemy, game, dist, dt);
             break;
+        case ENEMY_DEAD:
+            break;
     }
+}
+
+void update_enemy(sprite_t *enemy, game_t *game, float dt)
+{
+    float dist;
+
+    if (enemy->state == ENEMY_DEAD || enemy->health <= 0.0f) {
+        enemy->state = ENEMY_DEAD;
+        sync_anim(enemy, dt);
+        return;
+    }
+    dist = get_dist(enemy, game->player);
+    dispatch_state(enemy, game, dist, dt);
+    sync_anim(enemy, dt);
 }

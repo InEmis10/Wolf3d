@@ -8,30 +8,55 @@
 #include "game.h"
 #include "render.h"
 
+static int is_display_valid(game_t *game)
+{
+    return game && game->render_ctx && game->window
+        && game->render_ctx->gun && game->render_ctx->gun->sprite;
+}
+
+static sfColor get_dot_color(game_t *game)
+{
+    if (game->shoot->hit_flash <= 0)
+        return sfWhite;
+    game->shoot->hit_flash--;
+    return sfRed;
+}
+
+static sfRectangleShape *create_dot(game_t *game)
+{
+    sfRectangleShape *dot;
+    sfColor color;
+
+    dot = sfRectangleShape_create();
+    color = get_dot_color(game);
+    sfRectangleShape_setSize(dot, (sfVector2f){5, 5});
+    sfRectangleShape_setPosition(dot, (sfVector2f){800 / 2, 600 / 2});
+    sfRectangleShape_setFillColor(dot, color);
+    sfRectangleShape_setOutlineColor(dot, color);
+    return dot;
+}
+
+static void draw_weapon_sprite(game_t *game)
+{
+    render_ctx_t *ctx;
+
+    ctx = game->render_ctx;
+    if (game->settings->weapon == 0)
+        sfRenderWindow_drawSprite(game->window, ctx->knife->sprite, NULL);
+    if (game->settings->weapon == 1)
+        sfRenderWindow_drawSprite(game->window, ctx->gun->sprite, NULL);
+}
+
 void display_weapon(game_t *game)
 {
-    render_ctx_t *ctx = game->render_ctx;
-    sfRectangleShape *dot = sfRectangleShape_create();
-    sfVector2f win_size = {800 / 2, 600 / 2};
-    sfColor dot_color = sfWhite;
+    sfRectangleShape *dot;
 
-    if (game->shoot->hit_flash > 0) {
-        dot_color = sfRed;
-        game->shoot->hit_flash--;
-    }
-    sfRectangleShape_setSize(dot, (sfVector2f){5, 5});
-    sfRectangleShape_setPosition(dot, win_size);
-    sfRectangleShape_setFillColor(dot, dot_color);
-    sfRectangleShape_setOutlineColor(dot, dot_color);
-    if (!game || !game->render_ctx || !game->window ||
-        !ctx->gun || !ctx->gun->sprite)
+    if (!is_display_valid(game))
         return;
+    dot = create_dot(game);
     if (game->running) {
         sfRenderWindow_drawRectangleShape(game->window, dot, NULL);
-        if (game->settings->weapon == 0)
-            sfRenderWindow_drawSprite(game->window, ctx->knife->sprite, NULL);
-        if (game->settings->weapon == 1)
-            sfRenderWindow_drawSprite(game->window, ctx->gun->sprite, NULL);
+        draw_weapon_sprite(game);
     }
     sfRectangleShape_destroy(dot);
 }

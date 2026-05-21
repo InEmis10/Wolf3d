@@ -12,7 +12,11 @@ LDFLAGS = -lm
 NAME = wolf3d
 
 COMMON_SRC = src/ai/enemy_ai.c \
-	src/ai/enemy_nav.c
+	src/ai/enemy_anim_sync.c \
+	src/ai/enemy_anim.c \
+	src/ai/enemy_move.c \
+	src/ai/enemy_nav.c \
+	src/ai/enemy_walk_frames.c
 
 COMMON_SRC += src/Astar/astar_ctx.c \
 	src/Astar/astar_heap.c \
@@ -76,9 +80,9 @@ COMMON_SRC += src/game_loop/event/pause_game.c \
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \
 	src/init/init_settings.c \
+	src/init/init_sprites.c \
 	src/init/init_player.c \
 	src/init/init_stats.c \
-# 	src/init/init_currency.c \
 
 COMMON_SRC += src/music/play_music.c
 

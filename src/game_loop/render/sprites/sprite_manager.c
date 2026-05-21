@@ -10,7 +10,7 @@
 #include "render.h"
 #include "sprite.h"
 
-static void init_sprites(int *order, double *dist, game_t *game,
+static void init_sprites_pos(int *order, double *dist, game_t *game,
     player_pos_t *pos)
 {
     int i;
@@ -60,7 +60,7 @@ void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos)
     n = game->num_sprites;
     order = malloc(sizeof(int) * n);
     dist = malloc(sizeof(double) * n);
-    init_sprites(order, dist, game, pos);
+    init_sprites_pos(order, dist, game, pos);
     sort_sprites(order, dist, n);
     render_sprites(&(render_sprites_t){ctx, game, pos, order});
     free(order);

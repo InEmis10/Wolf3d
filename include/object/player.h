@@ -4,10 +4,11 @@
 ** File description:
 ** player.h
 */
+#include "stdbool.h"
+#include <SFML/Graphics.h>
+
 #ifndef G_ING_210_BDX_2_1_WOLF3D_1_PLAYER_H
     #define G_ING_210_BDX_2_1_WOLF3D_1_PLAYER_H
-    #include "stdbool.h"
-    #include <SFML/Graphics.h>
 
     #define DEFAULT_MAX_ARMOR 0.0f
     #define DEFAULT_MAX_HEALTH 100.0f
