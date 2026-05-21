@@ -25,5 +25,6 @@ frame_t *create_render_pause(game_t *game);
 void back_button_init(game_t *game, const frame_t *pause_menu);
 void continue_button_init(game_t *game, const frame_t *pause_menu);
 void pause_settings_button_init(game_t *game, const frame_t *pause_menu);
+void pause_menu_event(game_t *game, sfEvent *event, frame_t *frame);
 
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_PAUSE_MENU_H
