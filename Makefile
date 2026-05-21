@@ -71,7 +71,7 @@ COMMON_SRC += src/game_loop/display.c \
 COMMON_SRC += src/game_loop/event/pause_game.c \
 	src/game_loop/event/light_on.c \
 	src/game_loop/event/close_window.c \
-	src/game_loop/event/earthquake.c 
+	src/game_loop/event/earthquake.c
 
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \
@@ -100,47 +100,47 @@ COMMON_SRC += src/gui/draw_gui.c \
 
 ##MAIN MENU
 COMMON_SRC += src/gui/mainmenu/set_up.c \
-			  src/gui/mainmenu/play_button.c \
-			  src/gui/mainmenu/keyboard_main_menu.c \
-			  src/gui/mainmenu/settings_button.c \
-			  src/gui/mainmenu/left_game.c
+	src/gui/mainmenu/play_button.c \
+	src/gui/mainmenu/keyboard_main_menu.c \
+	src/gui/mainmenu/settings_button.c \
+	src/gui/mainmenu/left_game.c
 
 ##PAUSE MENU
 COMMON_SRC += src/gui/pause/button/settings.c \
-			  src/gui/pause/button/continue.c \
-			  src/gui/pause/button/back_to_main.c
+	src/gui/pause/button/continue.c \
+	src/gui/pause/button/back_to_main.c
 
 ##PLAYER HEALTH
 COMMON_SRC += src/object/player/stats/health/set_health.c \
-			  src/object/player/stats/health/add_health.c \
-			  src/object/player/stats/health/remove_health.c \
-			  src/object/player/stats/health/set_max_health.c \
-			  src/object/player/stats/health/add_max_health.c \
-			  src/object/player/stats/health/remove_max_health.c
+	src/object/player/stats/health/add_health.c \
+	src/object/player/stats/health/remove_health.c \
+	src/object/player/stats/health/set_max_health.c \
+	src/object/player/stats/health/add_max_health.c \
+	src/object/player/stats/health/remove_max_health.c
 
 ##PLAYER ARMOR
 COMMON_SRC += src/object/player/stats/armor/set_armor.c \
-			  src/object/player/stats/armor/add_armor.c \
-			  src/object/player/stats/armor/remove_armor.c \
-			  src/object/player/stats/armor/set_max_armor.c \
-			  src/object/player/stats/armor/add_max_armor.c \
-			  src/object/player/stats/armor/remove_max_armor.c
+	src/object/player/stats/armor/add_armor.c \
+	src/object/player/stats/armor/remove_armor.c \
+	src/object/player/stats/armor/set_max_armor.c \
+	src/object/player/stats/armor/add_max_armor.c \
+	src/object/player/stats/armor/remove_max_armor.c
 
 ##PLAYER STAMINA
 COMMON_SRC += src/object/player/stats/stamina/set_stamina.c \
-			  src/object/player/stats/stamina/add_stamina.c \
-			  src/object/player/stats/stamina/remove_stamina.c \
-			  src/object/player/stats/stamina/set_max_stamina.c \
-			  src/object/player/stats/stamina/add_max_stamina.c \
-			  src/object/player/stats/stamina/remove_max_stamina.c
+	src/object/player/stats/stamina/add_stamina.c \
+	src/object/player/stats/stamina/remove_stamina.c \
+	src/object/player/stats/stamina/set_max_stamina.c \
+	src/object/player/stats/stamina/add_max_stamina.c \
+	src/object/player/stats/stamina/remove_max_stamina.c
 
 ##PLAYER WALKSPEED
 COMMON_SRC += src/object/player/stats/walkspeed/set_walkspeed.c \
-			  src/object/player/stats/walkspeed/add_walkspeed.c \
-			  src/object/player/stats/walkspeed/remove_walkspeed.c
+	src/object/player/stats/walkspeed/add_walkspeed.c \
+	src/object/player/stats/walkspeed/remove_walkspeed.c
 
 ##PLAYER SETTINGS
-COMMON_SRC += src/object/player/settings/set_sprint.c
+# COMMON_SRC += src/object/player/settings/set_sprint.c
 
 SRC = $(COMMON_SRC)
 SRC += src/main.c
