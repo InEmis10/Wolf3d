@@ -4,8 +4,6 @@
 ** File description:
 ** button event handler
 */
-#include <stdio.h>
-#include <stdlib.h>
 #include "game.h"
 #include "gui.h"
 
@@ -56,7 +54,7 @@ void free_button(button_t *button)
         sfRectangleShape_destroy(button->rect);
 }
 
-void handle_button_event(frame_t *frame, const sfEvent evt, game_t *game)
+void handle_button_event(frame_t *frame, const sfEvent *evt, game_t *game)
 {
     sfVector2i mouse_pos = sfMouse_getPosition((sfWindow *) game->window);
     button_t *button = NULL;
@@ -70,6 +68,6 @@ void handle_button_event(frame_t *frame, const sfEvent evt, game_t *game)
             &bounds, (float) mouse_pos.x, (float) mouse_pos.y);
         handle_on_enter(is_hover, button, frame);
         handle_on_leave(is_hover, button);
-        handle_on_click(is_hover, button, game, &evt);
+        handle_on_click(is_hover, button, game, evt);
     }
 }
