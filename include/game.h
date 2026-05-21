@@ -5,7 +5,6 @@
 ** game
 */
 
-
 #ifndef GAME_H_
     #define GAME_H_
     #include <SFML/Audio.h>
@@ -53,6 +52,8 @@ typedef struct sprite_s {
     int vMoveScreen;
     enemy_state_t state;
     float shoot_cooldown;
+    float health;
+    float max_health;
 } sprite_t;
 
 typedef struct {
@@ -170,5 +171,8 @@ void earthquake(game_t *game);
 
 void stop_music(sfMusic *music);
 void play_music(sfMusic *music);
+
+void player_shoot_hitscan(game_t *game);
+void remove_health_enemy(game_t *game, sprite_t *enemy, float dmg);
 
 #endif /* !GAME_H_ */
