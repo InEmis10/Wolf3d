@@ -134,10 +134,15 @@ COMMON_SRC += src/object/player/stats/stamina/set_stamina.c \
 	src/object/player/stats/stamina/add_max_stamina.c \
 	src/object/player/stats/stamina/remove_max_stamina.c
 
+COMMON_SRC += src/object/enemy/enemy_health.c \
+
 ##PLAYER WALKSPEED
 COMMON_SRC += src/object/player/stats/walkspeed/set_walkspeed.c \
 	src/object/player/stats/walkspeed/add_walkspeed.c \
 	src/object/player/stats/walkspeed/remove_walkspeed.c
+
+COMMON_SRC += src/object/weapons/hit_scan.c \
+	src/object/weapons/weapon_def.c
 
 ##PLAYER SETTINGS
 # COMMON_SRC += src/object/player/settings/set_sprint.c

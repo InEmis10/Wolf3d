@@ -50,6 +50,7 @@ void shoot(game_t *game, sfEvent *event)
     if (!game->shoot->cooldown) {
         game->shoot->shooting = true;
         game->shoot->dt_frames = 1000;
+        player_shoot_hitscan(game);
     }
 }
 
