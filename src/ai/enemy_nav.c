@@ -50,10 +50,10 @@ static vec2_t get_waypoint_vec(sprite_t *enemy, sprite_nav_t *nav)
     return v;
 }
 
-static void move_enemy(sprite_t *enemy, char **map, vec2_t v, float speed)
+static void move_enemy(sprite_t *enemy, char **map, vec2_t *v, float speed)
 {
-    float nx = enemy->x + (v.dx / v.dist) * speed;
-    float ny = enemy->y + (v.dy / v.dist) * speed;
+    float nx = enemy->x + (v->dx / v->dist) * speed;
+    float ny = enemy->y + (v->dy / v->dist) * speed;
 
     if (!is_wall(nx, enemy->y, map))
         enemy->x = nx;
@@ -79,5 +79,5 @@ void enemy_move_nav(sprite_t *enemy, sprite_nav_t *nav,
         nav->path.step++;
         return;
     }
-    move_enemy(enemy, game->map, v, speed);
+    move_enemy(enemy, game->map, &v, speed);
 }

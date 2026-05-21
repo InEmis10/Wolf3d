@@ -79,6 +79,9 @@ static void smooth_camera(game_t *game, float dt)
 
 void handle_idle_state(game_t *game, float dt)
 {
+    if (game->earthquake) {
+        update_move_effect(game, 30);
+    }
     damp_head_effect(game, dt);
     game->player->cam_back_target = 0.0f;
     update_cam_back(game, dt);
