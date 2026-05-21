@@ -23,11 +23,11 @@ void center_text_from_bounds(sfText *text, sfFloatRect *bounds)
         return;
     text_bounds = sfText_getLocalBounds(text);
     sfText_setOrigin(text, (sfVector2f){
-        text_bounds.left + text_bounds.width / 2.0f,
-        text_bounds.top + text_bounds.height / 2.0f
+            text_bounds.left + text_bounds.width / 2.0f,
+            text_bounds.top + text_bounds.height / 2.0f
     });
     sfText_setPosition(text, (sfVector2f){
-        bounds->left + bounds->width / 2.0f,
-        bounds->top + bounds->height / 2.0f
+            bounds->left + bounds->width / 2.0f,
+            bounds->top + bounds->height / 2.0f
     });
 }
