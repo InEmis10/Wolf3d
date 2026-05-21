@@ -49,8 +49,8 @@ int render_pause(game_t *game);
 //Globals
 int draw_gui(game_t *game);
 int init_gui(game_t *game);
-void handle_button_event(frame_t *frame, const sfEvent evt, game_t *game);
-void gui_events_handle(game_t *game, sfEvent event);
+void handle_button_event(frame_t *frame, const sfEvent *evt, game_t *game);
+void gui_events_handle(game_t *game, sfEvent *event);
 font_t *init_game_font(void);
 void free_game_font(font_t *font);
 
@@ -69,6 +69,6 @@ void set_origin_from_size(sfVector2f *size, sfVector2f *factor,
     sfVector2f *dest);
 void load_gui_asset(game_t *game);
 void scale_texture(sfTexture *tex, sfVector2f *size, sfSprite *sprite);
-sfVector2f get_absolute_value(sfVector2f offset,
-    sfVector2f scale, sfVector2u *win_s);
+sfVector2f get_absolute_value(sfVector2f *offset,
+    sfVector2f *scale, sfVector2u *win_s);
 #endif //G_ING_210_BDX_2_1_WOLF3D_1_GUI_H
