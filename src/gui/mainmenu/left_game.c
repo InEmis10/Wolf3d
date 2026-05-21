@@ -46,6 +46,7 @@ static void init_settings_button_data(game_t *game, button_t *left_game)
     left_game->visible = 1;
     left_game->texture = game->gui_tex->quit_btn;
     left_game->sprite = sfSprite_create();
+    sfSprite_setColor(left_game->sprite, sfRed);
     left_game->nav_hovered = false;
     sfSprite_setTexture(left_game->sprite, left_game->texture, sfTrue);
 }
@@ -59,7 +60,6 @@ void left_button_init(game_t *game, const frame_t *main_menu)
         return;
     left_game->rect = sfRectangleShape_create();
     sfRectangleShape_setOrigin(left_game->rect, origin);
-    sfRectangleShape_setFillColor(left_game->rect, sfGreen);
     left_game->on_click = open_settings;
     left_game->on_enter = on_enter;
     left_game->on_leave = on_leave;
