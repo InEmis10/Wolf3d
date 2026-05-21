@@ -64,6 +64,8 @@ void player_shoot_hitscan(game_t *game)
         return;
     wdef = &WEAPON_DEFS[widx];
     best = find_best_target(game, wdef);
-    if (best >= 0)
+    if (best >= 0) {
         remove_health_enemy(game, &game->sprites[best], wdef->damage);
+        game->shoot->hit_flash = FLASH_VISOR_TIME;
+    }
 }

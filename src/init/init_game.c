@@ -20,6 +20,7 @@ static int init_musics(game_t *game)
 
     if (!music)
         return EXIT_FAILURE;
+    sfMusic_setLoop(music, sfTrue);
     game->background_music = music;
     return EXIT_SUCCESS;
 }
@@ -58,6 +59,8 @@ static int init_sprites(game_t *game)
         .uDiv = 1, .vDiv = 1, .vMove = 0, .vMoveScreen = 0,
         .state = ENEMY_IDLE,
         .shoot_cooldown = 0.0f,
+        .health = 100.0f,
+        .max_health = 100.0f,
     };
     return EXIT_SUCCESS;
 }
@@ -68,6 +71,7 @@ static int init_shoot(game_t *game)
     if (!game->shoot)
         return EXIT_ERROR;
     game->shoot->cooldown = 2;
+    game->shoot->hit_flash = 0;
     return EXIT_SUCCESS;
 }
 

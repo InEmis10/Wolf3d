@@ -35,6 +35,7 @@
     #define JOY_MAX 10
     #define SETTINGS_SET_PATH "./.save/settings.wlf"
     #define PLAYER_SAVE_PATH "./.save/player/"
+    #define FLASH_VISOR_TIME 20
 
 typedef enum {
     ENEMY_IDLE,
@@ -107,6 +108,7 @@ typedef struct shoot_s {
     bool shooting;
     int dt_frames;
     int cooldown;
+    int hit_flash;
 } shoot_t;
 
 typedef struct map_s {
@@ -114,7 +116,6 @@ typedef struct map_s {
     size_t rows;
     char **map;
 } map_t;
-
 
 typedef struct game_s {
     player_t *player;
