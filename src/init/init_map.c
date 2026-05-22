@@ -45,7 +45,7 @@ static int fallback_map(map_t *map)
 {
     size_t cols = DEFAULT_MAP_WIDTH;
     size_t rows = DEFAULT_MAP_HEIGHT;
-    FILE *file = fopen("maps/map1.map", "w");
+    FILE *file = fopen(".save/maps/map1.map", "w");
 
     if (!file) {
         printf("Unable to create map file\n");
@@ -62,7 +62,7 @@ static int fallback_map(map_t *map)
 
 static int read_map(map_t *map)
 {
-    FILE *file = fopen("maps/map1.map", "r");
+    FILE *file = fopen(".save/maps/map1.map", "r");
     size_t len = 0;
     char *rows_s = NULL;
     char *cols_s = NULL;
@@ -95,7 +95,7 @@ map_t *init_map(void)
         map->map[i] = malloc(sizeof(char) * cols);
     map->rows = rows;
     map->cols = cols;
-    mkdir("maps", 0775);
+    mkdir(".save/maps", 0775);
     if (read_map(map))
         fallback_map(map);
     return map;
