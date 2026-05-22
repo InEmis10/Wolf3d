@@ -83,6 +83,7 @@ COMMON_SRC += src/init/init_game.c \
 	src/init/init_settings.c \
 	src/init/init_sprites.c \
 	src/init/init_player.c \
+	src/init/init_player_position.c \
 	src/init/init_stats.c \
 
 COMMON_SRC += src/music/play_music.c
@@ -101,7 +102,8 @@ COMMON_SRC += src/gui/draw_gui.c \
 	src/gui/widgets/frame_update.c \
 	src/gui/widgets/get_widgets_absolute.c \
 	src/gui/asset_loader.c \
-	src/gui/widgets/scale_texture.c
+	src/gui/widgets/scale_texture.c \
+	src/gui/mainmenu/set_fullscreen.c
 
 ##MAIN MENU
 COMMON_SRC += src/gui/mainmenu/set_up.c \

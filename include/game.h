@@ -107,7 +107,7 @@ typedef struct {
     weapon_t *knife;
     unsigned int tex_w;
     unsigned int tex_h;
-    double z_buffer[SCREEN_WIDTH];
+    double *z_buffer;
 } render_ctx_t;
 
 typedef struct draw_cell_params_s {
@@ -151,6 +151,7 @@ typedef struct game_s {
     texture_t *gui_tex;
     shoot_t *shoot;
     sfMusic *background_music;
+    sfView *game_view;
 } game_t;
 
 //core
@@ -158,10 +159,12 @@ void update(game_t *game, float dt);
 void display(game_t *game);
 void event(game_t *game);
 void game_loop(game_t *game);
-game_t *init_game(const char **argv);
+game_t *init_game(const char **argv, sfRenderWindow *window);
 void free_game(game_t *game);
 void free_gui_texture(texture_t *texture);
+void cleanup_render_ctx(render_ctx_t *ctx);
 float get_delta_time(game_t *game);
+void init_player_position(player_t *player, map_t *map);
 
 //Map
 map_t *init_map(game_t *game);
@@ -194,5 +197,6 @@ void play_music(sfMusic *music);
 
 void player_shoot_hitscan(game_t *game);
 void remove_health_enemy(game_t *game, sprite_t *enemy, float dmg);
+void set_fullscreen(game_t *game);
 
 #endif /* !GAME_H_ */

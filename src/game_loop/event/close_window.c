@@ -7,8 +7,9 @@
 #include "game.h"
 #include "include.h"
 
-void close_window(game_t *game)
+void close_window(game_t *game, sfEvent *event)
 {
+    (void)event;
     if (game && game->window) {
         game->running = false;
         sfRenderWindow_close(game->window);

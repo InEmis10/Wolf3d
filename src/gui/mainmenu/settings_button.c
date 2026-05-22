@@ -6,6 +6,7 @@
 */
 #include <stdio.h>
 #include "game.h"
+#include "gui.h"
 #include "gui/main_menu.h"
 #include "widgets/button.h"
 #include "widgets/frame.h"

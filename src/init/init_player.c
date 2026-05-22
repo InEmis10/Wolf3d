@@ -8,13 +8,6 @@
 #include "game.h"
 #include <stdlib.h>
 
-static void init_player_position(player_t *player, map_t *map)
-{
-    player->x = PLAYER_START_X;
-    player->y = PLAYER_START_Y;
-    while (is_wall(player->x, player->y, map));
-}
-
 static void init_player_direction(player_t *player)
 {
     player->dirX = 1;

@@ -30,7 +30,9 @@ static sfRectangleShape *create_dot(game_t *game)
     dot = sfRectangleShape_create();
     color = get_dot_color(game);
     sfRectangleShape_setSize(dot, (sfVector2f){5, 5});
-    sfRectangleShape_setPosition(dot, (sfVector2f){800 / 2, 600 / 2});
+    sfRectangleShape_setPosition(dot, (sfVector2f)
+        {game->settings->game_resolution.x / 2,
+            game->settings->game_resolution.y / 2});
     sfRectangleShape_setFillColor(dot, color);
     sfRectangleShape_setOutlineColor(dot, color);
     return dot;

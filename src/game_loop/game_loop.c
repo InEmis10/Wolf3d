@@ -11,7 +11,7 @@
 
 void game_loop(game_t *game)
 {
-    int old = SCREEN_WIDTH / 2;
+    int old = game->settings->game_resolution.x / 2;
 
     while (sfRenderWindow_isOpen(game->window)) {
         game->dt = get_delta_time(game);

@@ -33,7 +33,8 @@ static sfText *create_health_text(game_t *game, float hp)
     sfText_setFont(text, game->font->compacta);
     sfText_setString(text, buf);
     sfText_setCharacterSize(text, 28);
-    sfText_setPosition(text, (sfVector2f){16.0f, 560.0f});
+    sfText_setPosition(text, (sfVector2f){16.0f,
+            game->settings->game_resolution.y - 40});
     sfText_setColor(text, get_health_color(hp));
     return text;
 }

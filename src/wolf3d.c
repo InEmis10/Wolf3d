@@ -9,19 +9,25 @@
 #include "game.h"
 #include <SFML/Graphics/RenderWindow.h>
 
+static void fix_res(game_t *game)
+{
+    if (game->settings->game_resolution.x != SCREEN_WIDTH)
+        set_fullscreen(game);
+}
+
 int wolf3d(const int argc, const char **argv)
 {
     sfVideoMode mode = {SCREEN_WIDTH, SCREEN_HEIGHT, 32};
     sfRenderWindow *window = sfRenderWindow_create(mode, "Wolf3d",
         sfClose, NULL);
-    game_t *game = init_game(argv);
+    game_t *game = init_game(argv, window);
 
+    fix_res(game);
     (void)argc;
     if (!game || !game->player || !game->map || !game->settings || !window) {
         free_game(game);
         return EXIT_ERROR;
     }
-    game->window = window;
     play_music(game->background_music);
     game_loop(game);
     stop_music(game->background_music);

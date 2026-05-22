@@ -45,6 +45,7 @@ typedef struct texture_s {
 
 //Pause
 int render_pause(game_t *game);
+void display_settings(game_t *game);
 
 //Globals
 int draw_gui(game_t *game);

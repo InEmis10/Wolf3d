@@ -27,10 +27,16 @@ typedef struct {
     float planeY;
 } player_pos_t;
 
+typedef struct vect_s {
+    int x;
+    int y;
+} vect_t;
+
+
 typedef struct settings_s {
     bool fullscreen;
     float sens;
-    sfVector2i game_resolution;
+    vect_t game_resolution;
     int fps;
     float fov;
     size_t volume;

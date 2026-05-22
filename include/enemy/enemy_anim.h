@@ -28,8 +28,8 @@
     #define ENEMY_MAX_WALK_IMAGES 5
     #define ENEMY_MAX_SHOOT_IMAGES 2
 
-    #define SHOOT_FRAME_DURATION_0  1.8f
-    #define SHOOT_FRAME_DURATION_1  0.15f
+    #define SHOOT_FRAME_DURATION_0 1.8f
+    #define SHOOT_FRAME_DURATION_1 0.15f
 
 typedef enum {
     ANIM_IDLE = 0,

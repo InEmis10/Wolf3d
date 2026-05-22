@@ -19,7 +19,7 @@ player_settings_t *init_settings(void)
         settings->brightness = 50;
         settings->fov = FOV;
         settings->fps = FPS;
-        settings->fullscreen = sfFalse;
+        settings->fullscreen = false;
         settings->game_resolution.x = SCREEN_WIDTH;
         settings->game_resolution.y = SCREEN_HEIGHT;
         settings->sens = DEFAULT_SENS;

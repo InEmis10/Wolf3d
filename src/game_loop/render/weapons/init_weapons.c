@@ -44,7 +44,7 @@ int init_weapons(game_t *game)
     ctx->knife->sprite = create_sprite(weapons_assets[0], &area_k, 2.5, 2.5);
     if (!ctx->gun->sprite)
         return EXIT_ERROR;
-    win_size = (sfVector2u){800, 600};
+    win_size = sfRenderWindow_getSize(game->window);
     tex_size = sfTexture_getSize(sfSprite_getTexture(ctx->gun->sprite));
     sfSprite_setPosition(ctx->gun->sprite,
         (sfVector2f){win_size.x / 3 - 90, win_size.y - tex_size.y - 95});

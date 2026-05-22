@@ -29,7 +29,8 @@ int compute_tex(tex_compute_t *params)
     return 1;
 }
 
-void compute_proj(sprite_proj_t *p, player_pos_t *pos, sprite_t *sp)
+void compute_proj(sprite_proj_t *p, player_pos_t *pos,
+    sprite_t *sp, game_t *game)
 {
     double inv;
     double sx;
@@ -41,33 +42,37 @@ void compute_proj(sprite_proj_t *p, player_pos_t *pos, sprite_t *sp)
     sy = sp->y - pos->posY;
     tx = inv * (pos->dirY * sx - pos->dirX * sy);
     p->transform_y = inv * (-pos->planeY * sx + pos->planeX * sy);
-    p->screen_x = (int)((SCREEN_WIDTH / 2) * (1 + tx / p->transform_y));
+    p->screen_x = (int)((game->settings->game_resolution.x / 2) *
+        (1 + tx / p->transform_y));
 }
 
-static void compute_size_height(sprite_proj_t *p, sprite_t *sp, float sneak)
+static void compute_size_height(sprite_proj_t *p, sprite_t *sp,
+    float sneak, game_t *game)
 {
-    p->height = abs((int)(SCREEN_HEIGHT / p->transform_y));
+    p->height = abs((int)(game->settings->game_resolution.y / p->transform_y));
     p->width = p->height;
-    p->start_y = -p->height / 2 + SCREEN_HEIGHT / 2 + sp->vMoveScreen - sneak;
-    p->end_y = p->height / 2 + SCREEN_HEIGHT / 2 + sp->vMoveScreen - sneak;
+    p->start_y = -p->height / 2 + game->settings->game_resolution.y /
+        2 + sp->vMoveScreen - sneak;
+    p->end_y = p->height / 2 + game->settings->game_resolution.y /
+        2 + sp->vMoveScreen - sneak;
     if (p->start_y < 0)
         p->start_y = 0;
-    if (p->end_y >= SCREEN_HEIGHT)
-        p->end_y = SCREEN_HEIGHT - 1;
+    if (p->end_y >= game->settings->game_resolution.y)
+        p->end_y = game->settings->game_resolution.y - 1;
 }
 
-static void compute_size_width(sprite_proj_t *p)
+static void compute_size_width(sprite_proj_t *p, game_t *game)
 {
     p->start_x = -p->width / 2 + p->screen_x;
     p->end_x = p->width / 2 + p->screen_x;
     if (p->start_x < 0)
         p->start_x = 0;
-    if (p->end_x >= SCREEN_WIDTH)
-        p->end_x = SCREEN_WIDTH - 1;
+    if (p->end_x >= game->settings->game_resolution.x)
+        p->end_x = game->settings->game_resolution.x - 1;
 }
 
-void compute_size(sprite_proj_t *p, sprite_t *sp, float sneak)
+void compute_size(sprite_proj_t *p, sprite_t *sp, float sneak, game_t *game)
 {
-    compute_size_height(p, sp, sneak);
-    compute_size_width(p);
+    compute_size_height(p, sp, sneak, game);
+    compute_size_width(p, game);
 }

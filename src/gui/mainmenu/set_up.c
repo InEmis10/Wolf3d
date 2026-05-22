@@ -52,7 +52,8 @@ frame_t *create_render_main_menu(game_t *game)
     if (!main_menu)
         return NULL;
     main_menu->color = sfTransparent;
-    main_menu->size = (sfVector2f) {SCREEN_WIDTH, SCREEN_HEIGHT};
+    main_menu->size = (sfVector2f)
+    {game->settings->game_resolution.x, game->settings->game_resolution.y};
     main_menu->pos = (sfVector2f) {0, 0};
     main_menu->rect = sfRectangleShape_create();
     init_object(game, main_menu);

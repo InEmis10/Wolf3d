@@ -32,7 +32,8 @@ frame_t *create_render_pause(game_t *game)
     if (!pause_menu)
         return NULL;
     pause_menu->color = (sfColor) {0, 0, 0, 1};
-    pause_menu->size = (sfVector2f) {SCREEN_WIDTH, SCREEN_HEIGHT};
+    pause_menu->size = (sfVector2f)
+    {game->settings->game_resolution.x, game->settings->game_resolution.y};
     pause_menu->pos = (sfVector2f) {0, 0};
     pause_menu->rect = sfRectangleShape_create();
     sfRectangleShape_setOrigin(pause_menu->rect,

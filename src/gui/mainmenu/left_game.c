@@ -14,7 +14,7 @@ static void open_settings(game_t *game, button_t *left_game)
 {
     if (!game || !left_game)
         return;
-    close_window(game);
+    close_window(game, NULL);
 }
 
 static void on_enter(button_t *left_game)

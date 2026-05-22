@@ -30,11 +30,11 @@ static game_t *init_game_2(game_t *game)
     game->render_ctx = malloc(sizeof(render_ctx_t));
     if (!game->render_ctx)
         return NULL;
-    init_render_ctx(game->render_ctx);
-    game->render_ctx->gun = malloc(sizeof(*game->render_ctx->gun));
+    init_render_ctx(game->render_ctx, game);
+    game->render_ctx->gun = malloc(sizeof(weapon_t));
     if (!game->render_ctx->gun)
         return NULL;
-    game->render_ctx->knife = malloc(sizeof(*game->render_ctx->knife));
+    game->render_ctx->knife = malloc(sizeof(weapon_t));
     if (!game->render_ctx->knife)
         return NULL;
     init_weapons(game);
@@ -57,7 +57,7 @@ static int init_shoot(game_t *game)
     return EXIT_SUCCESS;
 }
 
-game_t *init_game(const char **argv)
+game_t *init_game(const char **argv, sfRenderWindow *window)
 {
     game_t *game = malloc(sizeof(game_t));
 
@@ -71,6 +71,7 @@ game_t *init_game(const char **argv)
     game->player = init_player(game->map);
     game->dt = 0.0f;
     game->earthquake = false;
+    game->window = window;
     game->shake = sfClock_create();
     if (init_sprites(game) == EXIT_ERROR || init_shoot(game) == EXIT_ERROR)
         return NULL;

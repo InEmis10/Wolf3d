@@ -128,6 +128,7 @@ map_t *init_map(game_t *game)
         map->map[i] = malloc(sizeof(char) * cols);
     map->rows = rows;
     map->cols = cols;
+    mkdir(".save", 0775);
     mkdir(".save/maps", 0775);
     if (read_map(map, game))
         fallback_map(map);

@@ -13,12 +13,13 @@
 
 // sprite_compute.c
 int compute_tex(tex_compute_t *params);
-void compute_proj(sprite_proj_t *p, player_pos_t *pos, sprite_t *sp);
-void compute_size(sprite_proj_t *p, sprite_t *sp, float sneak);
+void compute_proj(sprite_proj_t *p, player_pos_t *pos,
+    sprite_t *sp, game_t *game);
+void compute_size(sprite_proj_t *p, sprite_t *sp, float sneak, game_t *game);
 
 // sprite_draw.c
-int can_draw_sprite(render_ctx_t *ctx, sprite_proj_t *p, int x);
-void draw_sprite(sprite_render_t *params);
+int can_draw_sprite(render_ctx_t *ctx, sprite_proj_t *p, int x, game_t *game);
+void draw_sprite(sprite_render_t *params, game_t *game);
 
 // sprite_manager.c
 void draw_sprites(render_ctx_t *ctx, game_t *game, player_pos_t *pos);

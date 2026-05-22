@@ -27,7 +27,7 @@ static void init_ray_dirs(ray_dirs_t *rays, player_dir_t *dir)
     rays->rayDirY1 = dir->dirY + dir->planeY;
 }
 
-static float calc_row_dist(int y, int horizon)
+static float calc_row_dist(int y, int horizon, game_t *game)
 {
     int p;
     float rowDist;
@@ -35,20 +35,22 @@ static float calc_row_dist(int y, int horizon)
     p = y - horizon;
     if (p == 0)
         p = 1;
-    rowDist = (SCREEN_HEIGHT / 2.0f) / (float)p;
+    rowDist = (game->settings->game_resolution.y / 2.0f) / (float)p;
     if (rowDist < 0)
         rowDist = -rowDist;
     return rowDist;
 }
 
 static void init_floor_step(floor_step_t *step, ray_dirs_t *rays,
-    player_dir_t *dir, float rowDist)
+    player_dir_t *dir, game_t *game)
 {
-    step->rowDist = rowDist;
-    step->stepX = rowDist * (rays->rayDirX1 - rays->rayDirX0) / SCREEN_WIDTH;
-    step->stepY = rowDist * (rays->rayDirY1 - rays->rayDirY0) / SCREEN_WIDTH;
-    step->floorX = dir->posX + rowDist * rays->rayDirX0;
-    step->floorY = dir->posY + rowDist * rays->rayDirY0;
+    step->rowDist = dir->rowDist;
+    step->stepX = dir->rowDist * (rays->rayDirX1 - rays->rayDirX0) /
+        game->settings->game_resolution.x;
+    step->stepY = dir->rowDist * (rays->rayDirY1 - rays->rayDirY0) /
+        game->settings->game_resolution.y;
+    step->floorX = dir->posX + dir->rowDist * rays->rayDirX0;
+    step->floorY = dir->posY + dir->rowDist * rays->rayDirY0;
 }
 
 static float calc_shade(float rowDist, game_t *game)
@@ -79,7 +81,7 @@ static void apply_shade_to_color(sfColor *col, float shade)
     col->b = (sfUint8)(col->b * shade);
 }
 
-static void render_row(row_render_t *params)
+static void render_row(row_render_t *params, game_t *game)
 {
     int x;
     int tx;
@@ -87,7 +89,7 @@ static void render_row(row_render_t *params)
     sfColor col;
 
     x = 0;
-    while (x < SCREEN_WIDTH) {
+    while (x < game->settings->game_resolution.x) {
         tx = (int)(params->step->floorX * params->tex_w) & (params->tex_w - 1);
         ty = (int)(params->step->floorY * params->tex_h) & (params->tex_h - 1);
         params->step->floorX += params->step->stepX;
@@ -99,7 +101,7 @@ static void render_row(row_render_t *params)
     }
 }
 
-static void process_scanline(scanline_params_t *params)
+static void process_scanline(scanline_params_t *params, game_t *game)
 {
     int horizon;
     int is_floor;
@@ -107,14 +109,16 @@ static void process_scanline(scanline_params_t *params)
     floor_step_t step;
     float shade;
 
-    horizon = SCREEN_HEIGHT / 2 - (int)(params->game->player->sneak
+    horizon = game->settings->game_resolution.y / 2 -
+        (int)(params->game->player->sneak
         + params->game->player->head_move_effect);
     is_floor = params->y > horizon;
-    rowDist = calc_row_dist(params->y, horizon);
-    init_floor_step(&step, params->rays, params->dir, rowDist);
+    rowDist = calc_row_dist(params->y, horizon, game);
+    params->dir->rowDist = rowDist;
+    init_floor_step(&step, params->rays, params->dir, game);
     shade = calc_shade(rowDist, params->game);
     render_row(&(row_render_t){params->ctx, &step, params->tex_w,
-            params->tex_h, params->y, is_floor, shade});
+            params->tex_h, params->y, is_floor, shade}, game);
 }
 
 void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game)
@@ -130,9 +134,9 @@ void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game)
     tex_w = (int)sfImage_getSize(ctx->floor_tex).x;
     tex_h = (int)sfImage_getSize(ctx->floor_tex).y;
     y = 0;
-    while (y < SCREEN_HEIGHT) {
+    while (y < game->settings->game_resolution.y) {
         process_scanline(&(scanline_params_t){ctx, game, y, &dir, &rays,
-                tex_w, tex_h});
+                tex_w, tex_h}, game);
         y++;
     }
 }
