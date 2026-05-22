@@ -28,9 +28,8 @@
     #define ENEMY_MAX_WALK_IMAGES 5
     #define ENEMY_MAX_SHOOT_IMAGES 2
 
-    #define ENEMY_SHOOT_FRAME_INTERVAL 2.0f
-    #define SHOOT_FRAME_DURATION_0  2.5f
-    #define SHOOT_FRAME_DURATION_1  0.2f
+    #define SHOOT_FRAME_DURATION_0  1.8f
+    #define SHOOT_FRAME_DURATION_1  0.15f
 
 typedef enum {
     ANIM_IDLE = 0,
@@ -70,6 +69,6 @@ sfImage *get_walk_frame(walk_frames_t *wf, int frame_index);
 shoot_frames_t *load_shoot_frames(const char *folder);
 void free_shoot_frames(shoot_frames_t *sf);
 sfImage *get_shoot_frame(shoot_frames_t *sf);
-void update_shoot_frames(shoot_frames_t *sf, float dt);
+int update_shoot_frames(shoot_frames_t *sf, float dt);
 
 #endif /* !ENEMY_ANIM_H_ */

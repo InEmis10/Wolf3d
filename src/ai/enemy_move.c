@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** BS_Wolf3d
 ** File description:
-** enemy_move - movement, walk frames, shooting
+** enemy_move
 */
 
 #include "game.h"
@@ -53,12 +53,15 @@ static void handle_player_death(game_t *game)
 void enemy_shoot(sprite_t *enemy, game_t *game, float dt)
 {
     const enemy_def_t *def = &ENEMY_DEFS[enemy->enemy_type];
+    int fired;
 
-    enemy->shoot_cooldown -= dt;
-    if (enemy->shoot_cooldown <= 0) {
-        enemy->shoot_cooldown = def->shoot_cooldown;
-        remove_health(game->player, def->shoot_damage);
-        if (game->player->stats && game->player->stats->health <= 0.0f)
-            handle_player_death(game);
-    }
+    if (!enemy->shoot_frames || enemy->shoot_frames->count == 0)
+        return;
+    fired = update_shoot_frames(enemy->shoot_frames, dt);
+    enemy->texture = get_shoot_frame(enemy->shoot_frames);
+    if (!fired)
+        return;
+    remove_health(game->player, def->shoot_damage);
+    if (game->player->stats && game->player->stats->health <= 0.0f)
+        handle_player_death(game);
 }

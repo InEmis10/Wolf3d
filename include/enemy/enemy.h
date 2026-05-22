@@ -17,6 +17,7 @@
     #define STOP_RANGE 2.5f
     #define LOSE_RANGE 9.0f
     #define MAX_ENEMIES 5
+    #define SHOOT_COOLDOWN 2.0f
 
 typedef struct sprite_nav_s {
     astar_path_t path;

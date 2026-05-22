@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** BS_Wolf3d
 ** File description:
-** enemy_shoot_frames - load/update shoot animation frames
+** enemy_shoot_frames
 */
 
 #include "enemy/enemy_anim.h"
@@ -86,13 +86,18 @@ sfImage *get_shoot_frame(shoot_frames_t *sf)
     return sf->images[sf->current % sf->count];
 }
 
-void update_shoot_frames(shoot_frames_t *sf, float dt)
+int update_shoot_frames(shoot_frames_t *sf, float dt)
 {
+    int fired = 0;
+
     if (!sf || sf->count == 0)
-        return;
+        return 0;
     sf->timer += dt;
     if (sf->timer >= get_frame_duration(sf->current)) {
         sf->timer = 0.0f;
         sf->current = (sf->current + 1) % sf->count;
+        if (sf->current == 1)
+            fired = 1;
     }
+    return fired;
 }

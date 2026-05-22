@@ -6,7 +6,6 @@
 */
 
 #include "enemy/enemy_def.h"
-#include "enemy/enemy_anim.h"
 #include "enemy/enemy.h"
 
 const enemy_def_t ENEMY_DEFS[MAX_ENEMY_TYPES] = {
@@ -15,7 +14,7 @@ const enemy_def_t ENEMY_DEFS[MAX_ENEMY_TYPES] = {
         .asset_folder = "assets/sprite/enemy",
         .max_health = 100.0f,
         .shoot_damage = 10.0f,
-        .shoot_cooldown = ENEMY_SHOOT_FRAME_INTERVAL,
+        .shoot_cooldown = SHOOT_COOLDOWN,
         .move_speed = ENEMY_SPEED,
         .detect_range = DETECT_RANGE,
         .stop_range = STOP_RANGE,

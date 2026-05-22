@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** BS_Wolf3d
 ** File description:
-** enemy_anim_sync - animation state drive
+** enemy_anim_sync
 */
 
 #include "game.h"
@@ -21,24 +21,14 @@ static anim_state_t get_anim_target(int state)
     return map[state];
 }
 
-static void sync_shoot_frames(sprite_t *enemy, float dt)
-{
-    if (!enemy->shoot_frames || enemy->shoot_frames->count == 0)
-        return;
-    update_shoot_frames(enemy->shoot_frames, dt);
-    enemy->texture = get_shoot_frame(enemy->shoot_frames);
-}
-
 static void sync_anim_frames(sprite_t *enemy, float dt)
 {
     if (enemy->state == ENEMY_CHASE) {
         update_walk_frames(enemy, dt);
         return;
     }
-    if (enemy->state == ENEMY_ATTACK) {
-        sync_shoot_frames(enemy, dt);
+    if (enemy->state == ENEMY_ATTACK)
         return;
-    }
     reset_walk_frame(enemy);
     enemy_anim_get_rect(enemy->anim.state, enemy->anim.frame,
         &enemy->sheet_rect);
