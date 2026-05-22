@@ -57,7 +57,7 @@ static int init_shoot(game_t *game)
     return EXIT_SUCCESS;
 }
 
-game_t *init_game(char **argv)
+game_t *init_game(const char **argv)
 {
     game_t *game = malloc(sizeof(game_t));
 

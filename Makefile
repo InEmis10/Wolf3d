@@ -152,8 +152,9 @@ COMMON_SRC += src/object/player/stats/walkspeed/set_walkspeed.c \
 COMMON_SRC += src/object/weapons/hit_scan.c \
 	src/object/weapons/weapon_def.c
 
-##PLAYER SETTINGS
-# COMMON_SRC += src/object/player/settings/set_sprint.c
+COMMON_SRC += src/utils/check_env.c \
+	src/utils/my_strlen.c \
+	src/utils/my_strncmp.c
 
 SRC = $(COMMON_SRC)
 SRC += src/main.c

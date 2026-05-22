@@ -137,7 +137,7 @@ typedef struct game_s {
     map_t *map;
     sfClock *clock;
     sfClock *shake;
-    char **argv;
+    const char **argv;
     bool earthquake;
     sprite_t *sprites;
     int num_sprites;
@@ -158,7 +158,7 @@ void update(game_t *game, float dt);
 void display(game_t *game);
 void event(game_t *game);
 void game_loop(game_t *game);
-game_t *init_game(char **argv);
+game_t *init_game(const char **argv);
 void free_game(game_t *game);
 void free_gui_texture(texture_t *texture);
 float get_delta_time(game_t *game);

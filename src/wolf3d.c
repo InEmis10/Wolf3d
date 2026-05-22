@@ -9,7 +9,7 @@
 #include "game.h"
 #include <SFML/Graphics/RenderWindow.h>
 
-int wolf3d(int argc, char **argv)
+int wolf3d(const int argc, const char **argv)
 {
     sfVideoMode mode = {SCREEN_WIDTH, SCREEN_HEIGHT, 32};
     sfRenderWindow *window = sfRenderWindow_create(mode, "Wolf3d",
