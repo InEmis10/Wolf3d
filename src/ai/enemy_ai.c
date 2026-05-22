@@ -41,10 +41,11 @@ static void update_attack(sprite_t *enemy, game_t *game, float dist, float dt)
         enemy->state = ENEMY_CHASE;
         return;
     }
-    enemy_shoot(enemy, game->player, dt);
+    enemy_shoot(enemy, game, dt);
 }
 
-static void dispatch_state(sprite_t *enemy, game_t *game, float dist, float dt)
+static void dispatch_state(sprite_t *enemy, game_t *game, float dist,
+    float dt)
 {
     switch (enemy->state) {
         case ENEMY_IDLE:

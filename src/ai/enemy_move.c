@@ -42,17 +42,23 @@ void reset_walk_frame(sprite_t *enemy)
         enemy->texture = enemy->walk_frames->images[0];
 }
 
-void enemy_shoot(sprite_t *enemy, player_t *player, float dt)
+static void handle_player_death(game_t *game)
+{
+    game->running = false;
+    game->player->gui_id = GUI_MAIN_MENU;
+    if (game->player->stats)
+        game->player->stats->health = game->player->stats->max_health;
+}
+
+void enemy_shoot(sprite_t *enemy, game_t *game, float dt)
 {
     const enemy_def_t *def = &ENEMY_DEFS[enemy->enemy_type];
 
-    if (enemy->shoot_frames && enemy->shoot_frames->count > 0) {
-        update_shoot_frames(enemy->shoot_frames, dt);
-        enemy->texture = get_shoot_frame(enemy->shoot_frames);
-    }
     enemy->shoot_cooldown -= dt;
-    if (enemy->shoot_cooldown > 0)
-        return;
-    enemy->shoot_cooldown = def->shoot_cooldown;
-    remove_health(player, def->shoot_damage);
+    if (enemy->shoot_cooldown <= 0) {
+        enemy->shoot_cooldown = def->shoot_cooldown;
+        remove_health(game->player, def->shoot_damage);
+        if (game->player->stats && game->player->stats->health <= 0.0f)
+            handle_player_death(game);
+    }
 }

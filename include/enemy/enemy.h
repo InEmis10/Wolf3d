@@ -16,8 +16,7 @@
     #define DETECT_RANGE 6.0f
     #define STOP_RANGE 2.5f
     #define LOSE_RANGE 9.0f
-    #define SHOOT_COOLDOWN 1.2f
-    #define MAX_ENEMIES 64
+    #define MAX_ENEMIES 5
 
 typedef struct sprite_nav_s {
     astar_path_t path;
@@ -37,7 +36,7 @@ void init_enemy_nav(void);
 void enemy_move_nav(sprite_t *enemy, sprite_nav_t *nav,
     game_t *game, float dt);
 void sync_anim(sprite_t *enemy, float dt);
-void enemy_shoot(sprite_t *enemy, player_t *player, float dt);
+void enemy_shoot(sprite_t *enemy, game_t *game, float dt);
 float get_dist(sprite_t *enemy, player_t *player);
 void reset_walk_frame(sprite_t *enemy);
 void update_walk_frames(sprite_t *enemy, float dt);

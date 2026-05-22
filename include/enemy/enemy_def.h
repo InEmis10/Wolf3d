@@ -8,7 +8,7 @@
 #ifndef ENEMY_DEF_H_
     #define ENEMY_DEF_H_
 
-    #define MAX_ENEMY_TYPES 8
+    #define MAX_ENEMY_TYPES 2
 
 typedef struct {
     const char *name;

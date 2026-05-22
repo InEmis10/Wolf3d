@@ -54,24 +54,54 @@ static void init_player_states(player_t *player)
     player->gui_id = 1;
 }
 
+static int stats_are_valid(player_stat_t *stats)
+{
+    if (!stats)
+        return 0;
+    if (stats->max_health <= 0.0f || stats->health <= 0.0f)
+        return 0;
+    return 1;
+}
+
+static void init_player_common(player_t *player)
+{
+    init_player_direction(player);
+    init_player_camera(player);
+    init_player_effects(player);
+    init_player_cam_smooth(player);
+    init_player_states(player);
+}
+
+static void ensure_valid_stats(player_t *player)
+{
+    if (stats_are_valid(player->stats))
+        return;
+    free(player->stats);
+    player->stats = init_stats(player);
+}
+
+static player_t *init_fresh_player(map_t *map)
+{
+    player_t *player;
+
+    player = malloc(sizeof(player_t));
+    if (!player)
+        return NULL;
+    init_player_position(player, map);
+    player->stats = init_stats(player);
+    return player;
+}
+
 player_t *init_player(map_t *map)
 {
-    player_t *player = restore_player();
+    player_t *player;
 
-    if (!player) {
-        player = malloc(sizeof(player_t));
-        init_player_position(player, map);
-        init_player_direction(player);
-        init_player_camera(player);
-        init_player_effects(player);
-        init_player_cam_smooth(player);
-        init_stats(player);
-        init_player_states(player);
-    } else {
-        init_player_direction(player);
-        init_player_camera(player);
-        init_player_effects(player);
-        init_player_states(player);
-    }
+    player = restore_player();
+    if (!player)
+        player = init_fresh_player(map);
+    if (!player)
+        return NULL;
+    init_player_common(player);
+    ensure_valid_stats(player);
     return player;
 }
