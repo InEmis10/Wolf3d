@@ -9,7 +9,7 @@
 
 const weapon_def_t WEAPON_DEFS[MAX_WEAPON_TYPES] = {
     [0] = {.name = "knife", .max_range = 1.0f,
-        .damage = 35.0f, .hit_angle = 15.0f},
+        .damage = 50.0f, .hit_angle = 40.0f},
     [1] = {.name = "pistol", .max_range = 10.0f,
         .damage = 25.0f, .hit_angle = 5.0f},
 };

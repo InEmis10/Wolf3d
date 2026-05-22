@@ -29,9 +29,9 @@ static float get_dt(game_t *game)
 void earthquake(game_t *game)
 {
     if (game->earthquake && get_dt(game) >= 20.0f)
-        game->earthquake = rand() % 2;
+        game->earthquake = rand() % 4;
     if (get_dt(game) >= 40.0f && !game->earthquake) {
-        game->earthquake = rand() % 2;
+        game->earthquake = rand() % 4;
         reset_dt(game);
     }
 }
