@@ -9,7 +9,6 @@
 
 #ifndef G_ING_210_BDX_2_1_WOLF3D_1_PLAYER_H
     #define G_ING_210_BDX_2_1_WOLF3D_1_PLAYER_H
-
     #define DEFAULT_MAX_ARMOR 0.0f
     #define DEFAULT_MAX_HEALTH 100.0f
     #define DEFAULT_MAX_STAMINA 100.0f
@@ -95,9 +94,11 @@ typedef struct player_s {
     player_attribute_t *attributes;
 } player_t;
 
+typedef struct map_s map_t;
+
 //Init
 void free_player(player_t *player);
-player_t *init_player(void);
+player_t *init_player(map_t *map);
 player_stat_t *init_stats(player_t *player);
 
 //Mouvement

@@ -60,6 +60,25 @@ static int fallback_map(map_t *map)
     return EXIT_SUCCESS;
 }
 
+static int rerror(char *msg)
+{
+    printf("%s\n", msg);
+    return EXIT_ERROR;
+}
+
+static int line(map_t *map, int i, FILE *file)
+{
+    size_t j = 0;
+
+    for (; j < map->cols; j++) {
+        fread(&map->map[i][j], sizeof(char), 1, file);
+        map->map[i][j] -= '0';
+    }
+    if (j != map->cols)
+        return rerror("Incorrect size");
+    return EXIT_SUCCESS;
+}
+
 static int read_map(map_t *map)
 {
     FILE *file = fopen(".save/maps/map1.map", "r");
@@ -73,13 +92,13 @@ static int read_map(map_t *map)
     getline(&cols_s, &len, file);
     map->cols = atoi(cols_s);
     map->rows = atoi(rows_s);
-    for (size_t i = 0; i < map->rows; i++){
-        for (size_t j = 0; j < map->cols; j++) {
-            fread(&map->map[i][j], sizeof(char), 1, file);
-            map->map[i][j] -= '0';
-        }
+    for (len = 0; len < map->rows; len++){
+        if (line(map, len, file))
+            return EXIT_ERROR;
         fseek(file, 1, SEEK_CUR);
     }
+    if (len != map->cols)
+        return rerror("Incorrect size");
     fclose(file);
     return printf("Map restored\n") > 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

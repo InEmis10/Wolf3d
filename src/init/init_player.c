@@ -8,10 +8,11 @@
 #include "game.h"
 #include <stdlib.h>
 
-static void init_player_position(player_t *player)
+static void init_player_position(player_t *player, map_t *map)
 {
     player->x = PLAYER_START_X;
     player->y = PLAYER_START_Y;
+    while (is_wall(player->x, player->y, map));
 }
 
 static void init_player_direction(player_t *player)
@@ -53,13 +54,13 @@ static void init_player_states(player_t *player)
     player->gui_id = 1;
 }
 
-player_t *init_player(void)
+player_t *init_player(map_t *map)
 {
     player_t *player = restore_player();
 
     if (!player) {
         player = malloc(sizeof(player_t));
-        init_player_position(player);
+        init_player_position(player, map);
         init_player_direction(player);
         init_player_camera(player);
         init_player_effects(player);

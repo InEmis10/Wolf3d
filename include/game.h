@@ -126,6 +126,7 @@ typedef struct map_s {
     size_t cols;
     size_t rows;
     char **map;
+    size_t player_pos[2];
 } map_t;
 
 typedef struct game_s {

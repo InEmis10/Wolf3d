@@ -67,7 +67,7 @@ game_t *init_game(void)
     game->settings = init_settings();
     game->running = false;
     game->map = init_map();
-    game->player = init_player();
+    game->player = init_player(game->map);
     game->dt = 0.0f;
     game->earthquake = false;
     game->shake = sfClock_create();
