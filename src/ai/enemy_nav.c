@@ -35,7 +35,7 @@ static void repath(sprite_t *enemy, sprite_nav_t *nav, game_t *game)
     goal.y = (int)game->player->y;
     nav->path.len = 0;
     nav->path.step = 0;
-    astar(&start, &goal, game->map, &nav->path);
+    astar(&start, &goal, game, &nav->path);
 }
 
 static vec2_t get_waypoint_vec(sprite_t *enemy, sprite_nav_t *nav)
@@ -50,7 +50,7 @@ static vec2_t get_waypoint_vec(sprite_t *enemy, sprite_nav_t *nav)
     return v;
 }
 
-static void move_enemy(sprite_t *enemy, char **map, vec2_t *v, float speed)
+static void move_enemy(sprite_t *enemy, map_t *map, vec2_t *v, float speed)
 {
     float nx = enemy->x + (v->dx / v->dist) * speed;
     float ny = enemy->y + (v->dy / v->dist) * speed;

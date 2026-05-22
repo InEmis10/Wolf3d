@@ -23,7 +23,7 @@ static void display_case(game_t *game, size_t i, size_t j)
     p.ox = MINIMAP_MARGIN + (int)j * cell;
     p.oy = MINIMAP_MARGIN + (int)i * cell;
     p.cell = cell;
-    if (game->map[i][j] != 0)
+    if (game->map->map[i][j] != 0)
         color = sfColor_fromRGB(60, 60, 60);
     else
         color = sfColor_fromRGB(200, 200, 200);
@@ -37,9 +37,9 @@ static void draw_map_grid(game_t *game)
     size_t j;
 
     i = 0;
-    while (i < MAP_HEIGHT) {
+    while (i < game->map->rows) {
         j = 0;
-        while (j < MAP_WIDTH) {
+        while (j < game->map->cols) {
             display_case(game, i, j);
             j++;
         }

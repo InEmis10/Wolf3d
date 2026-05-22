@@ -10,9 +10,9 @@
 #include "game.h"
 #include <stdlib.h>
 
-static int node_index(int x, int y)
+static int node_index(int x, int y, game_t *game)
 {
-    return y * MAP_WIDTH + x;
+    return y * game->map->cols + x;
 }
 
 static void zero_array(int *arr, int size)
@@ -40,20 +40,20 @@ static void init_node(astar_node_t *n, int x, int y)
     n->parent = NULL;
 }
 
-void astar_init_nodes(astar_node_t *nodes)
+void astar_init_nodes(astar_node_t *nodes, game_t *game)
 {
-    int x;
-    int y;
+    size_t x;
+    size_t y;
 
-    for (y = 0; y < MAP_HEIGHT; y++) {
-        for (x = 0; x < MAP_WIDTH; x++)
-            init_node(&nodes[node_index(x, y)], x, y);
+    for (y = 0; y < game->map->rows; y++) {
+        for (x = 0; x < game->map->cols; x++)
+            init_node(&nodes[node_index(x, y, game)], x, y);
     }
 }
 
-int astar_alloc_ctx(astar_ctx_t *ctx)
+int astar_alloc_ctx(astar_ctx_t *ctx, game_t *game)
 {
-    int total = MAP_WIDTH * MAP_HEIGHT;
+    int total = game->map->cols * game->map->rows;
 
     ctx->nodes = malloc(total * sizeof(astar_node_t));
     ctx->heap = malloc(total * sizeof(astar_node_t *));

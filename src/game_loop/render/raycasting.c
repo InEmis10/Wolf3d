@@ -83,11 +83,11 @@ static void perform_dda_step(dda_t *dda, ray_t *ray)
         step_dda_y(dda, ray);
 }
 
-static int is_out_of_bounds(dda_t *dda)
+static int is_out_of_bounds(dda_t *dda, map_t *map)
 {
-    if (dda->mapX < 0 || dda->mapX >= MAP_WIDTH)
+    if (dda->mapX < 0 || dda->mapX >= (int)map->cols)
         return 1;
-    if (dda->mapY < 0 || dda->mapY >= MAP_HEIGHT)
+    if (dda->mapY < 0 || dda->mapY >= (int)map->rows)
         return 1;
     return 0;
 }
@@ -100,11 +100,11 @@ void perform_dda(dda_t *dda, ray_t *ray, game_t *game)
             break;
         }
         perform_dda_step(dda, ray);
-        if (is_out_of_bounds(dda)) {
+        if (is_out_of_bounds(dda, game->map)) {
             dda->hit = -1;
             break;
         }
-        if (game->map[dda->mapY][dda->mapX] > 0) {
+        if (game->map->map[dda->mapY][dda->mapX] > 0) {
             dda->hit = 1;
             break;
         }

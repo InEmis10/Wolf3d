@@ -8,9 +8,10 @@
 #include "game.h"
 #include <stdlib.h>
 
-void free_map(char **map)
+void free_map(map_t *map)
 {
-    for (size_t i = 0; i < MAP_HEIGHT; i++)
-        free(map[i]);
+    for (size_t i = 0; i < map->rows; i++)
+        free(map->map[i]);
+    free(map->map);
     free(map);
 }

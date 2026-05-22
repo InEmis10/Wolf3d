@@ -18,8 +18,10 @@
 
 #ifndef GAME_H_
     #define GAME_H_
-    #define MAP_WIDTH 20
-    #define MAP_HEIGHT 20
+    #define MAX_MAP_WIDTH 200
+    #define MAX_MAP_HEIGHT 200
+    #define DEFAULT_MAP_WIDTH 20
+    #define DEFAULT_MAP_HEIGHT 20
     #define PLAYER_STEP 2
     #define CAMERA_ROT_SPEED 3
     #define BORDER_SIZE 1.4
@@ -128,7 +130,7 @@ typedef struct map_s {
 
 typedef struct game_s {
     player_t *player;
-    char **map;
+    map_t *map;
     sfClock *clock;
     sfClock *shake;
     bool earthquake;
@@ -157,9 +159,9 @@ void free_gui_texture(texture_t *texture);
 float get_delta_time(game_t *game);
 
 //Map
-char **init_map(void);
-void free_map(char **map);
-bool is_wall(float x, float y, char **map);
+map_t *init_map(void);
+void free_map(map_t *map);
+bool is_wall(float x, float y, map_t *map);
 
 //Sprites
 int init_sprites(game_t *game);
