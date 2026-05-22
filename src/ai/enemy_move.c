@@ -6,7 +6,8 @@
 */
 
 #include "game.h"
-#include "enemy.h"
+#include "enemy/enemy.h"
+#include "enemy/enemy_def.h"
 #include <math.h>
 
 float get_dist(sprite_t *enemy, player_t *player)
@@ -43,9 +44,15 @@ void reset_walk_frame(sprite_t *enemy)
 
 void enemy_shoot(sprite_t *enemy, player_t *player, float dt)
 {
+    const enemy_def_t *def = &ENEMY_DEFS[enemy->enemy_type];
+
+    if (enemy->shoot_frames && enemy->shoot_frames->count > 0) {
+        update_shoot_frames(enemy->shoot_frames, dt);
+        enemy->texture = get_shoot_frame(enemy->shoot_frames);
+    }
     enemy->shoot_cooldown -= dt;
     if (enemy->shoot_cooldown > 0)
         return;
-    enemy->shoot_cooldown = SHOOT_COOLDOWN;
-    remove_health(player, 10.0f);
+    enemy->shoot_cooldown = def->shoot_cooldown;
+    remove_health(player, def->shoot_damage);
 }

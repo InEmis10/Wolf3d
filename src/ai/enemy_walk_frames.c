@@ -5,7 +5,7 @@
 ** enemy_walk_frames
 */
 
-#include "enemy_anim.h"
+#include "enemy/enemy_anim.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

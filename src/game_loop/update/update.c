@@ -6,7 +6,7 @@
 */
 
 #include "game.h"
-#include "enemy.h"
+#include "enemy/enemy.h"
 
 static void update_enemies(game_t *game, float dt)
 {

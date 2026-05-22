@@ -5,7 +5,7 @@
 ** enemy_anim implementation
 */
 
-#include "enemy_anim.h"
+#include "enemy/enemy_anim.h"
 
 static int get_frame_count(anim_state_t state)
 {

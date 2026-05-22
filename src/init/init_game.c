@@ -6,7 +6,7 @@
 */
 
 #include "game.h"
-#include "enemy.h"
+#include "enemy/enemy.h"
 #include <SFML/Graphics.h>
 #include <stdlib.h>
 #include "include.h"

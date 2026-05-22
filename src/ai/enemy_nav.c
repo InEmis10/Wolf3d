@@ -6,7 +6,7 @@
 */
 
 #include "game.h"
-#include "enemy.h"
+#include "enemy/enemy.h"
 #include "astar.h"
 #include <math.h>
 #include <stdio.h>

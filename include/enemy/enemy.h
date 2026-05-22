@@ -11,7 +11,7 @@
 #ifndef ENEMY_H_
     #define ENEMY_H_
     #define ENEMY_REPATH_INTERVAL 0.5f
-    #define ENEMY_SPEED 1.0f
+    #define ENEMY_SPEED 1.5f
     #define WAYPOINT_RADIUS 0.3f
     #define DETECT_RANGE 6.0f
     #define STOP_RANGE 2.5f

@@ -16,6 +16,7 @@ COMMON_SRC = src/ai/enemy_ai.c \
 	src/ai/enemy_anim.c \
 	src/ai/enemy_move.c \
 	src/ai/enemy_nav.c \
+	src/ai/enemy_shoot_frames.c \
 	src/ai/enemy_walk_frames.c
 
 COMMON_SRC += src/Astar/astar_ctx.c \
@@ -115,6 +116,10 @@ COMMON_SRC += src/gui/pause/button/settings.c \
 	src/gui/pause/button/back_to_main.c \
 	src/gui/pause/keyboard_pause_menu.c
 
+
+COMMON_SRC += src/object/enemy/enemy_health.c \
+	src/object/enemy/enemy_def.c
+
 ##PLAYER HEALTH
 COMMON_SRC += src/object/player/stats/health/set_health.c \
 	src/object/player/stats/health/add_health.c \
@@ -138,8 +143,6 @@ COMMON_SRC += src/object/player/stats/stamina/set_stamina.c \
 	src/object/player/stats/stamina/set_max_stamina.c \
 	src/object/player/stats/stamina/add_max_stamina.c \
 	src/object/player/stats/stamina/remove_max_stamina.c
-
-COMMON_SRC += src/object/enemy/enemy_health.c \
 
 ##PLAYER WALKSPEED
 COMMON_SRC += src/object/player/stats/walkspeed/set_walkspeed.c \

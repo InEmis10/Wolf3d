@@ -26,6 +26,11 @@
     #define ENEMY_DEATH_FPS 6.0f
 
     #define ENEMY_MAX_WALK_IMAGES 5
+    #define ENEMY_MAX_SHOOT_IMAGES 2
+
+    #define ENEMY_SHOOT_FRAME_INTERVAL 2.0f
+    #define SHOOT_FRAME_DURATION_0  2.5f
+    #define SHOOT_FRAME_DURATION_1  0.2f
 
 typedef enum {
     ANIM_IDLE = 0,
@@ -47,6 +52,13 @@ typedef struct walk_frames_s {
     int count;
 } walk_frames_t;
 
+typedef struct shoot_frames_s {
+    sfImage *images[ENEMY_MAX_SHOOT_IMAGES];
+    int count;
+    int current;
+    float timer;
+} shoot_frames_t;
+
 int enemy_anim_get_rect(anim_state_t state, int frame, sfIntRect *rect);
 void enemy_anim_update(enemy_anim_t *anim, float dt);
 int enemy_anim_set_state(enemy_anim_t *anim, anim_state_t new_state);
@@ -54,5 +66,10 @@ int enemy_anim_set_state(enemy_anim_t *anim, anim_state_t new_state);
 walk_frames_t *load_walk_frames(const char *folder);
 void free_walk_frames(walk_frames_t *wf);
 sfImage *get_walk_frame(walk_frames_t *wf, int frame_index);
+
+shoot_frames_t *load_shoot_frames(const char *folder);
+void free_shoot_frames(shoot_frames_t *sf);
+sfImage *get_shoot_frame(shoot_frames_t *sf);
+void update_shoot_frames(shoot_frames_t *sf, float dt);
 
 #endif /* !ENEMY_ANIM_H_ */

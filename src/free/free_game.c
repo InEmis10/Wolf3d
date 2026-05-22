@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include "gui.h"
 #include "render.h"
+#include "enemy/enemy_anim.h"
 
 static void destroy_images(game_t *game)
 {
@@ -21,8 +22,10 @@ static void destroy_images(game_t *game)
     if (!game || game->num_sprites <= 0 || !game->sprites)
         return;
     while (i < game->num_sprites) {
-        if (game->sprites[i].texture)
-            sfImage_destroy(game->sprites[i].texture);
+        if (game->sprites[i].walk_frames)
+            free_walk_frames(game->sprites[i].walk_frames);
+        if (game->sprites[i].shoot_frames)
+            free_shoot_frames(game->sprites[i].shoot_frames);
         i++;
     }
     free(game->sprites);

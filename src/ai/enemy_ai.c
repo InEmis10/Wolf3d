@@ -6,8 +6,8 @@
 */
 
 #include "game.h"
-#include "enemy.h"
-#include "enemy_anim.h"
+#include "enemy/enemy.h"
+#include "enemy/enemy_anim.h"
 #include <math.h>
 
 static void update_idle(sprite_t *enemy, float dist)

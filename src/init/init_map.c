@@ -13,8 +13,8 @@
 
 static void set_value(char **map, const size_t i, const size_t j)
 {
-    if (i == 0 || i == DEFAULT_MAP_HEIGHT - 1 ||
-        j == 0 || j == DEFAULT_MAP_WIDTH - 1)
+    if (i == 0 || i == DEFAULT_MAP_HEIGHT - 1
+        || j == 0 || j == DEFAULT_MAP_WIDTH - 1)
         map[i][j] = 1;
     else
         map[i][j] = 0;

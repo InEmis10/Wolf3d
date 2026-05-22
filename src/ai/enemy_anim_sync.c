@@ -6,8 +6,8 @@
 */
 
 #include "game.h"
-#include "enemy.h"
-#include "enemy_anim.h"
+#include "enemy/enemy.h"
+#include "enemy/enemy_anim.h"
 
 static anim_state_t get_anim_target(int state)
 {
@@ -21,10 +21,22 @@ static anim_state_t get_anim_target(int state)
     return map[state];
 }
 
+static void sync_shoot_frames(sprite_t *enemy, float dt)
+{
+    if (!enemy->shoot_frames || enemy->shoot_frames->count == 0)
+        return;
+    update_shoot_frames(enemy->shoot_frames, dt);
+    enemy->texture = get_shoot_frame(enemy->shoot_frames);
+}
+
 static void sync_anim_frames(sprite_t *enemy, float dt)
 {
     if (enemy->state == ENEMY_CHASE) {
         update_walk_frames(enemy, dt);
+        return;
+    }
+    if (enemy->state == ENEMY_ATTACK) {
+        sync_shoot_frames(enemy, dt);
         return;
     }
     reset_walk_frame(enemy);

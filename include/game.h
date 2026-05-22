@@ -14,7 +14,8 @@
 #include "object/player.h"
 #include "default_values.h"
 #include "event.h"
-#include "enemy_anim.h"
+#include "enemy/enemy_anim.h"
+#include "enemy/enemy_def.h"
 
 #ifndef GAME_H_
     #define GAME_H_
@@ -64,6 +65,8 @@ typedef struct sprite_s {
     walk_frames_t *walk_frames;
     int walk_frame_index;
     float walk_frame_timer;
+    shoot_frames_t *shoot_frames;
+    int enemy_type;
     enemy_anim_t anim;
     sfIntRect sheet_rect;
 } sprite_t;
