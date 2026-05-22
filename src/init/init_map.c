@@ -13,7 +13,8 @@
 
 static void set_value(char **map, const size_t i, const size_t j)
 {
-    if (i == 0 || i == DEFAULT_MAP_HEIGHT - 1 || j == 0 || j == DEFAULT_MAP_WIDTH - 1)
+    if (i == 0 || i == DEFAULT_MAP_HEIGHT - 1 ||
+        j == 0 || j == DEFAULT_MAP_WIDTH - 1)
         map[i][j] = 1;
     else
         map[i][j] = 0;
@@ -79,14 +80,27 @@ static int line(map_t *map, int i, FILE *file)
     return EXIT_SUCCESS;
 }
 
-static int read_map(map_t *map)
+static int check_file(game_t *game, FILE *file)
+{
+    for (int i = 0; game->argv[i] && game->argv[i]; i++)
+        if (!strcmp(game->argv[i], "-m")){
+            fclose(file);
+            file = fopen(game->argv[i + 1], "r");
+            printf("Map loaded : %s\n", game->argv[i + 1]);
+        }
+    if (!file)
+        return EXIT_ERROR;
+    return EXIT_SUCCESS;
+}
+
+static int read_map(map_t *map, game_t *game)
 {
     FILE *file = fopen(".save/maps/map1.map", "r");
     size_t len = 0;
     char *rows_s = NULL;
     char *cols_s = NULL;
 
-    if (!map->map || !file)
+    if (!map->map || !file || check_file(game, file))
         return printf("Unable to restore map\n") > 0 ? EXIT_FAILURE : 84;
     getline(&rows_s, &len, file);
     getline(&cols_s, &len, file);
@@ -103,7 +117,7 @@ static int read_map(map_t *map)
     return printf("Map restored\n") > 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
 
-map_t *init_map(void)
+map_t *init_map(game_t *game)
 {
     size_t rows = MAX_MAP_HEIGHT;
     size_t cols = MAX_MAP_WIDTH;
@@ -115,7 +129,7 @@ map_t *init_map(void)
     map->rows = rows;
     map->cols = cols;
     mkdir(".save/maps", 0775);
-    if (read_map(map))
+    if (read_map(map, game))
         fallback_map(map);
     return map;
 }

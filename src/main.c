@@ -7,7 +7,7 @@
 
 #include "include.h"
 
-int main(void)
+int main(int argc, char **argv)
 {
-    return wolf3d();
+    return wolf3d(argc, argv);
 }

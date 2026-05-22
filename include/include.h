@@ -12,6 +12,6 @@
     #define EXIT_ERROR 84
     #define EXIT_SUCCESS 0
 
-int wolf3d(void);
+int wolf3d(int argc, char **argv);
 
 #endif /* !INCLUDE_H_ */

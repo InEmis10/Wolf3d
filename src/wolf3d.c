@@ -9,13 +9,14 @@
 #include "game.h"
 #include <SFML/Graphics/RenderWindow.h>
 
-int wolf3d(void)
+int wolf3d(int argc, char **argv)
 {
     sfVideoMode mode = {SCREEN_WIDTH, SCREEN_HEIGHT, 32};
     sfRenderWindow *window = sfRenderWindow_create(mode, "Wolf3d",
         sfClose, NULL);
-    game_t *game = init_game();
+    game_t *game = init_game(argv);
 
+    (void)argc;
     if (!game || !game->player || !game->map || !game->settings || !window) {
         free_game(game);
         return EXIT_ERROR;

@@ -57,7 +57,7 @@ static int init_shoot(game_t *game)
     return EXIT_SUCCESS;
 }
 
-game_t *init_game(void)
+game_t *init_game(char **argv)
 {
     game_t *game = malloc(sizeof(game_t));
 
@@ -66,7 +66,8 @@ game_t *init_game(void)
     game->clock = sfClock_create();
     game->settings = init_settings();
     game->running = false;
-    game->map = init_map();
+    game->argv = argv;
+    game->map = init_map(game);
     game->player = init_player(game->map);
     game->dt = 0.0f;
     game->earthquake = false;
