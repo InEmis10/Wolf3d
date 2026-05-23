@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** G-ING-210-BDX-2-1-wolf3d-1
+** File description:
+** rounded_rect
+*/
+
 #ifndef G_ING_210_BDX_2_1_WOLF3D_1_ROUNDED_RECT_H
     #define G_ING_210_BDX_2_1_WOLF3D_1_ROUNDED_RECT_H
     #include <SFML/Graphics.h>

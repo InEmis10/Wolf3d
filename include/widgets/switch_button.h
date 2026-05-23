@@ -1,3 +1,12 @@
+/*
+** EPITECH PROJECT, 2026
+** G-ING-210-BDX-2-1-wolf3d-1
+** File description:
+** switch_button
+*/
+
+#include "game.h"
+
 #ifndef G_ING_210_BDX_2_1_WOLF3D_1_SWITCH_BUTTON_H
     #define G_ING_210_BDX_2_1_WOLF3D_1_SWITCH_BUTTON_H
     #include "SFML/Graphics.h"
