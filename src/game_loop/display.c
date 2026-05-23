@@ -10,6 +10,7 @@
 #include "game.h"
 #include "render.h"
 #include "object/player.h"
+#include "weapon_def.h"
 
 static sfColor get_health_color(float hp)
 {
@@ -80,10 +81,14 @@ static void draw_reload_hint(game_t *game)
 static void draw_ammo(game_t *game)
 {
     player_stat_t *stats;
+    const weapon_def_t *wdef;
 
     if (!game->player || !game->player->stats)
         return;
     stats = game->player->stats;
+    wdef = &WEAPON_DEFS[game->settings->weapon];
+    if (!wdef->needs_reload)
+        return;
     draw_bullet_icons(game, stats->mag);
     draw_total_ammo(game, stats->ammo);
     if (stats->mag <= 0)

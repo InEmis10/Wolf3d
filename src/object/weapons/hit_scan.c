@@ -64,10 +64,12 @@ void player_shoot_hitscan(game_t *game)
         return;
     if (!game->player || !game->player->stats)
         return;
-    if (game->player->stats->mag <= 0)
-        return;
-    game->player->stats->mag--;
     wdef = &WEAPON_DEFS[widx];
+    if (wdef->needs_reload) {
+        if (game->player->stats->mag <= 0)
+            return;
+        game->player->stats->mag--;
+    }
     best = find_best_target(game, wdef);
     if (best >= 0) {
         remove_health_enemy(game, &game->sprites[best], wdef->damage);
