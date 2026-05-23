@@ -7,13 +7,18 @@
 
 #include "game.h"
 #include "object/player.h"
+#include "weapon_def.h"
 
 void reload_weapon(game_t *game)
 {
     player_stat_t *stats = NULL;
+    const weapon_def_t *wdef = NULL;
     int needed;
 
     if (!game || !game->player || !game->player->stats)
+        return;
+    wdef = &WEAPON_DEFS[game->settings->weapon];
+    if (!wdef->needs_reload)
         return;
     stats = game->player->stats;
     if (stats->mag == DEFAULT_MAG_SIZE)

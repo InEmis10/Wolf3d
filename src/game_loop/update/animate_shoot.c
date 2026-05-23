@@ -8,7 +8,7 @@
 #include "game.h"
 #include "object/player.h"
 #include <stdio.h>
-
+#include "weapon_def.h"
 
 void move_rect(sfIntRect *rect, int offset, int max_value, game_t *game)
 {
@@ -55,10 +55,13 @@ void animate_shoot(game_t *game)
 
 void shoot(game_t *game, sfEvent *event)
 {
+    const weapon_def_t *wdef = NULL;
+
     (void)event;
     if (!game || !game->player || !game->player->stats)
         return;
-    if (game->player->stats->mag <= 0)
+    wdef = &WEAPON_DEFS[game->settings->weapon];
+    if (wdef->needs_reload && game->player->stats->mag <= 0)
         return;
     if (!game->shoot->cooldown) {
         game->shoot->shooting = true;
