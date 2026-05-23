@@ -25,6 +25,8 @@ static player_stat_t *init_default_stats(player_t *player)
     stats->armor = stats->max_armor;
     stats->health = stats->max_health;
     stats->stamina = stats->max_stamina;
+    stats->ammo = DEFAULT_MAX_AMMO;
+    stats->mag = DEFAULT_MAG_SIZE;
     return stats;
 }
 

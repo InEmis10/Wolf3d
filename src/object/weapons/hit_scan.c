@@ -62,6 +62,11 @@ void player_shoot_hitscan(game_t *game)
 
     if (widx >= MAX_WEAPON_TYPES)
         return;
+    if (!game->player || !game->player->stats)
+        return;
+    if (game->player->stats->mag <= 0)
+        return;
+    game->player->stats->mag--;
     wdef = &WEAPON_DEFS[widx];
     best = find_best_target(game, wdef);
     if (best >= 0) {

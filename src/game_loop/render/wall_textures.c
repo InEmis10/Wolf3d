@@ -47,9 +47,6 @@ static void load_entry(wall_texture_registry_t *reg, int i)
         (unsigned)sfImage_getSize(reg->entries[i].image).x;
     reg->entries[i].tex_h =
         (unsigned)sfImage_getSize(reg->entries[i].image).y;
-    printf("[wall_textures] wall type %d: %s (%ux%u)\n",
-        reg->entries[i].wall_type, reg->entries[i].path,
-        reg->entries[i].tex_w, reg->entries[i].tex_h);
 }
 
 static wall_texture_registry_t *alloc_registry(void)

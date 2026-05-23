@@ -52,10 +52,12 @@ void save_player(game_t *game)
         mkdir("./.save", 0775);
         mkdir("./.save/player", 0775);
         file = fopen(".save/player/player.wlf", "w");
-        if (file){
-            fwrite(game->player, sizeof(player_settings_t), 1, file);
+        if (file) {
+            fwrite(game->player, sizeof(player_t), 1, file);
             fclose(file);
         }
         write_stats(game);
+        write_attributes(game);
+        write_currency(game);
     }
 }

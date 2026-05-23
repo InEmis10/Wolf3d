@@ -6,6 +6,7 @@
 */
 
 #include "game.h"
+#include "object/player.h"
 #include <stdio.h>
 
 
@@ -47,6 +48,10 @@ void animate_shoot(game_t *game)
 void shoot(game_t *game, sfEvent *event)
 {
     (void)event;
+    if (!game || !game->player || !game->player->stats)
+        return;
+    if (game->player->stats->mag <= 0)
+        return;
     if (!game->shoot->cooldown) {
         game->shoot->shooting = true;
         game->shoot->dt_frames = 1000;

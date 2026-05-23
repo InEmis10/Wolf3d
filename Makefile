@@ -69,7 +69,8 @@ COMMON_SRC += src/game_loop/update/smooth_cam.c \
 	src/game_loop/update/update_moves.c \
 	src/game_loop/update/update.c
 
-COMMON_SRC += src/game_loop/display.c \
+COMMON_SRC += src/game_loop/display_ammo.c \
+	src/game_loop/display.c \
 	src/game_loop/events.c \
 	src/game_loop/game_loop.c
 
@@ -77,7 +78,8 @@ COMMON_SRC += src/game_loop/display.c \
 COMMON_SRC += src/game_loop/event/pause_game.c \
 	src/game_loop/event/light_on.c \
 	src/game_loop/event/close_window.c \
-	src/game_loop/event/earthquake.c
+	src/game_loop/event/earthquake.c \
+	src/game_loop/event/reload.c
 
 COMMON_SRC += src/init/init_game.c \
 	src/init/init_map.c \

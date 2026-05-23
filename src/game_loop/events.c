@@ -9,6 +9,7 @@
 #include <math.h>
 #include "game.h"
 #include "sprite.h"
+#include "object/player.h"
 
 #include <stdio.h>
 //Key bind def
@@ -21,6 +22,7 @@ static const key_handler_t key_handlers[sfKeyCount] = {
     [sfKeyNumpad2] = select_weapon_1,
     [sfKeyRShift] = shoot_with_shift,
     [sfKeyF11] = set_fullscreen,
+    [sfKeyR] = reload_weapon,
 };
 
 static const event_handler_t event_handlers[] = {

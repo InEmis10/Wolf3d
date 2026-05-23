@@ -13,6 +13,8 @@
     #define DEFAULT_MAX_HEALTH 100.0f
     #define DEFAULT_MAX_STAMINA 100.0f
     #define DEFAULT_WALK_SPEED 14.0f
+    #define DEFAULT_MAX_AMMO 60
+    #define DEFAULT_MAG_SIZE 4
 
 typedef struct gui_s gui_t;
 typedef struct game_s game_t;
@@ -70,6 +72,8 @@ typedef struct player_stat_s {
     float armor;
     float max_armor;
     float walk_speed;
+    int ammo;
+    int mag;
 } player_stat_t;
 
 typedef struct player_s {
@@ -117,6 +121,9 @@ void save_player(game_t *game);
 player_t *restore_player(void);
 player_settings_t *restore_settings(void);
 int is_player_moving(void);
+
+//Ammo
+void reload_weapon(game_t *game);
 
 //stats
 int add_health(player_t *player, float health);

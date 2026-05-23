@@ -2,13 +2,14 @@
 ** EPITECH PROJECT, 2026
 ** BS_Wolf3d
 ** File description:
-** display
+** display_hud
 */
 
 #include <SFML/Graphics.h>
 #include <stdio.h>
 #include "game.h"
 #include "render.h"
+#include "object/player.h"
 
 static sfColor get_health_color(float hp)
 {
@@ -52,6 +53,43 @@ static void draw_health(game_t *game)
     sfText_destroy(text);
 }
 
+static void draw_reload_hint(game_t *game)
+{
+    sfText *text;
+    static const sfColor yellow = {255, 220, 40, 255};
+    int res_x = game->settings->game_resolution.x;
+    int res_y = game->settings->game_resolution.y;
+    sfFloatRect bounds;
+    sfVector2f pos;
+
+    if (!game->font || !game->font->compacta)
+        return;
+    text = sfText_create();
+    sfText_setFont(text, game->font->compacta);
+    sfText_setString(text, "Press R to reload");
+    sfText_setCharacterSize(text, 26);
+    sfText_setColor(text, yellow);
+    bounds = sfText_getLocalBounds(text);
+    pos.x = (res_x - bounds.width) / 2.0f;
+    pos.y = res_y - 130.0f;
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(game->window, text, NULL);
+    sfText_destroy(text);
+}
+
+static void draw_ammo(game_t *game)
+{
+    player_stat_t *stats;
+
+    if (!game->player || !game->player->stats)
+        return;
+    stats = game->player->stats;
+    draw_bullet_icons(game, stats->mag);
+    draw_total_ammo(game, stats->ammo);
+    if (stats->mag <= 0)
+        draw_reload_hint(game);
+}
+
 void display(game_t *game)
 {
     game->player->sneak = 0;
@@ -60,4 +98,5 @@ void display(game_t *game)
     draw_game(game);
     display_weapon(game);
     draw_health(game);
+    draw_ammo(game);
 }
