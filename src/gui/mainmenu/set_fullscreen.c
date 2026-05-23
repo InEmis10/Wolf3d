@@ -19,7 +19,7 @@ void set_fullscreen(game_t *game)
     if (!game->settings->fullscreen) {
         game->settings->game_resolution.y = mode.height;
         game->settings->game_resolution.x = mode.width;
-        init_render_ctx(game->render_ctx, game);
+        init_render_ctx(game->render_ctx);
         window = sfRenderWindow_create(mode,
             "Wolf3d", sfFullscreen, NULL);
     } else {

@@ -60,7 +60,8 @@ COMMON_SRC += src/game_loop/render/apply_shading.c \
 	src/game_loop/render/proces_column.c \
 	src/game_loop/render/raycasting.c \
 	src/game_loop/render/render_utils.c \
-	src/game_loop/render/render.c
+	src/game_loop/render/render.c \
+	src/game_loop/render/wall_textures.c
 
 COMMON_SRC += src/game_loop/update/smooth_cam.c \
 	src/game_loop/update/update_cam.c \

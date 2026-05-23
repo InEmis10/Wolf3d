@@ -2,12 +2,13 @@
 ** EPITECH PROJECT, 2026
 ** BS_Wolf3d
 ** File description:
-** render_context
+** render_context  (multi-texture wall support)
 */
 
 #include <SFML/Graphics.h>
 #include "game.h"
 #include "render.h"
+#include "wall_textures.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -20,29 +21,47 @@ static void clear_buffer(sfImage *buffer)
     memset(pixels, 0, size.x * size.y * 4);
 }
 
-void init_render_ctx(render_ctx_t *ctx, game_t *game)
+static void init_render_assets(render_ctx_t *ctx)
 {
-    ctx->buffer = sfImage_create(game->settings->game_resolution.x,
-        game->settings->game_resolution.y);
-    ctx->z_buffer =
-        malloc(sizeof(double) * game->settings->game_resolution.x + 1);
-    ctx->wall_tex = sfImage_createFromFile("assets/sprite/greystone.png");
+    ctx->wall_textures = init_wall_textures();
+    if (!ctx->wall_textures)
+        printf("[render] Warning: wall texture registry init failed\n");
+    ctx->buffer = sfImage_create(SCREEN_WIDTH, SCREEN_HEIGHT);
     ctx->floor_tex = sfImage_createFromFile("assets/sprite/colorstone.png");
     ctx->ceil_tex = sfImage_createFromFile("assets/sprite/wood.png");
-    ctx->tex_w = sfImage_getSize(ctx->wall_tex).x;
-    ctx->tex_h = sfImage_getSize(ctx->wall_tex).y;
-    ctx->tex = sfTexture_create(game->settings->game_resolution.x,
-        game->settings->game_resolution.y);
+    ctx->tex = sfTexture_create(SCREEN_WIDTH, SCREEN_HEIGHT);
     ctx->sprite = sfSprite_create();
     sfSprite_setTexture(ctx->sprite, ctx->tex, sfTrue);
     clear_buffer(ctx->buffer);
-    for (int x = 0; x < game->settings->game_resolution.x; x++)
+}
+
+static int init_zbuffer(render_ctx_t *ctx)
+{
+    int x;
+
+    ctx->z_buffer = malloc(sizeof(double) * SCREEN_WIDTH);
+    if (!ctx->z_buffer) {
+        printf("[render] Failed to allocate z_buffer\n");
+        return 0;
+    }
+    x = 0;
+    while (x < SCREEN_WIDTH) {
         ctx->z_buffer[x] = 0.0;
+        x++;
+    }
+    return 1;
+}
+
+void init_render_ctx(render_ctx_t *ctx)
+{
+    init_render_assets(ctx);
+    init_zbuffer(ctx);
 }
 
 void cleanup_render_ctx(render_ctx_t *ctx)
 {
-    sfImage_destroy(ctx->wall_tex);
+    free_wall_textures(ctx->wall_textures);
+    ctx->wall_textures = NULL;
     sfImage_destroy(ctx->floor_tex);
     sfImage_destroy(ctx->ceil_tex);
     sfImage_destroy(ctx->buffer);
@@ -50,6 +69,8 @@ void cleanup_render_ctx(render_ctx_t *ctx)
     sfSprite_destroy(ctx->sprite);
     sfSprite_destroy(ctx->gun->sprite);
     sfSprite_destroy(ctx->knife->sprite);
+    free(ctx->z_buffer);
+    ctx->z_buffer = NULL;
 }
 
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx)
@@ -65,7 +86,7 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
     int x = 0;
     float camera_sneak = 0;
 
-    while (x < game->settings->game_resolution.x) {
+    while (x < SCREEN_WIDTH) {
         params.ctx = ctx;
         params.game = game;
         params.x = x;
@@ -74,7 +95,7 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
         params.sneak = camera_sneak;
         process_column(&params,
             game->player->light,
-            camera_sneak, game);
+            camera_sneak);
         x++;
     }
 }
@@ -83,11 +104,13 @@ void draw_game(game_t *game)
 {
     render_ctx_t *ctx = game->render_ctx;
     player_pos_t pos;
+    int x;
 
-    if (!ctx->z_buffer)
-        return;
-    for (int x = 0; x < game->settings->game_resolution.x; x++)
+    x = 0;
+    while (x < SCREEN_WIDTH) {
         ctx->z_buffer[x] = 0.0;
+        x++;
+    }
     init_player_pos(&pos, game);
     draw_floor_and_ceiling(ctx, game);
     render_columns(ctx, game, &pos);

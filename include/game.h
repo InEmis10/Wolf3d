@@ -16,6 +16,7 @@
 #include "event.h"
 #include "enemy/enemy_anim.h"
 #include "enemy/enemy_def.h"
+#include "wall_textures.h"
 
 #ifndef GAME_H_
     #define GAME_H_
@@ -98,17 +99,16 @@ typedef struct weapon_s {
 
 typedef struct {
     sfImage *buffer;
-    sfImage *wall_tex;
+    wall_texture_registry_t *wall_textures;
     sfImage *floor_tex;
     sfImage *ceil_tex;
     sfTexture *tex;
     sfSprite *sprite;
     weapon_t *gun;
     weapon_t *knife;
-    unsigned int tex_w;
-    unsigned int tex_h;
     double *z_buffer;
 } render_ctx_t;
+
 
 typedef struct draw_cell_params_s {
     render_ctx_t *ctx;

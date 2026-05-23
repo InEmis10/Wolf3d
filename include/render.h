@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** BS_Wolf3d
 ** File description:
-** render
+** render  (multi-texture wall support)
 */
 
 #include "game.h"
@@ -29,6 +29,8 @@ typedef struct {
     int lineHeight;
     dda_t *dda;
     double perpWallDist;
+    int wall_type;
+    float sneak;
 } wall_col_params_t;
 
 typedef struct {
@@ -57,7 +59,6 @@ typedef struct {
     float planeY;
     float posX;
     float posY;
-    float rowDist;
 } player_dir_t;
 
 typedef struct {
@@ -100,6 +101,8 @@ typedef struct draw_col_s {
     ray_t *r;
     dda_t *d;
     int *draw;
+    float light;
+    float sneak;
 } draw_col_t;
 
 typedef struct sprite_proj_s {
@@ -150,6 +153,12 @@ typedef struct {
     int *order;
 } render_sprites_t;
 
+typedef struct tex_pos_s {
+    double step;
+    double texPos;
+    unsigned tex_h;
+} tex_pos_t;
+
 int is_valid_sprite(sprite_t *sp, sprite_proj_t *p);
 
 void init_ray(ray_t *ray, player_pos_t *pos, float cameraX);
@@ -158,18 +167,17 @@ void perform_dda(dda_t *dda, ray_t *ray, game_t *game);
 
 double calc_perp_dist(dda_t *dda, ray_t *ray);
 void calc_draw_limits(draw_limits_params_t *params, int *drawStart,
-    int *drawEnd, game_t *game);
+    int *drawEnd);
 double calc_wallx(wallx_params_t *params);
 int calc_texx(texx_params_t *params);
 sfColor *apply_shading(sfColor *color, int side, double perpWallDist,
     float light);
 void init_player_pos(player_pos_t *pos, game_t *game);
 
-void init_render_ctx(render_ctx_t *ctx, game_t *game);
+void init_render_ctx(render_ctx_t *ctx);
 void cleanup_render_ctx(render_ctx_t *ctx);
 void render_to_window(sfRenderWindow *window, render_ctx_t *ctx);
-void process_column(column_params_t *p, float light,
-    float sneak, game_t *game);
+void process_column(column_params_t *p, float light, float sneak);
 void draw_game(game_t *game);
 void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game);
 void sort_sprites(int *sprite_order, double *sprite_distance, int num_sprites);

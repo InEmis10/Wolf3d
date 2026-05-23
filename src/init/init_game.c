@@ -30,7 +30,7 @@ static game_t *init_game_2(game_t *game)
     game->render_ctx = malloc(sizeof(render_ctx_t));
     if (!game->render_ctx)
         return NULL;
-    init_render_ctx(game->render_ctx, game);
+    init_render_ctx(game->render_ctx);
     game->render_ctx->gun = malloc(sizeof(weapon_t));
     if (!game->render_ctx->gun)
         return NULL;

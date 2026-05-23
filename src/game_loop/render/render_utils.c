@@ -6,8 +6,8 @@
 */
 
 #include <math.h>
-#include "game.h"
 #include "render.h"
+#include "game.h"
 
 double calc_perp_dist(dda_t *dda, ray_t *ray)
 {
@@ -21,17 +21,16 @@ double calc_perp_dist(dda_t *dda, ray_t *ray)
 }
 
 void calc_draw_limits(draw_limits_params_t *params, int *drawStart,
-    int *drawEnd, game_t *game)
+    int *drawEnd)
 {
-    *drawStart = -params->lineHeight / 2 +
-        game->settings->game_resolution.y / 2;
+    *drawStart = -params->lineHeight / 2 + SCREEN_HEIGHT / 2;
     *drawStart = *drawStart - params->sneak;
-    *drawEnd = params->lineHeight / 2 + game->settings->game_resolution.y / 2;
+    *drawEnd = params->lineHeight / 2 + SCREEN_HEIGHT / 2;
     *drawEnd = *drawEnd - params->sneak;
     if (*drawStart < 0)
         *drawStart = 0;
-    if (*drawEnd >= game->settings->game_resolution.y)
-        *drawEnd = game->settings->game_resolution.y - 1;
+    if (*drawEnd >= SCREEN_HEIGHT)
+        *drawEnd = SCREEN_HEIGHT - 1;
 }
 
 double calc_wallx(wallx_params_t *params)
