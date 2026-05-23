@@ -29,7 +29,7 @@ static int check_entry_count(void)
 {
     if (ENTRY_COUNT <= MAX_WALL_TYPES)
         return 1;
-    printf("[wall_textures] Too many entries – raise MAX_WALL_TYPES\n");
+    printf("[wall_textures] Too many entries");
     return 0;
 }
 
@@ -55,13 +55,12 @@ static void load_entry(wall_texture_registry_t *reg, int i)
 static wall_texture_registry_t *alloc_registry(void)
 {
     wall_texture_registry_t *reg = malloc(sizeof(wall_texture_registry_t));
-    int i;
+    int i = 0;
 
     if (!reg)
         return NULL;
     reg->fallback = 0;
     reg->count = ENTRY_COUNT;
-    i = 0;
     while (i < MAX_WALL_TYPES) {
         reg->entries[i].image = NULL;
         i++;
@@ -72,20 +71,18 @@ static wall_texture_registry_t *alloc_registry(void)
 wall_texture_registry_t *init_wall_textures(void)
 {
     wall_texture_registry_t *reg;
-    int i;
+    int i = 0;
 
     if (!check_entry_count())
         return NULL;
     reg = alloc_registry();
     if (!reg)
         return NULL;
-    i = 0;
     while (i < reg->count) {
         load_entry(reg, i);
         i++;
     }
     if (!reg->entries[reg->fallback].image) {
-        printf("[wall_textures] FATAL: fallback texture missing\n");
         free(reg);
         return NULL;
     }
@@ -106,11 +103,9 @@ void free_wall_textures(wall_texture_registry_t *reg)
 
 sfImage *get_wall_texture(const wall_texture_registry_t *reg, int wall_type)
 {
-    int i;
-
     if (!reg)
         return NULL;
-    for (i = 0; i < reg->count; i++)
+    for (int i = 0; i < reg->count; i++)
         if (reg->entries[i].wall_type == wall_type && reg->entries[i].image)
             return reg->entries[i].image;
     return reg->entries[reg->fallback].image;
