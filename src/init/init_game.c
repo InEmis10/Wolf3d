@@ -30,7 +30,7 @@ static game_t *init_game_2(game_t *game)
     game->render_ctx = malloc(sizeof(render_ctx_t));
     if (!game->render_ctx)
         return NULL;
-    init_render_ctx(game->render_ctx);
+    init_render_ctx(game->render_ctx, game);
     game->render_ctx->gun = malloc(sizeof(weapon_t));
     if (!game->render_ctx->gun)
         return NULL;
@@ -49,10 +49,14 @@ static game_t *init_game_2(game_t *game)
 
 static int init_shoot(game_t *game)
 {
+    sfClock *clock = sfClock_create();
+
     game->shoot = malloc(sizeof(shoot_t));
     if (!game->shoot)
         return EXIT_ERROR;
     game->shoot->cooldown = 2;
+    game->shoot->dt = 0;
+    game->shoot->clock = clock;
     game->shoot->hit_flash = 0;
     return EXIT_SUCCESS;
 }

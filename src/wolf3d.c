@@ -11,8 +11,20 @@
 
 static void fix_res(game_t *game)
 {
-    if (game->settings->game_resolution.x != SCREEN_WIDTH)
-        set_fullscreen(game);
+    sfVideoMode mode = {SCREEN_WIDTH, SCREEN_HEIGHT, 32};
+    sfRenderWindow *window = NULL;
+    int type = sfClose;
+
+    if (game->settings->fullscreen == true) {
+        mode = sfVideoMode_getDesktopMode();
+        type = sfFullscreen;
+    }
+    sfRenderWindow_destroy(game->window);
+    window = sfRenderWindow_create(mode, "Wolf3d", type, NULL);
+    game->settings->game_resolution.x = mode.width;
+    game->settings->game_resolution.y = mode.height;
+    game->window = window;
+    fix_pos(game);
 }
 
 int wolf3d(const int argc, const char **argv)

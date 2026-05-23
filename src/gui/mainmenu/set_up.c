@@ -69,6 +69,8 @@ int render_main_menu(game_t *game)
     render_background(game);
     game->running = false;
     main_menu = game->guis->frames[GUI_MAIN_MENU];
+    main_menu->size = (sfVector2f)
+    {game->settings->game_resolution.x, game->settings->game_resolution.y};
     frame_update(game, main_menu);
     return EXIT_SUCCESS;
 }

@@ -22,41 +22,43 @@ static void clear_buffer(sfImage *buffer)
     memset(pixels, 0, size.x * size.y * 4);
 }
 
-static void init_render_assets(render_ctx_t *ctx)
+static void init_render_assets(render_ctx_t *ctx, game_t *game)
 {
     ctx->wall_textures = init_wall_textures();
     if (!ctx->wall_textures)
         printf("[render] Warning: wall texture registry init failed\n");
-    ctx->buffer = sfImage_create(SCREEN_WIDTH, SCREEN_HEIGHT);
+    ctx->buffer = sfImage_create(game->settings->game_resolution.x,
+        game->settings->game_resolution.y);
     ctx->floor_tex = sfImage_createFromFile("assets/sprite/colorstone.png");
     ctx->ceil_tex = sfImage_createFromFile("assets/sprite/wood.png");
-    ctx->tex = sfTexture_create(SCREEN_WIDTH, SCREEN_HEIGHT);
+    ctx->tex = sfTexture_create(game->settings->game_resolution.x,
+        game->settings->game_resolution.y);
     ctx->sprite = sfSprite_create();
     sfSprite_setTexture(ctx->sprite, ctx->tex, sfTrue);
     clear_buffer(ctx->buffer);
 }
 
-static int init_zbuffer(render_ctx_t *ctx)
+static int init_zbuffer(render_ctx_t *ctx, game_t *game)
 {
     int x;
 
-    ctx->z_buffer = malloc(sizeof(double) * SCREEN_WIDTH);
+    ctx->z_buffer = malloc(sizeof(double) * game->settings->game_resolution.x);
     if (!ctx->z_buffer) {
         printf("[render] Failed to allocate z_buffer\n");
         return 0;
     }
     x = 0;
-    while (x < SCREEN_WIDTH) {
+    while (x < game->settings->game_resolution.x) {
         ctx->z_buffer[x] = 0.0;
         x++;
     }
     return 1;
 }
 
-void init_render_ctx(render_ctx_t *ctx)
+void init_render_ctx(render_ctx_t *ctx, game_t *game)
 {
-    init_render_assets(ctx);
-    init_zbuffer(ctx);
+    init_render_assets(ctx, game);
+    init_zbuffer(ctx, game);
 }
 
 void cleanup_render_ctx(render_ctx_t *ctx)
@@ -87,7 +89,7 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
     int x = 0;
     float camera_sneak = 0;
 
-    while (x < SCREEN_WIDTH) {
+    while (x < game->settings->game_resolution.x) {
         params.ctx = ctx;
         params.game = game;
         params.x = x;
@@ -96,7 +98,7 @@ static void render_columns(render_ctx_t *ctx, game_t *game,
         params.sneak = camera_sneak;
         process_column(&params,
             game->player->light,
-            camera_sneak);
+            camera_sneak, game);
         x++;
     }
 }
@@ -108,7 +110,7 @@ void draw_game(game_t *game)
     int x;
 
     x = 0;
-    while (x < SCREEN_WIDTH) {
+    while (x < game->settings->game_resolution.x) {
         ctx->z_buffer[x] = 0.0;
         x++;
     }

@@ -8,36 +8,37 @@
 #include "render.h"
 #include "wall_textures.h"
 
-static void init_column(ray_t *r, dda_t *d, column_params_t *p)
+static void init_column(ray_t *r, dda_t *d, column_params_t *p, game_t *game)
 {
-    float camera_x = 2 * p->x / (float)SCREEN_WIDTH - 1;
+    float camera_x = 2 * p->x / (float)game->settings->game_resolution.x - 1;
 
     init_ray(r, p->pos, camera_x);
     init_dda(d, r, p->pos);
     perform_dda(d, r, p->game);
 }
 
-static int get_line_height(dda_t *d, ray_t *r)
+static int get_line_height(dda_t *d, ray_t *r, game_t *game)
 {
     double dist = calc_perp_dist(d, r);
 
-    return ((int)(SCREEN_HEIGHT / dist));
+    return ((int)(game->settings->game_resolution.y / dist));
 }
 
-static void get_draw_limits(int h, int sneak, int draw[2])
+static void get_draw_limits(int h, int sneak, int draw[2], game_t *game)
 {
     draw_limits_params_t params;
 
     params.lineHeight = h;
     params.sneak = sneak;
-    calc_draw_limits(&params, &draw[0], &draw[1]);
+    calc_draw_limits(&params, &draw[0], &draw[1], game);
 }
 
 static void draw_wall_pixels(wall_col_params_t *p, sfImage *wall_tex,
-    unsigned tex_h, float light)
+    unsigned tex_h, float light, game_t *game)
 {
     double step = (double)tex_h / p->lineHeight;
-    double tex_pos = (p->drawStart - SCREEN_HEIGHT / 2 + p->sneak
+    double tex_pos = (p->drawStart -
+        game->settings->game_resolution.y / 2 + p->sneak
         + p->lineHeight / 2.0) * step;
     int y = p->drawStart;
     int tex_y;
@@ -54,7 +55,7 @@ static void draw_wall_pixels(wall_col_params_t *p, sfImage *wall_tex,
     }
 }
 
-static void draw_wall_column(wall_col_params_t *p, float light)
+static void draw_wall_column(wall_col_params_t *p, float light, game_t *game)
 {
     unsigned tex_w;
     unsigned tex_h;
@@ -63,13 +64,13 @@ static void draw_wall_column(wall_col_params_t *p, float light)
 
     if (!wall_tex)
         return;
-    draw_wall_pixels(p, wall_tex, tex_h, light);
+    draw_wall_pixels(p, wall_tex, tex_h, light, game);
 }
 
 static void fill_col_params(wall_col_params_t *col, draw_col_t *c,
-    int tex_x, double dist)
+    int tex_x, double dist, game_t *game)
 {
-    int h = (int)(SCREEN_HEIGHT / dist);
+    int h = (int)(game->settings->game_resolution.y / dist);
     int wall_type = (int)c->p->game->map->map[c->d->mapY][c->d->mapX];
 
     col->ctx = c->p->ctx;
@@ -104,18 +105,18 @@ static int get_tex_x(draw_col_t *c, double dist)
     return (calc_texx(&tparams));
 }
 
-static void draw_column(draw_col_t *c)
+static void draw_column(draw_col_t *c, game_t *game)
 {
     double dist = calc_perp_dist(c->d, c->r);
     int tex_x = get_tex_x(c, dist);
     wall_col_params_t col;
 
     c->p->ctx->z_buffer[c->p->x] = dist;
-    fill_col_params(&col, c, tex_x, dist);
-    draw_wall_column(&col, c->light);
+    fill_col_params(&col, c, tex_x, dist, game);
+    draw_wall_column(&col, c->light, game);
 }
 
-void process_column(column_params_t *p, float light, float sneak)
+void process_column(column_params_t *p, float light, float sneak, game_t *game)
 {
     ray_t r;
     dda_t d;
@@ -123,16 +124,16 @@ void process_column(column_params_t *p, float light, float sneak)
     int line_h;
     draw_col_t c;
 
-    init_column(&r, &d, p);
+    init_column(&r, &d, p, game);
     if (d.hit == -1)
         return;
-    line_h = get_line_height(&d, &r);
-    get_draw_limits(line_h, p->sneak, draw);
+    line_h = get_line_height(&d, &r, game);
+    get_draw_limits(line_h, p->sneak, draw, game);
     c.p = p;
     c.r = &r;
     c.d = &d;
     c.draw = draw;
     c.light = light;
     c.sneak = sneak;
-    draw_column(&c);
+    draw_column(&c, game);
 }

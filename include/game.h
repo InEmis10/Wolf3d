@@ -120,8 +120,9 @@ typedef struct draw_cell_params_s {
 
 typedef struct shoot_s {
     bool shooting;
-    int dt_frames;
-    int cooldown;
+    float dt;
+    float cooldown;
+    sfClock *clock;
     int hit_flash;
 } shoot_t;
 
@@ -165,6 +166,7 @@ void free_gui_texture(texture_t *texture);
 void cleanup_render_ctx(render_ctx_t *ctx);
 float get_delta_time(game_t *game);
 void init_player_position(player_t *player, map_t *map);
+void fix_pos(game_t *game);
 
 //Map
 map_t *init_map(game_t *game);

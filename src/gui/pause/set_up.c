@@ -50,6 +50,8 @@ int render_pause(game_t *game)
         return EXIT_ERROR;
     render_background(game);
     pause_menu = game->guis->frames[GUI_PAUSE];
+    pause_menu->size = (sfVector2f)
+    {game->settings->game_resolution.x, game->settings->game_resolution.y};
     frame_update(game, pause_menu);
     return EXIT_SUCCESS;
 }

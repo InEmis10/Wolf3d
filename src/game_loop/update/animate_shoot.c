@@ -17,31 +17,39 @@ void move_rect(sfIntRect *rect, int offset, int max_value, game_t *game)
         rect->left = 0;
         game->shoot->shooting = false;
     }
-    game->shoot->dt_frames = 0;
-    game->shoot->cooldown = 20;
+    sfClock_restart(game->shoot->clock);
+    game->shoot->cooldown = 3;
+}
+
+static float delta_time(game_t *game)
+{
+    sfTime time = sfClock_getElapsedTime(game->shoot->clock);
+    float dt = sfTime_asSeconds(time);
+
+    return dt;
 }
 
 void animate_shoot(game_t *game)
 {
     sfIntRect rect;
 
+    game->shoot->dt = delta_time(game);
     if (game->settings->weapon == 1 && game->render_ctx->gun->sprite)
         rect = sfSprite_getTextureRect(game->render_ctx->gun->sprite);
     if (game->settings->weapon == 0 && game->render_ctx->knife->sprite)
         rect = sfSprite_getTextureRect(game->render_ctx->knife->sprite);
     if (game->shoot->cooldown)
-        game->shoot->cooldown--;
+        game->shoot->cooldown -= 1;
     if (game->shoot->shooting && game->render_ctx->gun->sprite &&
         game->render_ctx->knife->sprite) {
-        if (game->shoot->dt_frames > 5 && game->settings->weapon == 1) {
+        if (game->shoot->dt > 0.1 && game->settings->weapon == 1) {
             move_rect(&rect, rect.width, rect.width * 3, game);
             sfSprite_setTextureRect(game->render_ctx->gun->sprite, rect);
         }
-        if (game->shoot->dt_frames > 3 && game->settings->weapon == 0) {
+        if (game->shoot->dt > 0.1 && game->settings->weapon == 0) {
             move_rect(&rect, rect.width, rect.width * 6, game);
             sfSprite_setTextureRect(game->render_ctx->knife->sprite, rect);
         }
-        game->shoot->dt_frames++;
     }
 }
 
@@ -54,7 +62,7 @@ void shoot(game_t *game, sfEvent *event)
         return;
     if (!game->shoot->cooldown) {
         game->shoot->shooting = true;
-        game->shoot->dt_frames = 1000;
+        game->shoot->dt = 1000;
         player_shoot_hitscan(game);
     }
 }

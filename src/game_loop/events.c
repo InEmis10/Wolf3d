@@ -21,7 +21,6 @@ static const key_handler_t key_handlers[sfKeyCount] = {
     [sfKeyNumpad1] = select_weapon_0,
     [sfKeyNumpad2] = select_weapon_1,
     [sfKeyRShift] = shoot_with_shift,
-    [sfKeyF11] = set_fullscreen,
     [sfKeyR] = reload_weapon,
 };
 
@@ -65,6 +64,8 @@ void event(game_t *game)
     event_handler_t evt_func = NULL;
 
     while (sfRenderWindow_pollEvent(game->window, &event)) {
+        if (event.key.code == sfKeyF11 && event.type == sfEvtKeyPressed)
+            set_fullscreen(game);
         if (event.type == sfEvtClosed)
             close_window(game, NULL);
         evt_func = event_handlers[event.type];
