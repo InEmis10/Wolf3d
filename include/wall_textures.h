@@ -26,6 +26,17 @@ typedef struct {
     int fallback;
 } wall_texture_registry_t;
 
+typedef struct {
+    sfImage *wall_tex;
+    unsigned tex_h;
+    float light;
+} wall_pixels_ctx_t;
+
+typedef struct {
+    int tex_x;
+    double dist;
+} col_fill_args_t;
+
 wall_texture_registry_t *init_wall_textures(void);
 
 void free_wall_textures(wall_texture_registry_t *reg);

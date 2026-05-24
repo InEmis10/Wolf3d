@@ -33,10 +33,10 @@ static void get_draw_limits(int h, int sneak, int draw[2], game_t *game)
     calc_draw_limits(&params, &draw[0], &draw[1], game);
 }
 
-static void draw_wall_pixels(wall_col_params_t *p, sfImage *wall_tex,
-    unsigned tex_h, float light, game_t *game)
+static void draw_wall_pixels(wall_col_params_t *p,
+    wall_pixels_ctx_t *ctx, game_t *game)
 {
-    double step = (double)tex_h / p->lineHeight;
+    double step = (double)ctx->tex_h / p->lineHeight;
     double tex_pos = (p->drawStart -
         game->settings->game_resolution.y / 2 + p->sneak
         + p->lineHeight / 2.0) * step;
@@ -46,10 +46,10 @@ static void draw_wall_pixels(wall_col_params_t *p, sfImage *wall_tex,
     sfColor *color;
 
     while (y < p->drawEnd) {
-        tex_y = (int)tex_pos & (tex_h - 1);
+        tex_y = (int)tex_pos & (ctx->tex_h - 1);
         tex_pos += step;
-        pix = sfImage_getPixel(wall_tex, p->texX, tex_y);
-        color = apply_shading(&pix, p->dda->side, p->perpWallDist, light);
+        pix = sfImage_getPixel(ctx->wall_tex, p->texX, tex_y);
+        color = apply_shading(&pix, p->dda->side, p->perpWallDist, ctx->light);
         sfImage_setPixel(p->ctx->buffer, p->x, y, *color);
         y++;
     }
@@ -59,28 +59,32 @@ static void draw_wall_column(wall_col_params_t *p, float light, game_t *game)
 {
     unsigned tex_w;
     unsigned tex_h;
+    wall_pixels_ctx_t wpctx;
     sfImage *wall_tex = get_wall_texture_ex(p->ctx->wall_textures,
         p->wall_type, &tex_w, &tex_h);
 
     if (!wall_tex)
         return;
-    draw_wall_pixels(p, wall_tex, tex_h, light, game);
+    wpctx.wall_tex = wall_tex;
+    wpctx.tex_h = tex_h;
+    wpctx.light = light;
+    draw_wall_pixels(p, &wpctx, game);
 }
 
-static void fill_col_params(wall_col_params_t *col, draw_col_t *c,
-    int tex_x, double dist, game_t *game)
+static void fill_col_params(wall_col_params_t *col,
+    draw_col_t *c, col_fill_args_t *args)
 {
-    int h = (int)(game->settings->game_resolution.y / dist);
+    int h = (int)(c->p->game->settings->game_resolution.y / args->dist);
     int wall_type = (int)c->p->game->map->map[c->d->mapY][c->d->mapX];
 
     col->ctx = c->p->ctx;
     col->x = c->p->x;
     col->drawStart = c->draw[0];
     col->drawEnd = c->draw[1];
-    col->texX = tex_x;
+    col->texX = args->tex_x;
     col->lineHeight = h;
     col->dda = c->d;
-    col->perpWallDist = dist;
+    col->perpWallDist = args->dist;
     col->wall_type = wall_type;
     col->sneak = c->sneak;
 }
@@ -108,11 +112,11 @@ static int get_tex_x(draw_col_t *c, double dist)
 static void draw_column(draw_col_t *c, game_t *game)
 {
     double dist = calc_perp_dist(c->d, c->r);
-    int tex_x = get_tex_x(c, dist);
+    col_fill_args_t args = {get_tex_x(c, dist), dist};
     wall_col_params_t col;
 
     c->p->ctx->z_buffer[c->p->x] = dist;
-    fill_col_params(&col, c, tex_x, dist, game);
+    fill_col_params(&col, c, &args);
     draw_wall_column(&col, c->light, game);
 }
 
