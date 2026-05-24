@@ -28,7 +28,7 @@ static void update_chase(sprite_t *enemy, game_t *game, float dist, float dt)
         enemy->state = ENEMY_ATTACK;
         return;
     }
-    enemy_move_nav(enemy, &g_nav[idx], game, dt);
+    enemy_move_nav(enemy, &game->nav[idx], game, dt);
 }
 
 static void update_attack(sprite_t *enemy, game_t *game, float dist, float dt)

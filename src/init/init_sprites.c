@@ -25,7 +25,7 @@ static void init_sprite_pos_at(sprite_t *sp, float x, float y)
 
 static void init_sprite_stats(sprite_t *sp, int type)
 {
-    const enemy_def_t *def = &ENEMY_DEFS[type];
+    const enemy_def_t *def = &get_enemy_defs()[type];
 
     sp->enemy_type = type;
     sp->state = ENEMY_IDLE;
@@ -36,7 +36,7 @@ static void init_sprite_stats(sprite_t *sp, int type)
 
 static void init_sprite_anim(sprite_t *sp)
 {
-    const enemy_def_t *def = &ENEMY_DEFS[sp->enemy_type];
+    const enemy_def_t *def = &get_enemy_defs()[sp->enemy_type];
 
     sp->anim.state = ANIM_IDLE;
     sp->anim.frame = 0;
@@ -53,7 +53,7 @@ static void init_sprite_anim(sprite_t *sp)
 
 static int init_sprite_texture(sprite_t *sp)
 {
-    const enemy_def_t *def = &ENEMY_DEFS[sp->enemy_type];
+    const enemy_def_t *def = &get_enemy_defs()[sp->enemy_type];
     char path[256];
 
     snprintf(path, sizeof(path), "%s/enemy_walk_0.png", def->asset_folder);

@@ -5,21 +5,22 @@
 ** game
 */
 
-#include <SFML/Graphics/Image.h>
-#include <SFML/System/Clock.h>
-#include <SFML/Audio.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <stdbool.h>
-#include "gui.h"
-#include "object/player.h"
-#include "default_values.h"
-#include "event.h"
-#include "enemy/enemy_anim.h"
-#include "enemy/enemy_def.h"
-#include "wall_textures.h"
-
 #ifndef GAME_H_
     #define GAME_H_
+
+    #include <SFML/Graphics/Image.h>
+    #include <SFML/System/Clock.h>
+    #include <SFML/Audio.h>
+    #include <SFML/Graphics/RenderWindow.h>
+    #include <stdbool.h>
+    #include "gui.h"
+    #include "object/player.h"
+    #include "default_values.h"
+    #include "event.h"
+    #include "enemy/enemy_anim.h"
+    #include "enemy/enemy_def.h"
+    #include "wall_textures.h"
+
     #define MAX_MAP_WIDTH 200
     #define MAX_MAP_HEIGHT 200
     #define DEFAULT_MAP_WIDTH 20
@@ -46,6 +47,22 @@
     #define PLAYER_SAVE_PATH "./.save/player/"
     #define FLASH_VISOR_TIME 20
     #define MAX_SPAWN_POINTS 16
+    #define MAX_ENEMIES 5
+    #define ASTAR_MAX_PATH 256
+
+/* Forward: astar_path_t defined fully in astar.h, but we only need it here
+   as a struct member - declare it inline to avoid circular include */
+typedef struct {
+    int x[ASTAR_MAX_PATH];
+    int y[ASTAR_MAX_PATH];
+    int len;
+    int step;
+} astar_path_t;
+
+typedef struct sprite_nav_s {
+    astar_path_t path;
+    float repath_timer;
+} sprite_nav_t;
 
 typedef enum {
     ENEMY_DEAD,
@@ -170,6 +187,7 @@ typedef struct game_s {
     int num_spawn_points;
     float respawn_timer;
     float respawn_interval;
+    sprite_nav_t nav[MAX_ENEMIES];
 } game_t;
 
 //core

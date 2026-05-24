@@ -52,7 +52,7 @@ static void handle_player_death(game_t *game)
 
 void enemy_shoot(sprite_t *enemy, game_t *game, float dt)
 {
-    const enemy_def_t *def = &ENEMY_DEFS[enemy->enemy_type];
+    const enemy_def_t *def = &get_enemy_defs()[enemy->enemy_type];
     int fired;
 
     if (!enemy->shoot_frames || enemy->shoot_frames->count == 0)

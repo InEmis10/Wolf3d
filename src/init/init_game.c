@@ -85,6 +85,6 @@ game_t *init_game(const char **argv, sfRenderWindow *window)
     game->shake = sfClock_create();
     if (init_sprites(game) == EXIT_ERROR || init_shoot(game) == EXIT_ERROR)
         return NULL;
-    init_enemy_nav();
+    init_enemy_nav(game);
     return init_game_2(game);
 }

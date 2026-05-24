@@ -22,6 +22,6 @@ typedef struct {
     float lose_range;
 } enemy_def_t;
 
-extern const enemy_def_t ENEMY_DEFS[MAX_ENEMY_TYPES];
+const enemy_def_t *get_enemy_defs(void);
 
 #endif /* !ENEMY_DEF_H_ */

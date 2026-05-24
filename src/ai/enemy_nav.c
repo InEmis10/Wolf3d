@@ -11,14 +11,12 @@
 #include <math.h>
 #include <stdio.h>
 
-sprite_nav_t g_nav[MAX_ENEMIES];
-
-void init_enemy_nav(void)
+void init_enemy_nav(game_t *game)
 {
     for (int i = 0; i < MAX_ENEMIES; i++) {
-        g_nav[i].path.len = 0;
-        g_nav[i].path.step = 0;
-        g_nav[i].repath_timer = 0.0f;
+        game->nav[i].path.len = 0;
+        game->nav[i].path.step = 0;
+        game->nav[i].repath_timer = 0.0f;
     }
 }
 

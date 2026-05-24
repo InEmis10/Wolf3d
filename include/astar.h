@@ -7,7 +7,13 @@
 
 #ifndef ASTAR_H_
     #define ASTAR_H_
-    #define ASTAR_MAX_PATH 256
+
+    /* ASTAR_MAX_PATH and astar_path_t may already be defined in game.h
+       to break the circular include. Guard against redefinition. */
+    #ifndef ASTAR_MAX_PATH
+        #define ASTAR_MAX_PATH 256
+    #endif
+
     #include "game.h"
 
 typedef struct astar_pos_s {
@@ -23,13 +29,6 @@ typedef struct astar_node_s {
     struct astar_node_s *parent;
 } astar_node_t;
 
-typedef struct {
-    int x[ASTAR_MAX_PATH];
-    int y[ASTAR_MAX_PATH];
-    int len;
-    int step;
-} astar_path_t;
-
 typedef struct astar_ctx_s {
     astar_node_t *nodes;
     astar_node_t **heap;
@@ -37,7 +36,6 @@ typedef struct astar_ctx_s {
     int heap_size;
     astar_pos_t *goal;
 } astar_ctx_t;
-
 
 int astar(astar_pos_t *start, astar_pos_t *goal,
     game_t *game, astar_path_t *out);

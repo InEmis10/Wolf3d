@@ -41,18 +41,18 @@ static void reset_sprite_anim(sprite_t *sp)
     enemy_anim_get_rect(ANIM_IDLE, 0, &sp->sheet_rect);
 }
 
-static void reset_sprite_nav(int idx)
+static void reset_sprite_nav(game_t *game, int idx)
 {
-    g_nav[idx].path.len = 0;
-    g_nav[idx].path.step = 0;
-    g_nav[idx].repath_timer = 0.0f;
+    game->nav[idx].path.len = 0;
+    game->nav[idx].path.step = 0;
+    game->nav[idx].repath_timer = 0.0f;
 }
 
 static void respawn_enemy(game_t *game, int sprite_idx)
 {
     sprite_t *sp = &game->sprites[sprite_idx];
     spawn_point_t *pt = &game->spawn_points[sprite_idx];
-    const enemy_def_t *def = &ENEMY_DEFS[pt->enemy_type];
+    const enemy_def_t *def = &get_enemy_defs()[pt->enemy_type];
 
     sp->x = pt->x;
     sp->y = pt->y;
@@ -62,7 +62,7 @@ static void respawn_enemy(game_t *game, int sprite_idx)
     sp->shoot_cooldown = 0.0f;
     sp->enemy_type = pt->enemy_type;
     reset_sprite_anim(sp);
-    reset_sprite_nav(sprite_idx);
+    reset_sprite_nav(game, sprite_idx);
 }
 
 static int is_ready_to_respawn(sprite_t *sp)
