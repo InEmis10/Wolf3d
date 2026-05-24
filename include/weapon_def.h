@@ -19,6 +19,6 @@ typedef struct {
     bool needs_reload;
 } weapon_def_t;
 
-extern const weapon_def_t WEAPON_DEFS[MAX_WEAPON_TYPES];
+const weapon_def_t *get_weapon_defs(void);
 
 #endif

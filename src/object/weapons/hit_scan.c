@@ -64,7 +64,7 @@ void player_shoot_hitscan(game_t *game)
         return;
     if (!game->player || !game->player->stats)
         return;
-    wdef = &WEAPON_DEFS[widx];
+    wdef = &get_weapon_defs()[widx];
     if (wdef->needs_reload) {
         if (game->player->stats->mag <= 0)
             return;

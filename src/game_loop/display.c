@@ -86,7 +86,7 @@ static void draw_ammo(game_t *game)
     if (!game->player || !game->player->stats)
         return;
     stats = game->player->stats;
-    wdef = &WEAPON_DEFS[game->settings->weapon];
+    wdef = &get_weapon_defs()[game->settings->weapon];
     if (!wdef->needs_reload)
         return;
     draw_bullet_icons(game, stats->mag);

@@ -8,12 +8,8 @@
 #include "game.h"
 #include "render.h"
 #include "include.h"
+#include "weapon_def.h"
 #include <stdio.h>
-
-static const char *weapons_assets[] = {
-    "assets/sprite/knife_spitesheet.png",
-    "assets/sprite/gun_sprite.png"
-};
 
 static sfSprite *create_sprite
 (const char *filepath, sfIntRect *area, float sx, float sy)
@@ -30,27 +26,47 @@ static sfSprite *create_sprite
     return sprite;
 }
 
-int init_weapons(game_t *game)
+static void get_weapon_path(int index, char *buf, size_t size)
 {
-    render_ctx_t *ctx = game->render_ctx;
-    sfIntRect area_g = {.width = 500, .height = 375};
-    sfIntRect area_k = {.width = 100, .height = 166};
-    sfVector2u win_size = {0};
-    sfVector2u tex_size = {0};
+    snprintf(buf, size, "assets/sprite/%s_spitesheet.png",
+        get_weapon_defs()[index].name);
+}
 
-    if (!game || !ctx)
-        return EXIT_ERROR;
-    ctx->gun->sprite = create_sprite(weapons_assets[1], &area_g, 1.25, 1.25);
-    ctx->knife->sprite = create_sprite(weapons_assets[0], &area_k, 2.5, 2.5);
-    if (!ctx->gun->sprite)
-        return EXIT_ERROR;
-    win_size = sfRenderWindow_getSize(game->window);
+static void set_weapons_pos(game_t *game)
+{
+    sfVector2u win_size = sfRenderWindow_getSize(game->window);
+    sfVector2u tex_size;
+    render_ctx_t *ctx = game->render_ctx;
+
     tex_size = sfTexture_getSize(sfSprite_getTexture(ctx->gun->sprite));
     sfSprite_setPosition(ctx->gun->sprite,
         (sfVector2f){win_size.x / 3 - 90, win_size.y - tex_size.y - 95});
     tex_size = sfTexture_getSize(sfSprite_getTexture(ctx->knife->sprite));
     sfSprite_setPosition(ctx->knife->sprite,
         (sfVector2f){win_size.x / 3 + 220, win_size.y - tex_size.y + 40});
+}
+
+static int load_weapon_sprites(render_ctx_t *ctx)
+{
+    sfIntRect area_g = {.width = 500, .height = 375};
+    sfIntRect area_k = {.width = 100, .height = 166};
+    char path_gun[256];
+    char path_knife[256];
+
+    get_weapon_path(1, path_gun, sizeof(path_gun));
+    get_weapon_path(0, path_knife, sizeof(path_knife));
+    ctx->gun->sprite = create_sprite(path_gun, &area_g, 1.25, 1.25);
+    ctx->knife->sprite = create_sprite(path_knife, &area_k, 2.5, 2.5);
+    return ctx->gun->sprite ? EXIT_SUCCESS : EXIT_ERROR;
+}
+
+int init_weapons(game_t *game)
+{
+    if (!game || !game->render_ctx)
+        return EXIT_ERROR;
+    if (load_weapon_sprites(game->render_ctx) == EXIT_ERROR)
+        return EXIT_ERROR;
+    set_weapons_pos(game);
     return EXIT_SUCCESS;
 }
 
@@ -60,7 +76,7 @@ void switch_weapon(game_t *game, sfEvent *event)
         game->settings->weapon += 1;
     else
         game->settings->weapon -= 1;
-    if (!weapons_assets[game->settings->weapon])
+    if (game->settings->weapon >= MAX_WEAPON_TYPES)
         game->settings->weapon = 0;
 }
 

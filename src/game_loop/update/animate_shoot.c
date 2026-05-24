@@ -60,7 +60,7 @@ void shoot(game_t *game, sfEvent *event)
     (void)event;
     if (!game || !game->player || !game->player->stats)
         return;
-    wdef = &WEAPON_DEFS[game->settings->weapon];
+    wdef = &get_weapon_defs()[game->settings->weapon];
     if (wdef->needs_reload && game->player->stats->mag <= 0)
         return;
     if (!game->shoot->cooldown) {

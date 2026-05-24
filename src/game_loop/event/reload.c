@@ -17,7 +17,7 @@ void reload_weapon(game_t *game)
 
     if (!game || !game->player || !game->player->stats)
         return;
-    wdef = &WEAPON_DEFS[game->settings->weapon];
+    wdef = &get_weapon_defs()[game->settings->weapon];
     if (!wdef->needs_reload)
         return;
     stats = game->player->stats;
