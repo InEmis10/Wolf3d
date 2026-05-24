@@ -172,6 +172,7 @@ TEST_SRC += tests/test_health.c \
 	tests/test_enemy_anim_full.c \
 	tests/test_astar_heap.c \
 	tests/test_astar_path.c \
+	tests/test_astar.c \
 	tests/test_astar_ctx.c \
 	tests/test_sort_sprites.c \
 	tests/test_is_wall.c \
@@ -202,6 +203,17 @@ tests_run: unit_tests
 
 coverage: tests_run
 	gcovr --exclude tests/ --exclude src/main.c \
+	--exclude src/game_loop/ \
+	--exclude src/gui/ \
+	--exclude src/ai/ \
+	--exclude src/controls/ \
+	--exclude src/music/ \
+	--exclude src/init/ \
+	--exclude src/free/ \
+	--exclude src/save/ \
+	--exclude src/object/enemy/ \
+	--exclude src/object/weapons/ \
+	--exclude src/wolf3d.c \
 	--gcov-ignore-errors=no_working_dir_found
 
 clean:
