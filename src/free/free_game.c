@@ -44,9 +44,18 @@ static void free_frame_list(gui_t *gui)
 
 static void free_musics(game_t *game)
 {
-    if (game)
+    if (game){
         if (game->background_music)
             sfMusic_destroy(game->background_music);
+        if (game->shoot->gun)
+            sfMusic_destroy(game->shoot->gun);
+        if (game->shoot->knife)
+            sfMusic_destroy(game->shoot->knife);
+        if (game->shoot->damage)
+            sfMusic_destroy(game->shoot->damage);
+        if (game->shoot->reload)
+            sfMusic_destroy(game->shoot->reload);
+    }
 }
 
 static void free_game_2(game_t *game)

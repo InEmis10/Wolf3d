@@ -126,6 +126,10 @@ typedef struct shoot_s {
     float cooldown;
     sfClock *clock;
     int hit_flash;
+    sfMusic *gun;
+    sfMusic *reload;
+    sfMusic *knife;
+    sfMusic *damage;
 } shoot_t;
 
 typedef struct map_s {
@@ -170,6 +174,7 @@ float get_delta_time(game_t *game);
 void init_player_position(player_t *player, map_t *map);
 void fix_pos(game_t *game);
 void change_res(game_t *game);
+void set_volume(game_t *game, sfEvent *event);
 
 //Map
 map_t *init_map(game_t *game);

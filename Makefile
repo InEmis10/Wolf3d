@@ -193,6 +193,7 @@ clean:
 	rm -f $(OBJ)
 	rm -f *.gcda *.gcno
 	rm -f unit_tests
+	rm -f vgcore.*
 
 bear: fclean
 	bear -- make

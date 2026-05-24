@@ -44,6 +44,7 @@ static game_t *init_game_2(game_t *game)
         free_game(game);
     if (init_musics(game) == EXIT_ERROR)
         free_game(game);
+    set_volume(game, NULL);
     return game;
 }
 
@@ -58,6 +59,11 @@ static int init_shoot(game_t *game)
     game->shoot->dt = 0;
     game->shoot->clock = clock;
     game->shoot->hit_flash = 0;
+    game->shoot->gun = sfMusic_createFromFile("assets/audio/fx/gunshot.ogg");
+    game->shoot->reload = sfMusic_createFromFile("assets/audio/fx/reload.ogg");
+    game->shoot->knife = sfMusic_createFromFile("assets/audio/fx/knife.ogg");
+    game->shoot->damage =
+        sfMusic_createFromFile("assets/audio/fx/enemy_shoot.ogg");
     return EXIT_SUCCESS;
 }
 

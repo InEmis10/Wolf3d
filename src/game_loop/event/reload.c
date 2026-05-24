@@ -30,4 +30,5 @@ void reload_weapon(game_t *game)
         return;
     stats->ammo -= needed;
     stats->mag = DEFAULT_MAG_SIZE;
+    sfMusic_play(game->shoot->reload);
 }

@@ -64,6 +64,10 @@ void shoot(game_t *game, sfEvent *event)
     if (wdef->needs_reload && game->player->stats->mag <= 0)
         return;
     if (!game->shoot->cooldown) {
+        if (game->settings->weapon == 1)
+            sfMusic_play(game->shoot->gun);
+        if (game->settings->weapon == 0)
+            sfMusic_play(game->shoot->knife);
         game->shoot->shooting = true;
         game->shoot->dt = 1000;
         player_shoot_hitscan(game);

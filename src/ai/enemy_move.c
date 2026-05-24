@@ -62,6 +62,7 @@ void enemy_shoot(sprite_t *enemy, game_t *game, float dt)
     if (!fired)
         return;
     remove_health(game->player, def->shoot_damage);
+    sfMusic_play(game->shoot->damage);
     if (game->player->stats && game->player->stats->health <= 0.0f)
         handle_player_death(game);
 }
