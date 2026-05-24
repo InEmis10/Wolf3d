@@ -72,6 +72,7 @@ COMMON_SRC += src/game_loop/update/smooth_cam.c \
 COMMON_SRC += src/game_loop/display_ammo.c \
 	src/game_loop/display.c \
 	src/game_loop/events.c \
+	src/game_loop/change_res.c \
 	src/game_loop/game_loop.c
 
 ##EVENT

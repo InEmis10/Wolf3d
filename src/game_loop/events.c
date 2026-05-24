@@ -79,6 +79,8 @@ void event(game_t *game)
     while (sfRenderWindow_pollEvent(game->window, &event)) {
         if (event.key.code == sfKeyF11 && event.type == sfEvtKeyPressed)
             set_fullscreen(game);
+        if (event.key.code == sfKeyEqual && event.type == sfEvtKeyPressed)
+            change_res(game);
         if ((event.key.code == sfKeyF2 ||
             event.key.code == sfKeyF3) && event.type == sfEvtKeyPressed)
             set_volume(game, &event);

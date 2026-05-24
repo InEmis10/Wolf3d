@@ -40,6 +40,8 @@
     #define RS_BUTTON 9
     #define HOME_BUTTON 10
     #define JOY_MAX 10
+    #define MAX_STRING_LEN 256
+    #define STDIN 0
     #define SETTINGS_SET_PATH "./.save/settings.wlf"
     #define PLAYER_SAVE_PATH "./.save/player/"
     #define FLASH_VISOR_TIME 20
@@ -167,6 +169,7 @@ void cleanup_render_ctx(render_ctx_t *ctx);
 float get_delta_time(game_t *game);
 void init_player_position(player_t *player, map_t *map);
 void fix_pos(game_t *game);
+void change_res(game_t *game);
 
 //Map
 map_t *init_map(game_t *game);

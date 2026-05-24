@@ -57,7 +57,5 @@ void save_player(game_t *game)
             fclose(file);
         }
         write_stats(game);
-        write_attributes(game);
-        write_currency(game);
     }
 }
