@@ -44,6 +44,14 @@ static void update_attack(sprite_t *enemy, game_t *game, float dist, float dt)
     enemy_shoot(enemy, game, dt);
 }
 
+static void update_dead(sprite_t *enemy, float dt)
+{
+    if (!enemy->death_frames)
+        return;
+    update_death_frames(enemy->death_frames, dt);
+    enemy->texture = get_death_frame(enemy->death_frames);
+}
+
 static void dispatch_state(sprite_t *enemy, game_t *game, float dist,
     float dt)
 {
@@ -68,7 +76,7 @@ void update_enemy(sprite_t *enemy, game_t *game, float dt)
 
     if (enemy->state == ENEMY_DEAD || enemy->health <= 0.0f) {
         enemy->state = ENEMY_DEAD;
-        sync_anim(enemy, dt);
+        update_dead(enemy, dt);
         return;
     }
     dist = get_dist(enemy, game->player);

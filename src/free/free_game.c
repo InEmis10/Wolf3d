@@ -26,6 +26,8 @@ static void destroy_images(game_t *game)
             free_walk_frames(game->sprites[i].walk_frames);
         if (game->sprites[i].shoot_frames)
             free_shoot_frames(game->sprites[i].shoot_frames);
+        if (game->sprites[i].death_frames)
+            free_death_frames(game->sprites[i].death_frames);
         i++;
     }
     free(game->sprites);

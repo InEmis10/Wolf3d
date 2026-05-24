@@ -124,7 +124,9 @@ COMMON_SRC += src/gui/pause/button/settings.c \
 
 
 COMMON_SRC += src/object/enemy/enemy_health.c \
-	src/object/enemy/enemy_def.c
+	src/object/enemy/enemy_def.c \
+	src/object/enemy/enemy_spawn.c \
+	src/object/enemy/enemy_death_frames.c
 
 ##PLAYER HEALTH
 COMMON_SRC += src/object/player/stats/health/set_health.c \
@@ -187,21 +189,20 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(OBJ) -o $(NAME) $(LIB) $(CSFML_FLAGS) $(LDFLAGS)
 
-# lib:
-# 	make -C src/lib
-
 coding-style:
 	epiclang -o $(NAME) $(SRC) -Iinclude $(CSFML_FLAGS) $(LDFLAGS)
 
 unit_tests: fclean
-	gcc -o unit_tests $(TEST_SRC) $(CFLAGS) --coverage -lcriterion $(CSFML_FLAGS) $(LDFLAGS)
+	gcc -o unit_tests $(TEST_SRC) $(CFLAGS) \
+	--coverage -lcriterion $(CSFML_FLAGS) $(LDFLAGS)
 
 tests_run: unit_tests
 	find . -name "*.gcda" -delete
 	./unit_tests
 
 coverage: tests_run
-	gcovr --exclude tests/ --exclude src/main.c --gcov-ignore-errors=no_working_dir_found
+	gcovr --exclude tests/ --exclude src/main.c \
+	--gcov-ignore-errors=no_working_dir_found
 
 clean:
 	rm -f $(OBJ)

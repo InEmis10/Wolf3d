@@ -45,6 +45,7 @@
     #define SETTINGS_SET_PATH "./.save/settings.wlf"
     #define PLAYER_SAVE_PATH "./.save/player/"
     #define FLASH_VISOR_TIME 20
+    #define MAX_SPAWN_POINTS 16
 
 typedef enum {
     ENEMY_DEAD,
@@ -52,6 +53,12 @@ typedef enum {
     ENEMY_CHASE,
     ENEMY_ATTACK,
 } enemy_state_t;
+
+typedef struct spawn_point_s {
+    float x;
+    float y;
+    int enemy_type;
+} spawn_point_t;
 
 typedef struct sprite_s {
     float x;
@@ -69,6 +76,7 @@ typedef struct sprite_s {
     int walk_frame_index;
     float walk_frame_timer;
     shoot_frames_t *shoot_frames;
+    death_frames_t *death_frames;
     int enemy_type;
     enemy_anim_t anim;
     sfIntRect sheet_rect;
@@ -110,7 +118,6 @@ typedef struct {
     weapon_t *knife;
     double *z_buffer;
 } render_ctx_t;
-
 
 typedef struct draw_cell_params_s {
     render_ctx_t *ctx;
@@ -159,6 +166,10 @@ typedef struct game_s {
     shoot_t *shoot;
     sfMusic *background_music;
     sfView *game_view;
+    spawn_point_t spawn_points[MAX_SPAWN_POINTS];
+    int num_spawn_points;
+    float respawn_timer;
+    float respawn_interval;
 } game_t;
 
 //core
@@ -183,6 +194,8 @@ bool is_wall(float x, float y, map_t *map);
 
 //Sprites
 int init_sprites(game_t *game);
+void add_spawn_point(game_t *game, float x, float y, int type);
+void update_respawn(game_t *game, float dt);
 
 //Control
 void switch_weapon(game_t *game, sfEvent *event);

@@ -8,14 +8,15 @@
 #include "game.h"
 #include "enemy/enemy_anim.h"
 #include "enemy/enemy_def.h"
+#include "enemy/enemy.h"
 #include "include.h"
 #include <stdlib.h>
 #include <stdio.h>
 
-static void init_sprite_pos(sprite_t *sp)
+static void init_sprite_pos_at(sprite_t *sp, float x, float y)
 {
-    sp->x = 5.5f;
-    sp->y = 5.5f;
+    sp->x = x;
+    sp->y = y;
     sp->uDiv = 1;
     sp->vDiv = 1;
     sp->vMove = 0;
@@ -46,6 +47,7 @@ static void init_sprite_anim(sprite_t *sp)
     sp->walk_frame_index = 0;
     sp->walk_frame_timer = 0.0f;
     sp->shoot_frames = load_shoot_frames(def->asset_folder);
+    sp->death_frames = load_death_frames(def->asset_folder);
     enemy_anim_get_rect(ANIM_IDLE, 0, &sp->sheet_rect);
 }
 
@@ -61,17 +63,48 @@ static int init_sprite_texture(sprite_t *sp)
     return EXIT_SUCCESS;
 }
 
-int init_sprites(game_t *game)
+static void register_spawn_points(game_t *game)
+{
+    game->num_spawn_points = 0;
+    add_spawn_point(game, 5.5f, 5.5f, 0);
+    add_spawn_point(game, 8.0f, 3.0f, 0);
+    add_spawn_point(game, 3.0f, 8.0f, 0);
+    add_spawn_point(game, 12.0f, 6.0f, 0);
+    add_spawn_point(game, 6.0f, 12.0f, 0);
+}
+
+static int init_sprite_at(game_t *game, int i)
 {
     sprite_t *sp;
 
-    game->num_sprites = 1;
-    game->sprites = malloc(sizeof(sprite_t) * game->num_sprites);
-    if (!game->sprites)
-        return EXIT_ERROR;
-    sp = &game->sprites[0];
-    init_sprite_pos(sp);
-    init_sprite_stats(sp, 0);
+    sp = &game->sprites[i];
+    init_sprite_pos_at(sp, game->spawn_points[i].x, game->spawn_points[i].y);
+    init_sprite_stats(sp, game->spawn_points[i].enemy_type);
     init_sprite_anim(sp);
     return init_sprite_texture(sp);
+}
+
+static int init_sprites_loop(game_t *game)
+{
+    int i;
+
+    i = 0;
+    while (i < game->num_sprites) {
+        if (init_sprite_at(game, i) == EXIT_ERROR)
+            return EXIT_ERROR;
+        i++;
+    }
+    return EXIT_SUCCESS;
+}
+
+int init_sprites(game_t *game)
+{
+    register_spawn_points(game);
+    game->num_sprites = game->num_spawn_points;
+    game->sprites = malloc(sizeof(sprite_t) * MAX_ENEMIES);
+    if (!game->sprites)
+        return EXIT_ERROR;
+    game->respawn_timer = 0.0f;
+    game->respawn_interval = 0.0f;
+    return init_sprites_loop(game);
 }

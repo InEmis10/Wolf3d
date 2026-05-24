@@ -24,6 +24,7 @@ void update(game_t *game, float dt)
     animate_shoot(game);
     earthquake(game);
     update_enemies(game, dt);
+    update_respawn(game, dt);
     if (moving)
         update_move_effect(game, dt);
     else

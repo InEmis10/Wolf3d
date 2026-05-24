@@ -88,7 +88,7 @@ void event(game_t *game)
         if (event.key.code == sfKeyEqual && event.type == sfEvtKeyPressed)
             change_res(game);
         if ((event.key.code == sfKeyF2 ||
-            event.key.code == sfKeyF3) && event.type == sfEvtKeyPressed)
+                event.key.code == sfKeyF3) && event.type == sfEvtKeyPressed)
             set_volume(game, &event);
         if (event.type == sfEvtClosed)
             close_window(game, NULL);

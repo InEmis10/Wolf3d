@@ -13,14 +13,14 @@ void fix_pos(game_t *game)
 {
     sfVector2u win_size = sfRenderWindow_getSize(game->window);
     sfVector2u tex_size = sfTexture_getSize(sfSprite_getTexture(
-        game->render_ctx->gun->sprite));
+            game->render_ctx->gun->sprite));
 
     tex_size = sfTexture_getSize(sfSprite_getTexture(
-        game->render_ctx->gun->sprite));
+            game->render_ctx->gun->sprite));
     sfSprite_setPosition(game->render_ctx->gun->sprite,
         (sfVector2f){win_size.x - 600, win_size.y - 450});
     tex_size = sfTexture_getSize(sfSprite_getTexture(
-        game->render_ctx->knife->sprite));
+            game->render_ctx->knife->sprite));
     sfSprite_setPosition(game->render_ctx->knife->sprite,
         (sfVector2f){win_size.x - tex_size.x + 400,
             win_size.y - tex_size.y - 40});
