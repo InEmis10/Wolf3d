@@ -182,7 +182,6 @@ void process_column(column_params_t *p, float light,
     float sneak, game_t *game);
 void draw_game(game_t *game);
 void draw_floor_and_ceiling(render_ctx_t *ctx, game_t *game);
-void sort_sprites(int *sprite_order, double *sprite_distance, int num_sprites);
 void sort_sprites(int *order, double *dist, int n);
 
 void display_mini_map(game_t *game);

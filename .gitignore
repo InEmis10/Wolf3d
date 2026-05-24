@@ -7,3 +7,6 @@ a.out
 *.wlf
 vgcore*
 maps
+*.gcda
+*.gcno
+unit_tests

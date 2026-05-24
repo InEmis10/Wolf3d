@@ -69,10 +69,10 @@ COMMON_SRC += src/game_loop/update/smooth_cam.c \
 	src/game_loop/update/update_moves.c \
 	src/game_loop/update/update.c
 
-COMMON_SRC += src/game_loop/display_ammo.c \
+COMMON_SRC += src/game_loop/change_res.c \
+	src/game_loop/display_ammo.c \
 	src/game_loop/display.c \
 	src/game_loop/events.c \
-	src/game_loop/change_res.c \
 	src/game_loop/game_loop.c
 
 ##EVENT
@@ -166,6 +166,19 @@ SRC = $(COMMON_SRC)
 SRC += src/main.c
 
 TEST_SRC = $(COMMON_SRC)
+TEST_SRC += tests/test_health.c \
+	tests/test_enemy_anim_full.c \
+	tests/test_astar_heap.c \
+	tests/test_astar_path.c \
+	tests/test_astar_ctx.c \
+	tests/test_sort_sprites.c \
+	tests/test_is_wall.c \
+	tests/test_check_env.c \
+	tests/test_free.c \
+	tests/test_armor.c \
+	tests/test_stamina.c \
+	tests/test_walkspeed_utils.c \
+	tests/test_enemy_anim.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -181,19 +194,20 @@ coding-style:
 	epiclang -o $(NAME) $(SRC) -Iinclude $(CSFML_FLAGS) $(LDFLAGS)
 
 unit_tests: fclean
-	gcc -o unit_tests $(TEST_SRC) $(CFLAGS) --coverage -lcriterion
+	gcc -o unit_tests $(TEST_SRC) $(CFLAGS) --coverage -lcriterion $(CSFML_FLAGS) $(LDFLAGS)
 
 tests_run: unit_tests
+	find . -name "*.gcda" -delete
 	./unit_tests
 
 coverage: tests_run
-	gcovr --exclude tests/
+	gcovr --exclude tests/ --exclude src/main.c --gcov-ignore-errors=no_working_dir_found
 
 clean:
 	rm -f $(OBJ)
-	rm -f *.gcda *.gcno
+	find . -name "*.gcda" -delete
+	find . -name "*.gcno" -delete
 	rm -f unit_tests
-	rm -f vgcore.*
 
 bear: fclean
 	bear -- make
