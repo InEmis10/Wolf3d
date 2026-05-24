@@ -15,7 +15,7 @@ static void set_value(char **map, const size_t i, const size_t j)
 {
     if (i == 0 || i == DEFAULT_MAP_HEIGHT - 1
         || j == 0 || j == DEFAULT_MAP_WIDTH - 1)
-        map[i][j] = 1;
+        map[i][j] = 2;
     else
         map[i][j] = 0;
 }
@@ -26,7 +26,7 @@ static void create_new_map(FILE *file, size_t rows, size_t cols, map_t *map)
     char *rows_s = malloc(sizeof(char) * map->rows);
     char *cols_s = malloc(sizeof(char) * map->cols);
 
-    map->map[DEFAULT_MAP_HEIGHT / 2][DEFAULT_MAP_WIDTH / 2] = 1;
+    map->map[DEFAULT_MAP_HEIGHT / 2][DEFAULT_MAP_WIDTH / 2] = 2;
     sprintf(rows_s, "%zu\n", map->rows);
     sprintf(cols_s, "%zu\n", map->cols);
     fwrite(rows_s, sizeof(char), strlen(rows_s), file);
