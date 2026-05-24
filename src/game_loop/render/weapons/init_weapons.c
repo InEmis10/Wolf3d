@@ -28,7 +28,7 @@ static sfSprite *create_sprite
 
 static void get_weapon_path(int index, char *buf, size_t size)
 {
-    snprintf(buf, size, "assets/sprite/%s_spitesheet.png",
+    snprintf(buf, size, "assets/sprite/%s_spritesheet.png",
         get_weapon_defs()[index].name);
 }
 
