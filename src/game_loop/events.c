@@ -58,6 +58,19 @@ void handle_joystick_button_pressed(game_t *game, sfEvent *event)
         key_func(game);
 }
 
+static void set_volume(game_t *game, sfEvent *event)
+{
+    if (event->key.code == sfKeyF2)
+        game->settings->volume -= 10;
+    if (event->key.code == sfKeyF3)
+        game->settings->volume += 10;
+    if (game->settings->volume >= 100)
+        game->settings->volume = 100;
+    if (game->settings->volume <= 0)
+        game->settings->volume = 0;
+    sfMusic_setVolume(game->background_music, game->settings->volume);
+}
+
 void event(game_t *game)
 {
     sfEvent event;
@@ -66,6 +79,9 @@ void event(game_t *game)
     while (sfRenderWindow_pollEvent(game->window, &event)) {
         if (event.key.code == sfKeyF11 && event.type == sfEvtKeyPressed)
             set_fullscreen(game);
+        if ((event.key.code == sfKeyF2 ||
+            event.key.code == sfKeyF3) && event.type == sfEvtKeyPressed)
+            set_volume(game, &event);
         if (event.type == sfEvtClosed)
             close_window(game, NULL);
         evt_func = event_handlers[event.type];
