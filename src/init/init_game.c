@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include "include.h"
 #include "render.h"
-
+#include "score.h"
 
 static int init_musics(game_t *game)
 {
@@ -86,5 +86,7 @@ game_t *init_game(const char **argv, sfRenderWindow *window)
     if (init_sprites(game) == EXIT_ERROR || init_shoot(game) == EXIT_ERROR)
         return NULL;
     init_enemy_nav(game);
+    game->game_score = calloc(1, sizeof(game_score_t));
+    game->scoreboard = scoreboard_load();
     return init_game_2(game);
 }

@@ -6,13 +6,15 @@
 */
 
 #include "game.h"
+#include "score.h"
 
 void remove_health_enemy(game_t *game, sprite_t *enemy, float dmg)
 {
-    (void)game;
     enemy->health -= dmg;
-    if (enemy->health <= 0) {
-        enemy->health = 0;
-        enemy->state = ENEMY_DEAD;
-    }
+    if (enemy->health > 0)
+        return;
+    enemy->health = 0;
+    if (enemy->state != ENEMY_DEAD)
+        score_add_kill(game);
+    enemy->state = ENEMY_DEAD;
 }

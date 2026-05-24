@@ -71,6 +71,8 @@ COMMON_SRC += src/game_loop/update/smooth_cam.c \
 
 COMMON_SRC += src/game_loop/change_res.c \
 	src/game_loop/display_ammo.c \
+	src/game_loop/display_live_score.c \
+	src/game_loop/display_scoreboard.c \
 	src/game_loop/display.c \
 	src/game_loop/events.c \
 	src/game_loop/game_loop.c
@@ -159,6 +161,9 @@ COMMON_SRC += src/object/player/stats/walkspeed/set_walkspeed.c \
 
 COMMON_SRC += src/object/weapons/hit_scan.c \
 	src/object/weapons/weapon_def.c
+
+COMMON_SRC += src/score/score.c \
+	src/score/scoreboard.c
 
 COMMON_SRC += src/utils/check_env.c \
 	src/utils/my_strlen.c \

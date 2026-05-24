@@ -11,6 +11,7 @@
 #include "render.h"
 #include "object/player.h"
 #include "weapon_def.h"
+#include "score.h"
 
 static sfColor get_health_color(float hp)
 {
@@ -104,4 +105,5 @@ void display(game_t *game)
     display_weapon(game);
     draw_health(game);
     draw_ammo(game);
+    display_score_hud(game);
 }

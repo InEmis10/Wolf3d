@@ -20,6 +20,7 @@
     #include "enemy/enemy_anim.h"
     #include "enemy/enemy_def.h"
     #include "wall_textures.h"
+    #include "score.h"
 
     #define MAX_MAP_WIDTH 200
     #define MAX_MAP_HEIGHT 200
@@ -50,8 +51,6 @@
     #define MAX_ENEMIES 5
     #define ASTAR_MAX_PATH 256
 
-/* Forward: astar_path_t defined fully in astar.h, but we only need it here
-   as a struct member - declare it inline to avoid circular include */
 typedef struct {
     int x[ASTAR_MAX_PATH];
     int y[ASTAR_MAX_PATH];
@@ -188,6 +187,8 @@ typedef struct game_s {
     float respawn_timer;
     float respawn_interval;
     sprite_nav_t nav[MAX_ENEMIES];
+    game_score_t *game_score;
+    scoreboard_t *scoreboard;
 } game_t;
 
 //core

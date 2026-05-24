@@ -7,6 +7,7 @@
 
 #include "include.h"
 #include "game.h"
+#include "score.h"
 #include <SFML/Graphics/RenderWindow.h>
 
 static void fix_res(game_t *game)
@@ -27,6 +28,16 @@ static void fix_res(game_t *game)
     fix_pos(game);
 }
 
+static void save_all(game_t *game)
+{
+    if (game->game_score && game->scoreboard) {
+        scoreboard_insert(game->scoreboard, game->game_score);
+        scoreboard_save(game->scoreboard);
+    }
+    save_settings(game);
+    save_player(game);
+}
+
 int wolf3d(const int argc, const char **argv)
 {
     sfVideoMode mode = {SCREEN_WIDTH, SCREEN_HEIGHT, 32};
@@ -34,8 +45,8 @@ int wolf3d(const int argc, const char **argv)
         sfClose, NULL);
     game_t *game = init_game(argv, window);
 
-    fix_res(game);
     (void)argc;
+    fix_res(game);
     if (!game || !game->player || !game->map || !game->settings || !window) {
         free_game(game);
         return EXIT_ERROR;
@@ -43,8 +54,7 @@ int wolf3d(const int argc, const char **argv)
     play_music(game->background_music);
     game_loop(game);
     stop_music(game->background_music);
-    save_settings(game);
-    save_player(game);
+    save_all(game);
     free_game(game);
     return EXIT_SUCCESS;
 }

@@ -7,6 +7,7 @@
 
 #include "game.h"
 #include "enemy/enemy.h"
+#include "score.h"
 
 static void update_enemies(game_t *game, float dt)
 {
@@ -25,6 +26,8 @@ void update(game_t *game, float dt)
     earthquake(game);
     update_enemies(game, dt);
     update_respawn(game, dt);
+    if (game->running)
+        score_update_time(game, dt);
     if (moving)
         update_move_effect(game, dt);
     else

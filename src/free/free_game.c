@@ -14,6 +14,7 @@
 #include "gui.h"
 #include "render.h"
 #include "enemy/enemy_anim.h"
+#include "score.h"
 
 static void destroy_images(game_t *game)
 {
@@ -88,5 +89,9 @@ void free_game(game_t *game)
         free_frame_list(game->guis);
     if (game && game->sprites)
         destroy_images(game);
+    if (game && game->game_score)
+        free(game->game_score);
+    if (game && game->scoreboard)
+        scoreboard_free(game->scoreboard);
     free_game_2(game);
 }
