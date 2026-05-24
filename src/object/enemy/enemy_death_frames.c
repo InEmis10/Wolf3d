@@ -59,7 +59,6 @@ death_frames_t *load_death_frames(const char *folder)
         printf("Warning: no death frames found in %s\n", folder);
         return NULL;
     }
-    printf("Loaded %d death frames from %s\n", df->count, folder);
     return df;
 }
 
