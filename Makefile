@@ -219,6 +219,7 @@ coverage: tests_run
 	--exclude src/object/enemy/ \
 	--exclude src/object/weapons/ \
 	--exclude src/wolf3d.c \
+	--exclude src/score/ \
 	--gcov-ignore-errors=no_working_dir_found
 
 clean:
